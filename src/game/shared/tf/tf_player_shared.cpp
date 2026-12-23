@@ -2742,7 +2742,8 @@ void CTFPlayerShared::ConditionGameRulesThink( void )
 			RemoveCond( TF_COND_TAUNTING );
 		}
 	}
-	if ( InCond( TF_COND_BURNING ) )
+	// PowerPlay flames are only cosmetic and never burn out
+	if ( InCond( TF_COND_BURNING ) && !m_pOuter->IsInPowerPlay() )
 	{
 		if ( TFGameRules() && TFGameRules()->IsTruceActive() && m_hBurnAttacker && m_hBurnAttacker->IsTruceValidForEnt() )
 		{
@@ -8634,7 +8635,8 @@ void CTFPlayerShared::RecalculateChargeEffects( bool bInstantRemove )
 
 	for ( auto &aCharge : aCharges )
 	{
-		aCharge.bActive = false;
+		// PowerPlay grants every charge at once
+		aCharge.bActive = m_pOuter->IsInPowerPlay();
 		aCharge.pProvider = nullptr;
 	}
 
@@ -8800,7 +8802,8 @@ void CTFPlayerShared::SetChargeEffect( medigun_charge_types iCharge, bool bState
 	flNonBotMaxDuration += 1.0f;
 
 	// Avoid infinite duration, because... the internet.
-	float flMaxDuration = ( pProvider && pProvider->IsBot() ) ? PERMANENT_CONDITION : flNonBotMaxDuration;
+	// PowerPlay has no charge to run out of, so its effects last until it ends.
+	float flMaxDuration = ( ( pProvider && pProvider->IsBot() ) || m_pOuter->IsInPowerPlay() ) ? PERMANENT_CONDITION : flNonBotMaxDuration;
 
 	if ( bState )
 	{

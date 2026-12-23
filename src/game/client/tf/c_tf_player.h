@@ -193,6 +193,7 @@ public:
 	bool			IsTaunting( void ) const { return m_Shared.InCond( TF_COND_TAUNTING ); }
 
 	bool			IsRegenerating( void ) const { return m_bRegenerating; }
+	bool			IsInPowerPlay() const { return m_bInPowerPlay; }
 
 	void	InitPhonemeMappings() override;
 
@@ -934,6 +935,7 @@ private:
 	CNetworkVar( float, m_flInspectTime );
 	CNetworkVar( float, m_flHelpmeButtonPressTime );
 	CNetworkVar( bool, m_bRegenerating );
+	CNetworkVar( bool, m_bInPowerPlay );
 	CNetworkVar( bool, m_bTyping );
 
 	bool m_bNotifiedWeaponInspectThisLife;

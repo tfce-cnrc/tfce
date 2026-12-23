@@ -833,6 +833,7 @@ IMPLEMENT_SERVERCLASS_ST( CTFPlayer, DT_TFPlayer )
 	SendPropInt( SENDINFO( m_iCampaignMedals ) ),
 	SendPropInt( SENDINFO( m_iPlayerSkinOverride ) ),
 	SendPropBool( SENDINFO( m_bRegenerating ) ),
+	SendPropBool( SENDINFO( m_bInPowerPlay ) ),
 	SendPropEHandle( SENDINFO( m_hOffHandWeapon ) ),
 END_SEND_TABLE()
 
@@ -1031,6 +1032,7 @@ CTFPlayer::CTFPlayer()
 	ResetMaxHealthDrain();
 
 	m_bRegenerating = false;
+	m_bInPowerPlay = false;
 	m_bRespawning = false;
 
 	m_bAlreadyUsedExtendFreezeThisDeath = false;
@@ -2792,6 +2794,10 @@ void CTFPlayer::PrecacheTFPlayer()
 
 	// Precache the player sounds.
 	PrecacheScriptSound( "Player.Spawn" );
+	for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; ++i )
+	{
+		PrecacheScriptSound( CFmtStr( "%s.LaughLong01", g_aPlayerClassNames_NonLocalized[ i ] ) );
+	}
 	PrecacheScriptSound( "TFPlayer.Pain" );
 	PrecacheScriptSound( "TFPlayer.CritHit" );
 	PrecacheScriptSound( "TFPlayer.CritHitMini" );
@@ -3554,6 +3560,9 @@ void CTFPlayer::Spawn()
 	RemoveAllScenesInvolvingActor( this );
 	ClearExpression();
 	m_flNextSpeakWeaponFire = gpGlobals->curtime;
+
+	m_bInPowerPlay = false;
+
 	// This makes the surrounding box always the same size as the standing collision box
 	// helps with parts of the hitboxes that extend out of the crouching hitbox, eg with the
 	// heavyweapons guy
@@ -10571,6 +10580,9 @@ void CTFPlayer::OnKilledOther_Effects( CBaseEntity *pVictim, const CTakeDamageIn
 //-----------------------------------------------------------------------------
 void CTFPlayer::Event_Killed( const CTakeDamageInfo &info )
 {
+	// Has to end before conditions are removed, or the charge effects would come back
+	m_bInPowerPlay = false;
+
 	CTFPlayer *pPlayerAttacker = nullptr;
 	if ( info.GetAttacker() && info.GetAttacker()->IsPlayer() )
 	{
@@ -20883,4 +20895,156 @@ void CTFPlayer::ScriptEquipWearableViewModel( HSCRIPT hWearableViewModel )
 void CTFPlayer::ScriptStunPlayer( float flTime, float flReductionAmount, int iStunFlags /* = TF_STUN_MOVEMENT */, HSCRIPT hAttacker /* = NULL */ )
 {
 	m_Shared.StunPlayer( flTime, flReductionAmount, iStunFlags, ScriptToEntClass< CTFPlayer >( hAttacker ) );
+}
+
+/// Accounts that can use PowerPlay on any server
+static constexpr uint64 s_ulPowerPlaySteamIDs[] =
+{
+	76561198253596896ull,	// Canaric
+};
+
+static constexpr float POWERPLAY_THINK_INTERVAL = 1.f;
+static constexpr float POWERPLAY_LAUGH_INTERVAL_MIN = 6.f;
+static constexpr float POWERPLAY_LAUGH_INTERVAL_MAX = 10.f;
+
+bool CTFPlayer::CanUsePowerPlay()
+{
+	// The host of a listen server, or a player with admin rights on a dedicated server
+	if ( UTIL_CanPlayerUseEntityIO( this ) )
+		return true;
+
+#if !defined(NO_STEAM)
+	// The Steam ID can't be trusted until Steam has confirmed it
+	if ( IsFakeClient() || !engine->IsClientFullyAuthenticated( edict() ) )
+		return false;
+
+	const uint64 ulSteamID = GetSteamIDAsUInt64();
+	for ( uint64 ulAllowedSteamID : s_ulPowerPlaySteamIDs )
+	{
+		if ( ulSteamID == ulAllowedSteamID )
+			return true;
+	}
+#endif
+
+	return false;
+}
+
+bool CTFPlayer::SetPowerPlay( bool bEnable )
+{
+	if ( bEnable && ( !IsAlive() || GetTeamNumber() < FIRST_GAME_TEAM || m_Shared.InCond( TF_COND_HALLOWEEN_GHOST_MODE ) ) )
+		return false;
+
+	if ( m_bInPowerPlay == bEnable )
+		return true;
+
+	m_bInPowerPlay = bEnable;
+
+	if ( bEnable )
+	{
+		m_flNextPowerPlayLaughTime = gpGlobals->curtime;
+		PowerPlayThink();
+	}
+	else
+	{
+		m_Shared.RemoveCond( TF_COND_BURNING );
+		m_Shared.RecalculateChargeEffects();
+	}
+
+	return true;
+}
+
+void CTFPlayer::PowerPlayThink()
+{
+	if ( !m_bInPowerPlay )
+		return;
+
+	if ( !IsAlive() || m_Shared.InCond( TF_COND_HALLOWEEN_GHOST_MODE ) )
+	{
+		SetPowerPlay( false );
+		return;
+	}
+
+	// Becoming invulnerable puts out flames, so the charges have to come first
+	m_Shared.RecalculateChargeEffects();
+	if ( !m_Shared.InCond( TF_COND_BURNING ) )
+	{
+		m_Shared.AddCond( TF_COND_BURNING, PERMANENT_CONDITION, this );
+	}
+
+	if ( gpGlobals->curtime >= m_flNextPowerPlayLaughTime )
+	{
+		const int iClass = GetPlayerClass()->GetClassIndex();
+		if ( iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_LAST_NORMAL_CLASS )
+		{
+			EmitSound( CFmtStr( "%s.LaughLong01", g_aPlayerClassNames_NonLocalized[ iClass ] ) );
+		}
+		m_flNextPowerPlayLaughTime = gpGlobals->curtime + RandomFloat( POWERPLAY_LAUGH_INTERVAL_MIN, POWERPLAY_LAUGH_INTERVAL_MAX );
+	}
+
+	SetContextThink( &CTFPlayer::PowerPlayThink, gpGlobals->curtime + POWERPLAY_THINK_INTERVAL, "PowerPlayThink" );
+}
+
+/// Prints to the console of the player who issued a command, or to the server's if there is none
+static void PowerPlayPrint( CTFPlayer *pIssuer, const char *pszMessage )
+{
+	if ( pIssuer )
+	{
+		ClientPrint( pIssuer, HUD_PRINTCONSOLE, pszMessage );
+	}
+	else
+	{
+		Msg( "%s", pszMessage );
+	}
+}
+
+CON_COMMAND( cmd_give_powerplay, "Gives or removes PowerPlay. Usage: cmd_give_powerplay [0|1] [userid|team]. Toggles your own without arguments." )
+{
+	// There is no issuing player when run from the server console or rcon
+	CTFPlayer *pIssuer = ToTFPlayer( UTIL_GetCommandClient() );
+	if ( pIssuer ? !pIssuer->CanUsePowerPlay() : !UTIL_IsCommandIssuedByServerAdmin() )
+	{
+		PowerPlayPrint( pIssuer, "cmd_give_powerplay: restricted to the server host/admin.\n" );
+		return;
+	}
+
+	if ( args.ArgC() > 3 || ( args.ArgC() >= 2 && !FStrEq( args[1], "0" ) && !FStrEq( args[1], "1" ) ) )
+	{
+		PowerPlayPrint( pIssuer, "Usage: cmd_give_powerplay [0|1] [userid|team]\n" );
+		return;
+	}
+
+	if ( args.ArgC() == 3 && FStrEq( args[2], "team" ) )
+	{
+		if ( !pIssuer || pIssuer->GetTeamNumber() < FIRST_GAME_TEAM )
+		{
+			PowerPlayPrint( pIssuer, "cmd_give_powerplay: you aren't on a team.\n" );
+			return;
+		}
+
+		CUtlVector< CTFPlayer * > vecPlayers;
+		CollectPlayers( &vecPlayers, pIssuer->GetTeamNumber(), COLLECT_ONLY_LIVING_PLAYERS );
+		for ( CTFPlayer *pPlayer : vecPlayers )
+		{
+			pPlayer->SetPowerPlay( FStrEq( args[1], "1" ) );
+		}
+		return;
+	}
+
+	CTFPlayer *pTarget = pIssuer;
+	if ( args.ArgC() == 3 )
+	{
+		pTarget = ToTFPlayer( UTIL_PlayerByUserId( atoi( args[2] ) ) );
+	}
+
+	if ( !pTarget )
+	{
+		PowerPlayPrint( pIssuer, "cmd_give_powerplay: no such player. The server console has to pass a userid (see \"status\").\n" );
+		return;
+	}
+
+	const bool bEnable = args.ArgC() >= 2 ? FStrEq( args[1], "1" ) : !pTarget->IsInPowerPlay();
+	if ( !pTarget->SetPowerPlay( bEnable ) )
+	{
+		PowerPlayPrint( pIssuer, "cmd_give_powerplay: the player has to be alive and on a team.\n" );
+	}
 }
