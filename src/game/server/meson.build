@@ -685,6 +685,7 @@ server_sources = files(
 	'../shared/tf/tf_item_inventory.cpp',
 	'../shared/tf/tf_schema_loadout.cpp',
 	'../shared/tf/tf_item_schema_network.cpp',
+	'../shared/tf/tf_update_check.cpp',
 	'../shared/tf/tf_item_wearable.cpp',
 	'../shared/tf/tf_item_system.cpp',
 	'../shared/tf/tf_attribute_definitions.cpp',

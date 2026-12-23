@@ -418,6 +418,49 @@
 		}
 	}
 	
+	"UpdateButton"
+	{
+		"ControlName"	"CExImageButton"
+		"fieldName"		"UpdateButton"
+		"xpos"			"c130"
+		"ypos"			"82"
+		"zpos"			"5"
+		"wide"			"160"
+		"tall"			"25"
+		"autoResize"	"0"
+		"pinCorner"		"0"
+		"visible"		"0"
+		"enabled"		"1"
+		"tabPosition"	"0"
+		"labelText"		"#TF_UpdateAvailable"
+		"command"		"open_update"
+		"font"			"HudFontSmallBold"
+		"textAlignment"	"west"
+		"textinsetx"	"25"
+		"use_proportional_insets" "1"
+		"dulltext"		"0"
+		"brighttext"	"0"
+		"default"		"1"
+		"sound_depressed"	"UI/buttonclick.wav"
+		"sound_released"	"UI/buttonclickrelease.wav"
+
+		"image_drawcolor"	"235 226 202 255"
+		"SubImage"
+		{
+			"ControlName"	"ImagePanel"
+			"fieldName"		"SubImage"
+			"xpos"			"6"
+			"ypos"			"6"
+			"zpos"			"1"
+			"wide"			"14"
+			"tall"			"14"
+			"visible"		"1"
+			"enabled"		"1"
+			"scaleImage"	"1"
+			"image"			"button_alert"
+		}
+	}
+
 	"TFCharacterImage"
 	{
 		// "ControlName"	"ImagePanel"
