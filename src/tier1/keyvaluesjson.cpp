@@ -610,6 +610,32 @@ void KeyValuesJSONParser::ParseStringToken()
 						Assert( false ); // inconceivable, due to above
 				}
 
+				// Characters outside the BMP are escaped as a UTF-16 surrogate pair. Join
+				// the pair, and replace a half without its counterpart.
+				if ( nCodePoint >= 0xD800 && nCodePoint <= 0xDBFF )
+				{
+					uchar32 nLowSurrogate = 0;
+					if ( m_cur + 6 <= m_end && m_cur[0] == '\\' && m_cur[1] == 'u'
+						&& V_isxdigit( m_cur[2] ) && V_isxdigit( m_cur[3] ) && V_isxdigit( m_cur[4] ) && V_isxdigit( m_cur[5] ) )
+					{
+						const char szHex[5] = { m_cur[2], m_cur[3], m_cur[4], m_cur[5], '\0' };
+						nLowSurrogate = (uchar32)strtoul( szHex, nullptr, 16 );
+					}
+					if ( nLowSurrogate >= 0xDC00 && nLowSurrogate <= 0xDFFF )
+					{
+						nCodePoint = 0x10000 + ( ( nCodePoint - 0xD800 ) << 10 ) + ( nLowSurrogate - 0xDC00 );
+						m_cur += 6;
+					}
+					else
+					{
+						nCodePoint = 0xFFFD;
+					}
+				}
+				else if ( nCodePoint >= 0xDC00 && nCodePoint <= 0xDFFF )
+				{
+					nCodePoint = 0xFFFD;
+				}
+
 				// Encode it in UTF-8
 				char utf8Encode[8];
 				int r = Q_UChar32ToUTF8( nCodePoint, utf8Encode );
