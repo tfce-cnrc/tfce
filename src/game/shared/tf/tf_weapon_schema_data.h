@@ -1,9 +1,9 @@
 //
 // Purpose: Weapon data read from the item schema instead of weapon scripts.
 //
-//			A weapon's data is the "weapon_data" block of its item definition,
-//			which the definition can have itself or inherit from any of its
-//			prefabs, like any other key. An item definition that becomes a
+//			A weapon's data is the "weapon_data" block in the "item_data" of its
+//			item definition, which the definition can have itself or inherit from any
+//			of its prefabs, like any other key. An item definition that becomes a
 //			different entity per player class can have a block per class in
 //			its "weapon_data" ("engineer" { ... }), applied over the rest for
 //			that class.

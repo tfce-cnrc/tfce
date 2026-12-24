@@ -64,18 +64,6 @@ CBaseEntity *CItemGeneration::GenerateItemFromScriptData( const CEconItemView *p
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Generate the base item for a class's loadout slot 
-//-----------------------------------------------------------------------------
-CBaseEntity *CItemGeneration::GenerateBaseItem( struct baseitemcriteria_t *pCriteria )
-{
-	int iChosenItem = ItemSystem()->GenerateBaseItem( pCriteria );
-	if ( iChosenItem == INVALID_ITEM_DEF_INDEX )
-		return nullptr;
-
-	return SpawnItem( iChosenItem, vec3_origin, vec3_angle, 1, nullptr );
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: Create a new instance of the chosen item
 //-----------------------------------------------------------------------------
 CBaseEntity *CItemGeneration::SpawnItem( int iChosenItem, const Vector &vecAbsOrigin, const QAngle &vecAbsAngles, int iItemLevel, const char *pszOverrideClassName )

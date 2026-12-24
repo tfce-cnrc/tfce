@@ -10,26 +10,6 @@
 #include "tf_item_inventory.h"
 
 //-----------------------------------------------------------------------------
-// Purpose: Generate the base item for a class's loadout slot 
-//-----------------------------------------------------------------------------
-item_definition_index_t CTFItemSystem::GenerateBaseItem( baseitemcriteria_t *pCriteria )
-{
-	Assert( pCriteria->iClass != 0 );
-	Assert( pCriteria->iSlot != LOADOUT_POSITION_INVALID );
-
-	// Some slots don't have base items (i.e. were added after launch)
-	if ( !TFInventoryManager()->SlotContainsBaseItems( pCriteria->iSlot ) )
-		return INVALID_ITEM_DEF_INDEX;
-
-	CItemSelectionCriteria criteria;
-	criteria.SetItemLevel( 1 );
-	criteria.BAddCondition( "baseitem", k_EOperator_String_EQ, "1", true );
-	InventoryManager()->AddBaseItemCriteria( pCriteria, &criteria );
-	int iChosenItem = GenerateRandomItem( &criteria );
-	return iChosenItem;
-}
-
-//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 CTFItemSystem *TFItemSystem( void )

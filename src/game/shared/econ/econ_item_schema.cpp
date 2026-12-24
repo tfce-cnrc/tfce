@@ -1760,6 +1760,13 @@ KeyValues	*CEconItemDefinition::GetDefinitionKey( const char *pszKeyName ) const
 }
 
 //-----------------------------------------------------------------------------
+KeyValues	*CEconItemDefinition::GetItemDataKey( const char *pszKeyName ) const
+{
+	KeyValues *pKVItemData = GetDefinitionKey( "item_data" );
+	return pKVItemData ? pKVItemData->FindKey( pszKeyName ) : nullptr;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Parse the styles sub-section of the visuals block.
 //-----------------------------------------------------------------------------
 void CEconItemDefinition::BInitStylesBlockFromKV( KeyValues *pKVStyles, perteamvisuals_t *pVisData, CUtlVector<CUtlString> *pVecErrors )
@@ -1994,6 +2001,10 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_pKVItem = new KeyValues( pKVItem->GetName() );
 	const bool bPrefabsMerged = MergeDefinitionPrefab( m_pKVItem, pKVItem );
 	SCHEMA_INIT_CHECK( bPrefabsMerged, "Item definition %s: uses too many prefabs, or prefabs that refer to each other", pKVItem->GetName() );
+
+	// Data specific to the type of item. Created empty in our copy if the definition has none.
+	KeyValues *pKVItemData = m_pKVItem->FindKey( "item_data", true );
+
 	m_bEnabled = m_pKVItem->GetBool( "enabled" );
 
     // initializing this one first so that it will be available for all the errors below
@@ -2102,25 +2113,25 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_pszBaseDisplayModel = m_pKVItem->GetString( "model_player", nullptr );
 	m_iDefaultSkin = m_pKVItem->GetInt( "default_skin", -1 );
 	m_pszWorldDisplayModel = m_pKVItem->GetString( "model_world", nullptr ); // Not the ideal method. c_models are better, but this is to solve a retrofit problem with the sticky launcher.
-	m_pszWorldExtraWearableModel = m_pKVItem->GetString( "extra_wearable", nullptr ); 
-	m_pszWorldExtraWearableViewModel = m_pKVItem->GetString( "extra_wearable_vm", nullptr );
+	m_pszWorldExtraWearableModel = pKVItemData->GetString( "extra_wearable", nullptr ); 
+	m_pszWorldExtraWearableViewModel = pKVItemData->GetString( "extra_wearable_vm", nullptr );
 	m_pszVisionFilteredDisplayModel = pKVItem->GetString( "model_vision_filtered", nullptr );
-	m_pszBrassModelOverride = m_pKVItem->GetString( "brass_eject_model", nullptr );
-	m_bHideBodyGroupsDeployedOnly = m_pKVItem->GetBool( "hide_bodygroups_deployed_only" );
-	m_bAttachToHands = m_pKVItem->GetInt( "attach_to_hands", 0 ) != 0;
-	m_bAttachToHandsVMOnly = m_pKVItem->GetInt( "attach_to_hands_vm_only", 0 ) != 0;
-	m_bFlipViewModel = m_pKVItem->GetInt( "flip_viewmodel", 0 ) != 0;
-	m_bActAsWearable = m_pKVItem->GetInt( "act_as_wearable", 0 ) != 0;
-	m_bActAsWeapon = m_pKVItem->GetInt( "act_as_weapon", 0 ) != 0;
+	m_pszBrassModelOverride = pKVItemData->GetString( "brass_eject_model", nullptr );
+	m_bHideBodyGroupsDeployedOnly = pKVItemData->GetBool( "hide_bodygroups_deployed_only" );
+	m_bAttachToHands = pKVItemData->GetInt( "attach_to_hands", 0 ) != 0;
+	m_bAttachToHandsVMOnly = pKVItemData->GetInt( "attach_to_hands_vm_only", 0 ) != 0;
+	m_bFlipViewModel = pKVItemData->GetInt( "flip_viewmodel", 0 ) != 0;
+	m_bActAsWearable = pKVItemData->GetInt( "act_as_wearable", 0 ) != 0;
+	m_bActAsWeapon = pKVItemData->GetInt( "act_as_weapon", 0 ) != 0;
 	m_bIsTool = m_pKVItem->GetBool( "is_tool", 0 ) || ( GetItemClass() && !V_stricmp( GetItemClass(), "tool" ) );
 	m_iDropType = StringFieldToInt( m_pKVItem->GetString("drop_type"), g_szDropTypeStrings, ARRAYSIZE(g_szDropTypeStrings) );
 
 	// Creation data
 	m_bHidden = m_pKVItem->GetInt( "hidden", 0 ) != 0;
 	m_bShouldShowInArmory = m_pKVItem->GetInt( "show_in_armory", 0 ) != 0;
-	m_bBaseItem = m_pKVItem->GetInt( "baseitem", 0 ) != 0;
-	m_pszItemLogClassname = m_pKVItem->GetString( "item_logname", nullptr );
-	m_pszItemIconClassname = m_pKVItem->GetString( "item_iconname", nullptr );
+	m_bBaseItem = false;	// Set by the game's schema
+	m_pszItemLogClassname = pKVItemData->GetString( "item_logname", nullptr );
+	m_pszItemIconClassname = pKVItemData->GetString( "item_iconname", nullptr );
 
 	// Tool data
 	m_pTool = nullptr;
@@ -2224,8 +2235,8 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		// Yes, this is sort of dumb.
 		CUtlVector<const char *> vecEquipRegionNames;
 
-		KeyValues *pKVMultiEquipRegions = m_pKVItem->FindKey( "equip_regions" ),
-				  *pKVSingleEquipRegion = m_pKVItem->FindKey( "equip_region" );
+		KeyValues *pKVMultiEquipRegions = pKVItemData->FindKey( "equip_regions" ),
+				  *pKVSingleEquipRegion = pKVItemData->FindKey( "equip_region" );
 
 		// Maybe we have multiple entries?
 		if ( pKVMultiEquipRegions )
@@ -2581,9 +2592,7 @@ CEconItemSchema::CEconItemSchema( )
 ,	m_dictWarnedAttributeNames( k_eDictCompareTypeCaseInsensitive )
 ,	m_mapItemsSorted( DefLessFunc(int) )
 ,	m_mapToolsItems( DefLessFunc(int) )
-,	m_mapPaintKitTools( DefLessFunc(uint32) )
 ,	m_mapPaintCanTools( DefLessFunc(attrib_value_t) )
-,	m_mapBaseItems( DefLessFunc(int) )
 ,	m_unVersion( 0 )
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 ,	m_pDefaultItemDefinition( nullptr )
@@ -2851,9 +2860,7 @@ void CEconItemSchema::Reset( void )
 	m_mapItemsName.Purge();
 	m_mapItemsSorted.Purge();
 	m_mapToolsItems.Purge();
-	m_mapPaintKitTools.Purge();
 	m_mapPaintCanTools.Purge();
-	m_mapBaseItems.Purge();
 	m_dictItemSets.PurgeAndDeleteElements();
 	m_mapAttributeControlledParticleSystems.Purge();
 
@@ -3634,9 +3641,7 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 	m_mapItemsSorted.Purge();
 	m_mapItemsName.Purge();
 	m_mapToolsItems.Purge();
-	m_mapPaintKitTools.Purge();
 	m_mapPaintCanTools.Purge();
-	m_mapBaseItems.Purge();
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 	if ( m_pDefaultItemDefinition )
@@ -3688,18 +3693,6 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 				{
 					m_mapToolsItems.Insert( nItemIndex, pItemDef );
 
-					// found paintkit tool, add to paintkit map
-					if ( pItemDef->GetEconTool() && !V_strcmp( pItemDef->GetEconTool()->GetTypeName(), "paintkit" ) )
-					{
-						uint32 unPaintKitDefIndex;
-						SCHEMA_INIT_CHECK( GetPaintKitDefIndex( pItemDef, &unPaintKitDefIndex ), "PaintKit Item [%d] is missing paintkit def index attr", pItemDef->GetDefinitionIndex() );
-						int iMapIndex = m_mapPaintKitTools.Find( unPaintKitDefIndex );
-						SCHEMA_INIT_CHECK( iMapIndex == m_mapPaintKitTools.InvalidIndex(), "Duplicate paintkit def index [%d]. Trying to add to item [%d], but item [%d] already has it.",
-											unPaintKitDefIndex, pItemDef->GetDefinitionIndex(), m_mapPaintKitTools[ iMapIndex ]->GetDefinitionIndex() );
-
-						m_mapPaintKitTools.Insert( unPaintKitDefIndex, pItemDef );
-					}
-
 					// found paint can tool, add to paint can map.  Several paint cans can share a color, first one wins.
 					if ( pItemDef->GetEconTool() && !V_strcmp( pItemDef->GetEconTool()->GetTypeName(), "paint_can" ) )
 					{
@@ -3711,11 +3704,6 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 							m_mapPaintCanTools.Insert( unPaintRGBAttrBits, pItemDef );
 						}
 					}
-				}
-
-				if ( pItemDef->IsBaseItem() )
-				{
-					m_mapBaseItems.Insert( nItemIndex, pItemDef );
 				}
 
 				// Cache off bundles for the link phase below.
@@ -4313,18 +4301,6 @@ bool IsPaintKitTool( const CEconItemDefinition *pItemDef )
 {
 	static CSchemaItemDefHandle pPaintkitToolItemDef( "Paintkit" );
 	return pItemDef->GetRemappedItemDefIndex() == pPaintkitToolItemDef->GetDefinitionIndex();
-}
-
-
-const CEconItemDefinition *CEconItemSchema::GetPaintKitItemDefinition( uint32 unPaintKitDefIndex ) const
-{
-	int iIndex = m_mapPaintKitTools.Find( unPaintKitDefIndex );
-	if ( iIndex != m_mapPaintKitTools.InvalidIndex() )
-	{
-		return m_mapPaintKitTools[ iIndex ];
-	}
-
-	return nullptr;
 }
 
 

@@ -80,6 +80,9 @@ enum loadout_positions_t
 	CLASS_LOADOUT_POSITION_COUNT,
 };
 
+/// Weapons go in the slots before this one
+constexpr int LOADOUT_WEAPON_POSITION_COUNT = LOADOUT_POSITION_PDA2 + 1;
+
 const loadout_positions_t FIRST_LOADOUT_SLOT_WITH_CHARGE_METER( LOADOUT_POSITION_PRIMARY );
 const loadout_positions_t LAST_LOADOUT_SLOT_WITH_CHARGE_METER( LOADOUT_POSITION_MISC2 );
 

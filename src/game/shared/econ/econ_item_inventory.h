@@ -24,7 +24,6 @@
 
 class CPlayerInventory;
 class CEconItem;
-struct baseitemcriteria_t;
 class CEconItemViewHandle;
 #ifdef CLIENT_DLL
 class ITexture;
@@ -195,9 +194,6 @@ public:
 	void GameServerSteamAPIActivated();
 
 	virtual CPlayerInventory *GetInventoryForAccount( uint32 iAccountID );
-
-	// We're generating a base item. We need to add the game-specific keys to the criteria so that it'll find the right base item.
-	virtual void		AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CItemSelectionCriteria *pSelectionCriteria ) { return; }
 
 #ifdef CLIENT_DLL
 	// Must be implemented by derived class

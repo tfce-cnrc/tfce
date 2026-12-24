@@ -35,9 +35,6 @@ public:
 	// Generate an item from the specified item data
 	CBaseEntity *GenerateItemFromScriptData( const CEconItemView *pData, const Vector &vecOrigin, const QAngle &vecAngles, const char *pszOverrideClassName );
 
-	// Generate the base item for a class's loadout slot 
-	CBaseEntity *GenerateBaseItem( struct baseitemcriteria_t *pCriteria );
-
 private:
 	// Create a new instance of the chosen item
 	CBaseEntity *SpawnItem( int iChosenItem, const Vector &vecAbsOrigin, const QAngle &vecAbsAngles, int iItemLevel, const char *pszOverrideClassName );

@@ -472,13 +472,14 @@ bool CTFTauntInfo::BInitFromKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErro
 void CTFItemDefinition::InternalInitialize()
 {
 	m_bValidPaintkitsGenerated = false;
+	m_eItemType = EItemType::None;
 	m_iDefaultLoadoutSlot = LOADOUT_POSITION_INVALID;
 	m_iAnimationSlot = -1;
 
 	m_vbClassUsability.ClearAll();
-	for ( int i = 0; i < ARRAYSIZE( m_iLoadoutSlots ); i++ )
+	for ( int i = 0; i < ARRAYSIZE( m_unLoadoutSlots ); i++ )
 	{
-		m_iLoadoutSlots[i] = LOADOUT_POSITION_INVALID;
+		m_unLoadoutSlots[i] = 0;
 		m_pszPlayerDisplayModel[i] = nullptr;
 		m_pszPlayerDisplayModelAlt[i] = nullptr;
 		m_unEquipRegionMaskPerClass[i] = 0;
@@ -505,84 +506,15 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 	// Our superclass should initialize our raw definition, including any prefab work.
 	KeyValues *pKVInitValues = GetRawDefinition();
 	Assert( pKVInitValues );
+	KeyValues *pKVItemData = pKVInitValues->FindKey( "item_data", true );
 
 	// Reset default properties.
 	InternalInitialize();
 
-	// Get the default loadout slot
-	const char *pszLoadoutSlot = pKVInitValues->GetString("item_slot", "");
-	if ( *pszLoadoutSlot )
-	{
-		if ( !V_strcmp( pszLoadoutSlot, "head" ) )
-		{
-			pszLoadoutSlot = "misc";
-		}
-
-		m_iDefaultLoadoutSlot = StringFieldToInt( pszLoadoutSlot, GetItemSchema()->GetLoadoutStrings(), true );
-		SCHEMA_INIT_CHECK(
-			m_iDefaultLoadoutSlot >= 0,
-			"Item definition %i \"%s\" used unknown loadout slot: %s!", GetDefinitionIndex(), GetItemBaseName(), pszLoadoutSlot );
-	}
-	
-	// Class usability--use our copy of kv item
-	KeyValues *pClasses = pKVInitValues->FindKey( "used_by_classes" );
-	if ( pClasses )
-	{
-		KeyValues *pKVClass = pClasses->GetFirstSubKey();
-		while ( pKVClass )
-		{
-			int iClass = StringFieldToInt( pKVClass->GetName(), GetItemSchema()->GetClassUsabilityStrings() );
-			if ( iClass > -1 )
-			{
-				m_vbClassUsability.Set(iClass);
-				m_iLoadoutSlots[iClass] = m_iDefaultLoadoutSlot;
-
-				// If the value is "1", the class uses this item in the default loadout slot.
-				const char *pszValue = pKVClass->GetString();
-				if ( pszValue[0] != '1' )
-				{
-					int iSlot = StringFieldToInt( pszValue, GetItemSchema()->GetLoadoutStrings() );
-					Assert( iSlot != -1 );
-					if ( iSlot != -1 )
-					{
-						m_iLoadoutSlots[iClass] = iSlot;
-					}
-				}
-			}
-
-			pKVClass = pKVClass->GetNextKey();
-		}
-
-		// add "all_class" if applicable
-		if ( CanBeUsedByAllClasses() )
-		{
-			auto *pKVAllClassKey = new KeyValues( "all_class", "all_class", "1" );
-			pClasses->AddSubKey( pKVAllClassKey );
-		}
-	}
-
-	// Verify that no items are set up to be equipped in a wearable slot for some classes and a
-	// non-wearable slot other times. "Is this in a wearable slot?" is used to determine whether
-	// or not content can be allowed to stream, so we don't allow an item to overlap.
-	bool bHasAnyWearableSlots = false,
-		 bHasAnyNonwearableSlots = false;
-
-	for ( int iLoadoutSlot : m_iLoadoutSlots )
-	{
-		if ( iLoadoutSlot != LOADOUT_POSITION_INVALID )
-		{
-			const bool bThisIsWearableSlot = IsWearableSlot( iLoadoutSlot );
-
-			(bThisIsWearableSlot ? bHasAnyWearableSlots : bHasAnyNonwearableSlots) = true;
-		}
-	}
-
-	SCHEMA_INIT_CHECK(
-		!(bHasAnyWearableSlots && bHasAnyNonwearableSlots),
-		"Item definition %i \"%s\" used in both wearable and not wearable slots!", GetDefinitionIndex(), GetItemBaseName() );
+	SCHEMA_INIT_SUBSTEP( InitUsage( pKVInitValues, pVecErrors ) );
 
 	// "anim_slot"
-	const char *pszAnimSlot = pKVInitValues->GetString("anim_slot");
+	const char *pszAnimSlot = pKVItemData->GetString("anim_slot");
 	if ( pszAnimSlot && pszAnimSlot[0] )
 	{
 		if ( Q_stricmp(pszAnimSlot, "FORCE_NOT_USED") == 0 )
@@ -608,7 +540,7 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 	}
 #endif
 
-	KeyValues *pTauntKV = pKVInitValues->FindKey( "taunt" );
+	KeyValues *pTauntKV = pKVItemData->FindKey( "taunt" );
 	if ( pTauntKV )
 	{
 		Assert( !m_pTauntData );
@@ -631,7 +563,10 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 	}
 
 	// Auto-generated tags based on slot/class.
-	m_vecTags.AddToTail( GetItemSchema()->GetHandleForTag( CFmtStr( "auto__slot_%s", pszLoadoutSlot ).Get() ) );
+	if ( m_iDefaultLoadoutSlot != LOADOUT_POSITION_INVALID )
+	{
+		m_vecTags.AddToTail( GetItemSchema()->GetHandleForTag( CFmtStr( "auto__slot_%s", GetItemSchema()->GetLoadoutStrings()[m_iDefaultLoadoutSlot] ).Get() ) );
+	}
 
 	for ( int i = 0; i < m_vbClassUsability.GetNumBits(); i++ )
 	{
@@ -646,7 +581,155 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 	m_bHasDetailedIcon = pKVInitValues->GetBool( "has_detailed_icon" );
 #endif // CLIENT_DLL
 
-	SCHEMA_INIT_SUBSTEP( InitEquipRegionsPerClass( pKVInitValues, pVecErrors ) );
+	SCHEMA_INIT_SUBSTEP( InitEquipRegionsPerClass( pKVItemData, pVecErrors ) );
+
+	return SCHEMA_INIT_SUCCESS();
+}
+
+/// Values of "item_type", indexed by EItemType
+static const char *s_pszItemTypes[] =
+{
+	"",
+	"weapon",
+	"cosmetic",
+	"taunt",
+	"action",
+};
+static_assert( ARRAYSIZE( s_pszItemTypes ) == (int)EItemType::Count );
+
+static_assert( CLASS_LOADOUT_POSITION_COUNT <= 32, "Loadout slots are kept in 32-bit masks" );
+
+/// Finds a playable class by its schema name. Class numbers aren't accepted.
+static int FindClassByName( const char *pszName )
+{
+	const int iClass = StringFieldToInt( pszName, GetItemSchema()->GetClassUsabilityStrings(), true );
+	return ( iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_LAST_NORMAL_CLASS ) ? iClass : TF_CLASS_UNDEFINED;
+}
+
+/// Finds a weapon slot by its schema name. Slot numbers aren't accepted.
+static int FindWeaponSlotByName( const char *pszName )
+{
+	const int iSlot = StringFieldToInt( pszName, GetItemSchema()->GetLoadoutStrings(), true );
+	return ( iSlot >= 0 && iSlot < LOADOUT_WEAPON_POSITION_COUNT ) ? iSlot : LOADOUT_POSITION_INVALID;
+}
+
+static int GetLowestSlot( uint32 unSlots )
+{
+	for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
+	{
+		if ( unSlots & ( 1u << iSlot ) )
+			return iSlot;
+	}
+	return LOADOUT_POSITION_INVALID;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Reads the item's type, and the classes and slots it's used in from the
+//			"usage" block of its "item_data". Weapons list slots for each class, as
+//			"<class>" { "<slot>" "1" }. The slot of other items follows from their
+//			type, so they only list classes, as "<class>" "1".
+//-----------------------------------------------------------------------------
+bool CTFItemDefinition::InitUsage( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors )
+{
+	const char *pszItemType = pKVItem->GetString( "item_type" );
+	if ( *pszItemType )
+	{
+		const int iItemType = StringFieldToInt( pszItemType, s_pszItemTypes, ARRAYSIZE( s_pszItemTypes ), true );
+		SCHEMA_INIT_CHECK( iItemType > 0, "Item definition %i \"%s\" has unknown \"item_type\" \"%s\"", GetDefinitionIndex(), GetItemBaseName(), pszItemType );
+		if ( iItemType > 0 )
+		{
+			m_eItemType = (EItemType)iItemType;
+		}
+	}
+
+	int iTypeSlot = LOADOUT_POSITION_INVALID;
+	switch ( m_eItemType )
+	{
+	case EItemType::Cosmetic:	iTypeSlot = LOADOUT_POSITION_MISC;		break;
+	case EItemType::Taunt:		iTypeSlot = LOADOUT_POSITION_TAUNT;		break;
+	case EItemType::Action:		iTypeSlot = LOADOUT_POSITION_ACTION;	break;
+	default:					break;
+	}
+
+	KeyValues *pKVUsage = GetItemDataKey( "usage" );
+	if ( !pKVUsage )
+		return SCHEMA_INIT_SUCCESS();
+
+	if ( m_eItemType == EItemType::None )
+	{
+		Warning( "Item definition %s: \"usage\" is ignored without an \"item_type\"\n", GetDefinitionName() );
+		return SCHEMA_INIT_SUCCESS();
+	}
+
+	FOR_EACH_SUBKEY( pKVUsage, pKVClass )
+	{
+		const int iClass = FindClassByName( pKVClass->GetName() );
+		if ( iClass == TF_CLASS_UNDEFINED )
+		{
+			Warning( "Item definition %s: \"usage\" names unknown class \"%s\"\n", GetDefinitionName(), pKVClass->GetName() );
+			continue;
+		}
+
+		const bool bIsBlock = pKVClass->GetDataType() == KeyValues::TYPE_NONE;
+		if ( bIsBlock != ( m_eItemType == EItemType::Weapon ) )
+		{
+			Warning( bIsBlock ? "Item definition %s: \"usage\" lists slots for \"%s\", but only weapons have them\n"
+				: "Item definition %s: \"usage\" lists no slots for \"%s\"\n", GetDefinitionName(), pKVClass->GetName() );
+			continue;
+		}
+
+		uint32 unSlots = 0;
+		if ( !bIsBlock )
+		{
+			unSlots = pKVClass->GetBool() ? ( 1u << iTypeSlot ) : 0;
+		}
+		else
+		{
+			FOR_EACH_VALUE( pKVClass, pKVSlot )
+			{
+				const int iSlot = FindWeaponSlotByName( pKVSlot->GetName() );
+				if ( iSlot == LOADOUT_POSITION_INVALID )
+				{
+					Warning( "Item definition %s: \"usage\" names unknown weapon slot \"%s\"\n", GetDefinitionName(), pKVSlot->GetName() );
+					continue;
+				}
+
+				// Later keys win, like in the rest of the schema
+				if ( pKVSlot->GetBool() )
+				{
+					unSlots |= 1u << iSlot;
+				}
+				else
+				{
+					unSlots &= ~( 1u << iSlot );
+				}
+			}
+		}
+
+		m_unLoadoutSlots[iClass] = unSlots;
+		m_vbClassUsability.Set( iClass, unSlots != 0 );
+	}
+
+	// The default slot is the one most classes use, the lowest of them if there are several
+	m_iDefaultLoadoutSlot = iTypeSlot;
+	if ( m_eItemType == EItemType::Weapon )
+	{
+		int nMostClasses = 0;
+		for ( int iSlot = 0; iSlot < LOADOUT_WEAPON_POSITION_COUNT; iSlot++ )
+		{
+			int nClasses = 0;
+			for ( uint32 unSlots : m_unLoadoutSlots )
+			{
+				nClasses += ( unSlots >> iSlot ) & 1;
+			}
+
+			if ( nClasses > nMostClasses )
+			{
+				nMostClasses = nClasses;
+				m_iDefaultLoadoutSlot = iSlot;
+			}
+		}
+	}
 
 	return SCHEMA_INIT_SUCCESS();
 }
@@ -656,7 +739,7 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 //			"equip_regions_per_class" block lists for that class, as
 //			"<class>" { "<region>" "1" }
 //-----------------------------------------------------------------------------
-bool CTFItemDefinition::InitEquipRegionsPerClass( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors )
+bool CTFItemDefinition::InitEquipRegionsPerClass( KeyValues *pKVItemData, CUtlVector<CUtlString> *pVecErrors )
 {
 	for ( int i = 0; i < LOADOUT_COUNT; i++ )
 	{
@@ -664,7 +747,7 @@ bool CTFItemDefinition::InitEquipRegionsPerClass( KeyValues *pKVItem, CUtlVector
 		m_unEquipRegionConflictMaskPerClass[i] = GetEquipRegionConflictMask();
 	}
 
-	KeyValues *pKVPerClass = pKVItem ? pKVItem->FindKey( "equip_regions_per_class" ) : nullptr;
+	KeyValues *pKVPerClass = pKVItemData->FindKey( "equip_regions_per_class" );
 	if ( !pKVPerClass )
 		return SCHEMA_INIT_SUCCESS();
 
@@ -710,7 +793,10 @@ bool CTFItemDefinition::BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVIt
 		if ( iClassUsage & (1 << i) || (iClassUsage & 1) )
 		{
 			m_vbClassUsability.Set(i);
-			m_iLoadoutSlots[i] = m_iDefaultLoadoutSlot;
+			if ( m_unLoadoutSlots[i] == 0 && m_iDefaultLoadoutSlot != LOADOUT_POSITION_INVALID )
+			{
+				m_unLoadoutSlots[i] = 1u << m_iDefaultLoadoutSlot;
+			}
 		}
 	}
 
@@ -875,14 +961,15 @@ const char *CTFStyleInfo::GetPlayerDisplayModel( int iClass, int iTeam ) const
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Return the load-out slot that this item must be placed into
+// Purpose: Return the load-out slot that this item is placed into, the lowest one if
+//			the class can place it in several
 //-----------------------------------------------------------------------------
 int CTFItemDefinition::GetLoadoutSlot( int iLoadoutClass ) const
 {
 	if ( iLoadoutClass <= 0 || iLoadoutClass >= LOADOUT_COUNT )
 		return m_iDefaultLoadoutSlot;
 
-	return m_iLoadoutSlots[iLoadoutClass];
+	return GetLowestSlot( m_unLoadoutSlots[iLoadoutClass] );
 }
 
 //-----------------------------------------------------------------------------
@@ -948,22 +1035,6 @@ const CUtlVector< uint32 >& CTFItemDefinition::GetValidPaintkits() const
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTFItemDefinition::FilloutSlotUsage( CBitVec<LOADOUT_COUNT> *pBV ) const
-{
-	pBV->ClearAll();
-
-	for ( int iLoadoutSlot : m_iLoadoutSlots )
-	{
-		if ( iLoadoutSlot == LOADOUT_POSITION_INVALID )
-			continue;
-
-		pBV->Set( iLoadoutSlot );
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 bool CTFItemDefinition::CanBeUsedByAllClasses( void ) const
 {
 	// Right now, Civilian isn't a real class, so we only have 9 classes in this check
@@ -980,9 +1051,12 @@ bool CTFItemDefinition::CanBeUsedByAllClasses( void ) const
 //-----------------------------------------------------------------------------
 bool CTFItemDefinition::CanBePlacedInSlot( int nSlot ) const
 {
-	for ( int iLoadoutSlot : m_iLoadoutSlots )
+	if ( !IsValidItemSlot( nSlot ) )
+		return false;
+
+	for ( uint32 unSlots : m_unLoadoutSlots )
 	{
-		if ( iLoadoutSlot == nSlot )
+		if ( unSlots & ( 1u << nSlot ) )
 			return true;
 	}
 	return false;
@@ -1130,6 +1204,14 @@ void CTFItemSchema::Reset()
 	m_vecMvMMaps.Purge();
 	m_vecMvMMissions.Purge();
 
+	for ( auto &unClassWeapons : m_unBaseWeapons )
+	{
+		for ( item_definition_index_t &unDefIndex : unClassWeapons )
+		{
+			unDefIndex = INVALID_ITEM_DEF_INDEX;
+		}
+	}
+
 	CEconItemSchema::Reset();
 }
 
@@ -1176,6 +1258,8 @@ bool CTFItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlStr
 	
 	SCHEMA_INIT_SUBSTEP( CEconItemSchema::BInitSchema( pKVRawDefinition, pVecErrors ) );
 
+	InitBaseItems( pKVRawDefinition->FindKey( "base_weapons" ) );
+
 	KeyValues *pKVMvmMaps = pKVRawDefinition->FindKey( "mvm_maps" );
 	SCHEMA_INIT_SUBSTEP( BInitMvmMissions( pKVMvmMaps, pVecErrors ) );
 
@@ -1194,6 +1278,128 @@ bool CTFItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlStr
 #endif
 
 	return SCHEMA_INIT_SUCCESS();
+}
+
+/// The weapon a class can use in a slot, or nullptr with the reason why the item isn't one
+static const CTFItemDefinition *GetWeaponForSlot( const CEconItemDefinition *pItemDef, int iClass, int iSlot, const char **ppszProblem )
+{
+	const auto *pDef = static_cast< const CTFItemDefinition * >( pItemDef );
+	if ( !pDef )
+	{
+		*ppszProblem = "doesn't exist";
+		return nullptr;
+	}
+
+	if ( pDef->GetItemType() != EItemType::Weapon )
+	{
+		*ppszProblem = "isn't a weapon";
+		return nullptr;
+	}
+
+	if ( !pDef->CanBeUsedInSlot( iClass, iSlot ) )
+	{
+		*ppszProblem = "isn't used by the class in that slot";
+		return nullptr;
+	}
+
+	return pDef;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Finds each class's stock weapons from the "base_weapons" block, as
+//			"<class>" { "<slot>" "<item definition index>" }. A slot whose entry is
+//			missing or can't be used gets the first weapon that fits it. It's left
+//			empty if there is none.
+//-----------------------------------------------------------------------------
+void CTFItemSchema::InitBaseItems( KeyValues *pKVBaseWeapons )
+{
+	// Keep the last value given for each slot, so that is the only one checked
+	const char *pszEntries[LOADOUT_COUNT][LOADOUT_WEAPON_POSITION_COUNT] = {};
+	if ( pKVBaseWeapons )
+	{
+		FOR_EACH_TRUE_SUBKEY( pKVBaseWeapons, pKVClass )
+		{
+			const int iClass = FindClassByName( pKVClass->GetName() );
+			if ( iClass == TF_CLASS_UNDEFINED )
+			{
+				Warning( "\"base_weapons\" names unknown class \"%s\"\n", pKVClass->GetName() );
+				continue;
+			}
+
+			FOR_EACH_VALUE( pKVClass, pKVSlot )
+			{
+				const int iSlot = FindWeaponSlotByName( pKVSlot->GetName() );
+				if ( iSlot == LOADOUT_POSITION_INVALID )
+				{
+					Warning( "\"base_weapons\" names unknown weapon slot \"%s\" for %s\n", pKVSlot->GetName(), pKVClass->GetName() );
+					continue;
+				}
+
+				pszEntries[iClass][iSlot] = pKVSlot->GetString();
+			}
+		}
+	}
+
+	const ItemDefinitionMap_t &mapItems = GetItemDefinitionMap();
+	const SortedItemDefinitionMap_t &mapSortedItems = GetSortedItemDefinitionMap();
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	{
+		for ( int iSlot = 0; iSlot < LOADOUT_WEAPON_POSITION_COUNT; iSlot++ )
+		{
+			const char *pszClass = GetClassUsabilityStrings()[iClass];
+			const char *pszSlot = GetLoadoutStrings()[iSlot];
+			const char *pszEntry = pszEntries[iClass][iSlot];
+			const CTFItemDefinition *pBaseDef = nullptr;
+
+			if ( pszEntry && *pszEntry )
+			{
+				// Looked up in the map, since GetItemDefinition gives the default definition for unknown indices
+				char *pszEnd = nullptr;
+				const long nDefIndex = strtol( pszEntry, &pszEnd, 10 );
+				const bool bIsIndex = *pszEnd == '\0' && nDefIndex >= 0 && nDefIndex < INVALID_ITEM_DEF_INDEX;
+				const int iMapIndex = bIsIndex ? mapItems.Find( (int)nDefIndex ) : mapItems.InvalidIndex();
+
+				const char *pszProblem = nullptr;
+				pBaseDef = GetWeaponForSlot( mapItems.IsValidIndex( iMapIndex ) ? mapItems[iMapIndex] : nullptr, iClass, iSlot, &pszProblem );
+				if ( !pBaseDef )
+				{
+					Warning( "\"base_weapons\": %s's %s item %s %s\n", pszClass, pszSlot, pszEntry, pszProblem );
+				}
+			}
+
+			if ( !pBaseDef )
+			{
+				FOR_EACH_MAP( mapSortedItems, i )
+				{
+					const char *pszProblem = nullptr;
+					const CTFItemDefinition *pDef = GetWeaponForSlot( mapSortedItems[i], iClass, iSlot, &pszProblem );
+					if ( pDef && !pDef->IsHidden() )
+					{
+						pBaseDef = pDef;
+						Warning( "\"base_weapons\" has no usable %s item for %s, using %d (%s)\n", pszSlot, pszClass, pDef->GetDefinitionIndex(), pDef->GetDefinitionName() );
+						break;
+					}
+				}
+			}
+
+			if ( pBaseDef )
+			{
+				m_unBaseWeapons[iClass][iSlot] = pBaseDef->GetDefinitionIndex();
+				GetItemDefinition( pBaseDef->GetDefinitionIndex() )->SetBaseItem( true );
+			}
+		}
+	}
+
+	// Action items the game mode hands out, see CTFInventoryManager::GetBaseItemForClass
+	static const char *s_pszBaseActionItems[] = { "TF_WEAPON_SPELLBOOK", "TF_WEAPON_GRAPPLINGHOOK", "Default Power Up Canteen (MvM)" };
+	for ( const char *pszName : s_pszBaseActionItems )
+	{
+		CEconItemDefinition *pDef = GetItemDefinitionByName( pszName );
+		if ( pDef )
+		{
+			pDef->SetBaseItem( true );
+		}
+	}
 }
 
 bool CTFItemSchema::BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors )
