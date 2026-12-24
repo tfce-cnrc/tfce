@@ -21,7 +21,6 @@
 #include <vgui/ISurface.h>
 #include "tf/c_tf_player.h"
 #include "tf/c_tf_team.h"
-#include "tf/tf_steamstats.h"
 #include "filesystem.h"
 #include "dmxloader/dmxloader.h"
 #include "fmtstr.h"
@@ -32,7 +31,6 @@
 #include "tf_hud_freezepanel.h"
 #include "tf_gamerules.h"
 #include "tf_mapinfo.h"
-#include <vgui_controls/MessageBox.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -193,7 +191,7 @@ CTFStatPanel::CTFStatPanel( const char *pElementName )
 
 	m_pClassImage = new CTFClassImage( this, "StatPanelClassImage" );
 
-	// Read stats from disk.  (Definitive stat store for X360; for PC, whatever we get from Steam is authoritative.)
+	// Read stats from disk, the only place they're stored
 	ReadStats();
 
 	RegisterForRenderGroup( "mid" );
@@ -365,7 +363,6 @@ void CTFStatPanel::UpdateStats( int iClass, const RoundStats_t &stats, bool bAli
 	IGameEvent * event = gameeventmanager->CreateEvent( "player_stats_updated" );
 	if ( event )
 	{
-		event->SetBool( "forceupload", false );
 		gameeventmanager->FireEventClientSide( event );
 	}
 
@@ -390,7 +387,6 @@ void CTFStatPanel::UpdateMapStats( map_identifier_t iMapID, const RoundMapStats_
 	IGameEvent * event = gameeventmanager->CreateEvent( "player_stats_updated" );
 	if ( event )
 	{
-		event->SetBool( "forceupload", false );
 		gameeventmanager->FireEventClientSide( event );
 	}
 
@@ -420,9 +416,7 @@ void CTFStatPanel::TestStatPanel( TFStatType_t statType, RecordBreakType_t recor
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Writes stat file.  Used as primary storage for X360.  For PC,
-//			Steam is authoritative but we write stat file for debugging (although
-//			we never read it).
+// Purpose: Writes the stat file, if the stats have changed
 //-----------------------------------------------------------------------------
 void CTFStatPanel::WriteStats( void )
 {
@@ -863,35 +857,8 @@ void CTFStatPanel::ClearStatsInMemory( void )
 //-----------------------------------------------------------------------------
 void CTFStatPanel::ResetStats( void )
 {
-	// Only allow this action if the player is connected to steam.
-	// Otherwise, our stat panel stats, stat file, and local steam context stats will be out of sync because UploadStats will fail.
-	if ( !steamapicontext->SteamUserStats() )
-	{
-		auto *msg = new MessageBox( "#TF_SteamRequired", "#TF_SteamRequiredResetStats" );
-		if ( msg != nullptr )
-		{
-			msg->AddActionSignalTarget(this);
-			msg->MoveToFront();
-			msg->DoModal();
-		}
-		return;
-	}
-
-	// The following operations are order dependent:
-
-	// Nukes the panel's version of the stats. Note that after this is called the local steam stats are out of sync.
 	ClearStatsInMemory();
-
-	// WriteStats will write out our stat file (not really used on the PC, authoritative on the XBox 360).
 	WriteStats();
-
-	// At this point local and remote steam stats are out of sync.
-
-	// Nuke the players stats on steam to seal the deal.
-	steamapicontext->SteamUserStats()->ResetAllStats( false );
-
-	// UploadStats will pull the players' class stats from CTFStatPanel and stomp the steam stats in memory.
-	g_TFSteamStats.UploadStats();
 }
 
 //-----------------------------------------------------------------------------
