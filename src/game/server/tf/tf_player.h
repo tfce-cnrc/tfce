@@ -257,6 +257,8 @@ public:
 	void		RemoveAllItems( bool removeSuit ) override;
 
 	bool		BumpWeapon( CBaseCombatWeapon *pWeapon ) override;
+	/// Does the player already have a weapon of this type, that isn't in another slot than the item?
+	bool		OwnsWeaponTypeInSlot( const char *pszWeapon, int iSubType, const CEconItemView *pItem );
 	bool				DropCurrentWeapon( void );
 	void				DropFlag( bool bSilent = false );
 	void				DropRune( bool bApplyForce = true, int nTeam = TEAM_ANY );

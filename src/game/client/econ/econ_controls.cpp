@@ -1199,8 +1199,7 @@ void CEconItemDetailsRichText::DataText_AppendUsageData( const CEconItemDefiniti
 		if ( !pDef->CanBeUsedByClass(i) )
 			continue;
 
-		int iClassSlot = pDef->GetLoadoutSlot(i);
-		if ( iClassSlot != iDefaultSlot )
+		if ( pDef->HasSeveralSlots(i) || pDef->GetLoadoutSlot(i) != iDefaultSlot )
 		{
 			bHasPerClassSlots = true;
 			break;
@@ -1222,18 +1221,23 @@ void CEconItemDetailsRichText::DataText_AppendUsageData( const CEconItemDefiniti
 			if ( !pDef->CanBeUsedByClass(i) )
 				continue;
 
-			if ( bFirst )
+			for ( int iClassSlot = 0; iClassSlot < CLASS_LOADOUT_POSITION_COUNT; iClassSlot++ )
 			{
-				bFirst = false;
-				AddDataText( "#TF_Armory_Item_SlotUsageClassHeader", false );
-			}
-			else
-			{
-				AddDataText( ", " );
-			}
+				if ( !( pDef->GetLoadoutSlots(i) & ( 1u << iClassSlot ) ) )
+					continue;
 
-			int iClassSlot = pDef->GetLoadoutSlot(i);
-			AddDataText( "#TF_Armory_Item_SlotUsageClass", false, g_pVGuiLocalize->Find( ItemSystem()->GetItemSchema()->GetLoadoutStringsForDisplay()[iClassSlot] ), g_pVGuiLocalize->Find( g_aPlayerClassNames[i] ) );
+				if ( bFirst )
+				{
+					bFirst = false;
+					AddDataText( "#TF_Armory_Item_SlotUsageClassHeader", false );
+				}
+				else
+				{
+					AddDataText( ", " );
+				}
+
+				AddDataText( "#TF_Armory_Item_SlotUsageClass", false, g_pVGuiLocalize->Find( ItemSystem()->GetItemSchema()->GetLoadoutStringsForDisplay()[iClassSlot] ), g_pVGuiLocalize->Find( g_aPlayerClassNames[i] ) );
+			}
 		}
 		if ( !bFirst )
 		{

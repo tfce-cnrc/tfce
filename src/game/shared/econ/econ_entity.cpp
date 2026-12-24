@@ -718,7 +718,7 @@ bool CEconEntity::ValidateEntityAttachedToPlayer( bool &bShouldRetry )
 	if ( !pInv->GetInventoryItemByItemID( pScriptItem->GetItemID() ) && !bSkipInventoryCheck )
 	{
 		// If it's a base item, we allow it.
-		CEconItemView *pBaseItem = TFInventoryManager()->GetBaseItemForClass( iClass, pScriptItem->GetStaticData()->GetLoadoutSlot(iClass) );
+		CEconItemView *pBaseItem = TFInventoryManager()->GetBaseItemForClass( iClass, pScriptItem->GetLoadoutSlot(iClass) );
 		if ( *pScriptItem != *pBaseItem )
 		{
 			const wchar_t *pwzItemName = pScriptItem->GetItemName();

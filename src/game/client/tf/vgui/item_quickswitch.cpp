@@ -352,7 +352,7 @@ bool CItemQuickSwitchPanel::CalculateClassAndSlot( void )
 		if ( !pWpn )
 			return false;
 
-		m_iSlot = pWpn->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( m_iClass );
+		m_iSlot = pWpn->GetAttributeContainer()->GetItem()->GetLoadoutSlot( m_iClass );
 		if ( m_iSlot == LOADOUT_POSITION_INVALID )
 			return false;
 	}

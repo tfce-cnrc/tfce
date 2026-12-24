@@ -977,6 +977,26 @@ int CTFItemDefinition::GetLoadoutSlot( int iLoadoutClass ) const
 }
 
 //-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFItemDefinition::CanBeUsedInSlot( int iClass, int iSlot ) const
+{
+	if ( !IsValidItemSlot( iSlot ) )
+		return false;
+
+	if ( IsCosmeticSlot( iSlot ) )
+	{
+		iSlot = LOADOUT_POSITION_COSMETIC1;
+	}
+	else if ( IsTauntSlot( iSlot ) )
+	{
+		iSlot = LOADOUT_POSITION_TAUNT;
+	}
+
+	return ( GetLoadoutSlots( iClass ) & ( 1u << iSlot ) ) != 0;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Returns true if this item is in a wearable slot, or is acting as a wearable
 //-----------------------------------------------------------------------------
 bool CTFItemDefinition::IsAWearable() const

@@ -278,6 +278,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	CTFWeaponInfo const	&GetTFWpnData() const;
 	bool LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo ) OVERRIDE;
 	void BindWeaponInfo();
+	int GetSlot() const override;
 	virtual int GetWeaponID( void ) const;
 	bool IsWeapon( int iWeapon ) const;
 	virtual int	GetDamageType() const { return g_aWeaponDamageTypes[ GetWeaponID() ]; }

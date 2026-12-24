@@ -970,7 +970,7 @@ void CHudUpgradePanel::OnItemPanelMousePressed( vgui::Panel *panel )
 
 	if ( pItemPanel && pItemPanel->GetItem() && IsVisible() && m_pActiveTabPanel )
 	{
-		int iLoadoutSlot = pItemPanel->GetItem()->GetStaticData()->GetLoadoutSlot( m_hPlayer->GetPlayerClass()->GetClassIndex() );
+		int iLoadoutSlot = pItemPanel->GetItem()->GetLoadoutSlot( m_hPlayer->GetPlayerClass()->GetClassIndex() );
 		if ( m_iWeaponSlotBeingUpgraded == iLoadoutSlot )
 			return;
 
@@ -1365,7 +1365,7 @@ void CHudUpgradePanel::UpdateHighlights( void )
 			CItemModelPanel *pItemPanel = m_pItemPanels[ i ];
 			if ( pItemPanel )
 			{
-				int iLoadoutSlot = pItemPanel->GetItem()->GetStaticData()->GetLoadoutSlot( m_hPlayer->GetPlayerClass()->GetClassIndex() );
+				int iLoadoutSlot = pItemPanel->GetItem()->GetLoadoutSlot( m_hPlayer->GetPlayerClass()->GetClassIndex() );
 				if ( m_iWeaponSlotBeingUpgraded == iLoadoutSlot )
 				{
 					int x, y;
@@ -1904,7 +1904,7 @@ void CHudUpgradePanel::OnCommand( const char *command )
 
 				nPrevLoadoutSlot = nLoadoutSlot;
 
-				nLoadoutSlot = pItemPanel->GetItem()->GetStaticData()->GetLoadoutSlot( m_hPlayer->GetPlayerClass()->GetClassIndex() );
+				nLoadoutSlot = pItemPanel->GetItem()->GetLoadoutSlot( m_hPlayer->GetPlayerClass()->GetClassIndex() );
 				if ( m_iWeaponSlotBeingUpgraded == nPrevLoadoutSlot )
 					break;
 			}
@@ -1939,7 +1939,7 @@ void CHudUpgradePanel::OnCommand( const char *command )
 
 				nPrevLoadoutSlot = nLoadoutSlot;
 
-				nLoadoutSlot = pItemPanel->GetItem()->GetStaticData()->GetLoadoutSlot( m_hPlayer->GetPlayerClass()->GetClassIndex() );
+				nLoadoutSlot = pItemPanel->GetItem()->GetLoadoutSlot( m_hPlayer->GetPlayerClass()->GetClassIndex() );
 				if ( m_iWeaponSlotBeingUpgraded == nPrevLoadoutSlot )
 					break;
 			}

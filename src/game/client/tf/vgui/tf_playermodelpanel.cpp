@@ -268,7 +268,7 @@ void CTFPlayerModelPanel::HoldFirstValidItem( void )
 		}
 
 		// Found a weapon. Wield it.
-		iDesiredSlot = pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex );
+		iDesiredSlot = pItem->GetLoadoutSlot( m_iCurrentClassIndex );
 		break;
 	}
 
@@ -327,7 +327,7 @@ bool CTFPlayerModelPanel::HoldItem( int iItemNumber )
 	}
 
 	// If we were trying to switch to a new item, and it's not valid, stick to our current
-	if ( pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex ) != m_iCurrentSlotIndex )
+	if ( pItem->GetLoadoutSlot( m_iCurrentClassIndex ) != m_iCurrentSlotIndex )
 	{
 		UpdateHeldItem( m_iCurrentSlotIndex );
 		return false;
@@ -526,7 +526,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem )
 
 	// Then equip the held item
 	EquipItem( pItem );
-	m_iCurrentSlotIndex = pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex );
+	m_iCurrentSlotIndex = pItem->GetLoadoutSlot( m_iCurrentClassIndex );
 
 	SetSequenceLayers( nullptr, 0 );
 
@@ -672,7 +672,7 @@ void CTFPlayerModelPanel::EquipRequiredLoadoutSlot( int iRequiredLoadoutSlot )
 				continue;
 
 			// Found a weapon. Wield it.
-			if ( iRequiredLoadoutSlot == pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex ) )
+			if ( iRequiredLoadoutSlot == pItem->GetLoadoutSlot( m_iCurrentClassIndex ) )
 			{
 				iDesiredSlot = i;
 				break;
@@ -786,7 +786,7 @@ CEconItemView *CTFPlayerModelPanel::GetItemInSlot( int iSlot )
 	FOR_EACH_VEC( m_ItemsToCarry, i )
 	{
 		CEconItemView *pItem = m_ItemsToCarry[i];
-		int iLoadoutSlot = pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex );
+		int iLoadoutSlot = pItem->GetLoadoutSlot( m_iCurrentClassIndex );
 		if ( iSlot == iLoadoutSlot )
 			return pItem;
 
@@ -905,7 +905,7 @@ void CTFPlayerModelPanel::EquipItem( CEconItemView *pItem )
 			}
 			else
 			{
-				iAnimSlot = pItemDef->GetLoadoutSlot( m_iCurrentClassIndex );
+				iAnimSlot = pItem->GetLoadoutSlot( m_iCurrentClassIndex );
 			}
 		}
 
@@ -1327,7 +1327,7 @@ CEconItemView *CTFPlayerModelPanel::GetLoadoutItemFromMDLHandle( loadout_positio
 	FOR_EACH_VEC( m_ItemsToCarry, i )
 	{
 		CEconItemView *pItem = m_ItemsToCarry[i];
-		int iLoadoutSlot = pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex );
+		int iLoadoutSlot = pItem->GetLoadoutSlot( m_iCurrentClassIndex );
 		if ( ( IsCosmeticSlot( iLoadoutSlot ) && IsCosmeticSlot( iPosition ) ) ||
 			 ( ( iLoadoutSlot == iPosition ) && ( iLoadoutSlot <= LOADOUT_POSITION_PDA2 ) && ( iLoadoutSlot >= LOADOUT_POSITION_PRIMARY ) ) )
 		{

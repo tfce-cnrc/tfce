@@ -8393,7 +8393,7 @@ void CTFPlayerShared::DetermineDisguiseWearables()
 				continue; // Never copy a target's disguise wearables.
 			CEconItemView *pScriptItem = pWearable->GetAttributeContainer()->GetItem();
 			// Never copy target's action slot items
-			if ( pScriptItem && pScriptItem->IsValid() && pScriptItem->GetStaticData()->GetItemClass() && ( pScriptItem->GetStaticData()->GetLoadoutSlot( GetDisguiseClass() ) != LOADOUT_POSITION_ACTION ) )
+			if ( pScriptItem && pScriptItem->IsValid() && pScriptItem->GetStaticData()->GetItemClass() && ( pScriptItem->GetLoadoutSlot( GetDisguiseClass() ) != LOADOUT_POSITION_ACTION ) )
 			{
 				auto *pNewItem = dynamic_cast<CEconEntity*>( m_pOuter->GiveNamedItem( pScriptItem->GetStaticData()->GetItemClass(), 0, pScriptItem ) );
 				auto *pNewWearable = dynamic_cast<CTFWearable*>( pNewItem );
@@ -11585,11 +11585,10 @@ CTFWearable *CTFPlayer::GetEquippedWearableForLoadoutSlot( int iLoadoutSlot )
 		if ( !pEconItemView )
 			continue;
 
-		CTFItemDefinition *pItemDef = pEconItemView->GetStaticData();
-		if ( !pItemDef )
+		if ( !pEconItemView->GetStaticData() )
 			continue;
 
-		if ( pItemDef->GetLoadoutSlot(iClass) == iLoadoutSlot )
+		if ( pEconItemView->GetLoadoutSlot( iClass ) == iLoadoutSlot )
 			return pWearableItem;
 	}
 	return nullptr;
@@ -11618,11 +11617,10 @@ CBaseEntity *CTFPlayer::GetEntityForLoadoutSlot( int iLoadoutSlot, bool bForceCh
 			if ( !pEconItemView )
 				continue;
 
-			CTFItemDefinition *pItemDef = pEconItemView->GetStaticData();
-			if ( !pItemDef )
+			if ( !pEconItemView->GetStaticData() )
 				continue;
 
-			if ( pItemDef->GetLoadoutSlot( iClass ) == iLoadoutSlot )
+			if ( pEconItemView->GetLoadoutSlot( iClass ) == iLoadoutSlot )
 				return GetWeapon(i);
 		}
 	}
@@ -14237,7 +14235,7 @@ CEconItemView *CTFPlayerSharedUtils::GetEconItemViewByLoadoutSlot( CTFPlayer *pT
 		if ( !pEconItemView )
 			continue;
 
-		int iLoadoutSlot = pEconItemView->GetStaticData()->GetLoadoutSlot( iClass );
+		int iLoadoutSlot = pEconItemView->GetLoadoutSlot( iClass );
 		if ( iLoadoutSlot == iSlot )
 		{
 			if ( pEntity )
@@ -14262,11 +14260,10 @@ CEconItemView *CTFPlayerSharedUtils::GetEconItemViewByLoadoutSlot( CTFPlayer *pT
 		if ( !pEconItemView )
 			continue;
 
-		CTFItemDefinition *pItemDef = pEconItemView->GetStaticData();
-		if ( !pItemDef )
+		if ( !pEconItemView->GetStaticData() )
 			continue;
 
-		if ( pItemDef->GetLoadoutSlot(iClass) != iSlot )
+		if ( pEconItemView->GetLoadoutSlot( iClass ) != iSlot )
 			continue;
 
 		// Yay!
