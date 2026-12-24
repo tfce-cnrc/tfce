@@ -142,6 +142,18 @@ private:
 const char *GetPlayerClassName( int iClass );
 const char *GetPlayerClassLocalizationKey( int iClass );
 
+/// What an item is equipped as, its "item_type" in the schema
+enum class EItemType
+{
+	None,		///< Never equipped, such as a tool
+	Weapon,
+	Cosmetic,
+	Taunt,
+	Action,
+
+	Count
+};
+
 class CTFItemDefinition : public CEconItemDefinition
 {
 public:
@@ -171,12 +183,17 @@ public:
 	int			GetAnimSlot( void ) const			{ return m_iAnimationSlot; }
 
 	// Class & Slot handling
+	EItemType	GetItemType() const					{ return m_eItemType; }
 	int			GetDefaultLoadoutSlot( void ) const { return m_iDefaultLoadoutSlot; }
 	const CBitVec<LOADOUT_COUNT> *GetClassUsability( void ) const { return &m_vbClassUsability; }
-	void		FilloutSlotUsage( CBitVec<LOADOUT_COUNT> *pBV ) const;
 	bool		CanBeUsedByClass( int iClass ) const { return m_vbClassUsability.IsBitSet( iClass ); }
 	bool		CanBeUsedByAllClasses( void ) const;
 	bool		CanBePlacedInSlot( int nSlot ) const;
+	/// Can the class place the item in this exact slot?
+	bool		CanBeUsedInSlot( int iClass, int iSlot ) const
+	{
+		return iClass >= 0 && iClass < LOADOUT_COUNT && IsValidItemSlot( iSlot ) && ( m_unLoadoutSlots[iClass] & ( 1u << iSlot ) );
+	}
 	const char	*GetPlayerDisplayModel( int iClass ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_pszPlayerDisplayModel[iClass]; }
 	virtual const char	*GetPlayerDisplayModelAlt( int iClass = 0 ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_pszPlayerDisplayModelAlt[iClass]; }
 
@@ -198,9 +215,12 @@ public:
 
 private:
 	void InternalInitialize();
-	[[nodiscard]] bool InitEquipRegionsPerClass( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool InitUsage( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool InitEquipRegionsPerClass( KeyValues *pKVItemData, CUtlVector<CUtlString> *pVecErrors );
 
-	// The load-out slot that this item can be placed into.
+	EItemType		m_eItemType;
+
+	// The load-out slot that most classes place this item into.
 	int				m_iDefaultLoadoutSlot;
 	int				m_iAnimationSlot;
 
@@ -214,7 +234,7 @@ private:
 
 	// Specifies which class can use this item.
 	CBitVec<LOADOUT_COUNT> m_vbClassUsability;
-	int				m_iLoadoutSlots[LOADOUT_COUNT];		// Slot that each class places the item into.
+	uint32			m_unLoadoutSlots[LOADOUT_COUNT];	// Slots that each class can place the item into, a bit for each.
 
 	equip_region_mask_t m_unEquipRegionMaskPerClass[LOADOUT_COUNT];			// Equip regions each class's copy covers
 	equip_region_mask_t m_unEquipRegionConflictMaskPerClass[LOADOUT_COUNT];	// Equip regions each class's copy blocks
@@ -331,6 +351,13 @@ public:
 	/// Handles k_iMvmMissionIndex_Any and k_iMvmMissionIndex_NotInSchema
 	const char *GetMvmMissionName( int iChallengeIndex ) const;
 
+	/// Item definition index of a class's stock weapon in a slot, INVALID_ITEM_DEF_INDEX if it has none
+	item_definition_index_t GetBaseWeapon( int iClass, int iSlot ) const
+	{
+		Assert( iClass >= 0 && iClass < LOADOUT_COUNT && iSlot >= 0 && iSlot < LOADOUT_WEAPON_POSITION_COUNT );
+		return m_unBaseWeapons[iClass][iSlot];
+	}
+
 
 
 public:
@@ -352,6 +379,7 @@ protected:
 private:
 	void InitializeStringTable( const char **ppStringTable, unsigned int unStringCount, CUtlVector<const char *> *out_pvecStringTable );
 
+	void InitBaseItems( KeyValues *pKVBaseWeapons );
 	[[nodiscard]] bool BInitMvmMissions( KeyValues *pKVMvmMaps, CUtlVector<CUtlString> *pVecErrors );
 
 
@@ -364,6 +392,7 @@ private:
 	CUtlVector<MvMMap_t> m_vecMvMMaps;
 	CUtlVector<MvMMission_t> m_vecMvMMissions;
 
+	item_definition_index_t m_unBaseWeapons[LOADOUT_COUNT][LOADOUT_WEAPON_POSITION_COUNT];
 };
 
 #endif // TFITEMSCHEMA_H

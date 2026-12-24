@@ -29,8 +29,6 @@ namespace vgui
 	class Panel;
 }
 
-struct baseitemcriteria_t;
-
 //===============================================================================================================
 //-----------------------------------------------------------------------------
 // Purpose: A single TF player's inventory. 
@@ -204,18 +202,13 @@ public:
 	// Fills out the vector with the sets that are currently active on the specified player & class
 	void				GetActiveSets( CUtlVector<const CEconItemSetDefinition *> *pItemSets, CSteamID steamIDForPlayer, int iClass );
 
-	// We're generating a base item. We need to add the game-specific keys to the criteria so that it'll find the right base item.
-	void		AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CItemSelectionCriteria *pSelectionCriteria ) override;
-	
 	bool				SlotContainsBaseItems( int iSlot );
-
-	int					GetBaseItemCount( )			{ return m_pBaseLoadoutItems.Count(); }
-	CEconItemView*		GetBaseItem( int iIndex )	{ return m_pBaseLoadoutItems[iIndex]; }
 
 private:
 	// Base items, returned for slots that the player doesn't have anything in
 	CEconItemView				*m_pDefaultItem;
-	CUtlVector<CEconItemView*>	m_pBaseLoadoutItems;
+	CUtlVector<CEconItemView*>	m_pBaseLoadoutItems;	// Every base item, which the arrays below point into
+	CEconItemView				*m_pBaseWeapons[ TF_CLASS_COUNT ][ LOADOUT_WEAPON_POSITION_COUNT ];
 
 #ifdef CLIENT_DLL
 	// On the client, we have a single inventory for the local player. Stored here, instead of in the

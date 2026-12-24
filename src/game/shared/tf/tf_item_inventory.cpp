@@ -191,6 +191,7 @@ CTFInventoryManager *TFInventoryManager( void )
 //-----------------------------------------------------------------------------
 CTFInventoryManager::CTFInventoryManager( void )
 	: m_pDefaultItem( nullptr )
+	, m_pBaseWeapons{}
 {
 #ifdef CLIENT_DLL
 	m_bLoadoutDirty = false;
@@ -246,6 +247,7 @@ void CTFInventoryManager::GenerateBaseItems( void )
 {
 	// Purge our lists and make new
 	m_pBaseLoadoutItems.PurgeAndDeleteElements();
+	memset( m_pBaseWeapons, 0, sizeof( m_pBaseWeapons ) );
 	
 	// Load a base top level invalid item
 	if ( !m_pDefaultItem )
@@ -253,14 +255,28 @@ void CTFInventoryManager::GenerateBaseItems( void )
 		m_pDefaultItem = new CEconItemView;
 	}
 	m_pDefaultItem->Invalidate();
-	//
-	const CEconItemSchema::BaseItemDefinitionMap_t& mapItems = GetItemSchema()->GetBaseItemDefinitionMap();
-	int iStart = 0;
-	for ( int it = iStart; it != mapItems.InvalidIndex(); it = mapItems.NextInorder( it ) )
+
+	const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
+	FOR_EACH_MAP( mapItems, it )
 	{
+		if ( !mapItems[it]->IsBaseItem() )
+			continue;
+
+		const item_definition_index_t unDefIndex = mapItems[it]->GetDefinitionIndex();
 		auto *pItem = new CEconItemView;
-		pItem->Init( mapItems[it]->GetDefinitionIndex(), AE_USE_SCRIPT_VALUE, false );
+		pItem->Init( unDefIndex, AE_USE_SCRIPT_VALUE, false );
 		m_pBaseLoadoutItems.AddToTail( pItem );
+
+		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+		{
+			for ( int iSlot = 0; iSlot < LOADOUT_WEAPON_POSITION_COUNT; iSlot++ )
+			{
+				if ( GetItemSchema()->GetBaseWeapon( iClass, iSlot ) == unDefIndex )
+				{
+					m_pBaseWeapons[iClass][iSlot] = pItem;
+				}
+			}
+		}
 	}
 }
 
@@ -458,17 +474,10 @@ CEconItemView *CTFInventoryManager::GetBaseItemForClass( int iClass, int iSlot )
 		}
 	}
 
-	if ( iSlot >= LOADOUT_POSITION_HEAD )
+	if ( iSlot >= LOADOUT_WEAPON_POSITION_COUNT || !m_pBaseWeapons[iClass][iSlot] )
 		return m_pDefaultItem;
 
-	// Traverse List
-	FOR_EACH_VEC( m_pBaseLoadoutItems, iItem )
-	{
-		if ( m_pBaseLoadoutItems[iItem]->GetItemDefinition()->GetLoadoutSlot( iClass ) == iSlot )
-			return m_pBaseLoadoutItems[iItem];
-	}
-
-	return m_pDefaultItem;
+	return m_pBaseWeapons[iClass][iSlot];
 }
 
 //-----------------------------------------------------------------------------
@@ -567,15 +576,6 @@ void CTFInventoryManager::GetActiveSets( CUtlVector<const CEconItemSetDefinition
 			pItemSets->AddToTail( pItemSet );
 		}
 	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: We're generating a base item. We need to add the game-specific keys to the criteria so that it'll find the right base item.
-//-----------------------------------------------------------------------------
-void CTFInventoryManager::AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CItemSelectionCriteria *pSelectionCriteria )
-{
-	pSelectionCriteria->BAddCondition( "used_by_classes", k_EOperator_Subkey_Contains, ItemSystem()->GetItemSchema()->GetClassUsabilityStrings()[pCriteria->iClass], true );
-	pSelectionCriteria->BAddCondition( "item_slot", k_EOperator_String_EQ, ItemSystem()->GetItemSchema()->GetLoadoutStrings()[pCriteria->iSlot], true );
 }
 
 

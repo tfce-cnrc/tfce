@@ -78,7 +78,7 @@ static KeyValues *FindItemWeaponData( item_definition_index_t unItemDefIndex )
 	if ( !pItemDef )
 		return nullptr;
 
-	KeyValues *pWeaponData = pItemDef->GetDefinitionKey( "weapon_data" );
+	KeyValues *pWeaponData = pItemDef->GetItemDataKey( "weapon_data" );
 	return ( pWeaponData && pWeaponData->GetFirstSubKey() ) ? pWeaponData : nullptr;
 }
 

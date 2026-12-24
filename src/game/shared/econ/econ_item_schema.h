@@ -869,6 +869,8 @@ public:
 	KeyValues	*GetRawDefinition( void ) const		{ return m_pKVItem; }
 	const char	*GetDefinitionString( const char *pszKeyName, const char *pszDefaultValue = "" ) const;
 	KeyValues	*GetDefinitionKey( const char *pszKeyName ) const;
+	/// Finds a key of the "item_data" block, which holds the data specific to the type of item
+	KeyValues	*GetItemDataKey( const char *pszKeyName ) const;
 	const CUtlVector<static_attrib_t> &GetStaticAttributes( void ) const	{ return m_vecStaticAttributes; }
 #ifdef TF_CLIENT_DLL
 	uint32		GetNumConcreteItems() const			{ return m_unNumConcreteItems; }
@@ -878,6 +880,7 @@ public:
 	bool		IsHidden( void ) const				{ return m_bHidden; }
 	bool		IsAllowedInMatch( void ) const		{ return m_bAllowedInThisMatch; }
 	bool		IsBaseItem( void ) const			{ return m_bBaseItem; }
+	void		SetBaseItem( bool bBaseItem )		{ m_bBaseItem = bBaseItem; }
 	bool		IsBundle( void ) const				{ return m_BundleInfo != nullptr; }
 	bool		ShouldAttachToHands( void ) const	{ return m_bAttachToHands; }
 	bool		ShouldAttachToHandsVMOnly( void ) const	{ return m_bAttachToHandsVMOnly; }
@@ -1895,9 +1898,6 @@ public:
 	typedef CUtlMap<int, CEconItemDefinition*, int>	ToolsItemDefinitionMap_t;
 	const ToolsItemDefinitionMap_t &GetToolsItemDefinitionMap() const { return m_mapToolsItems; }
 
-	typedef CUtlMap<int, CEconItemDefinition*, int>	BaseItemDefinitionMap_t;
-	const BaseItemDefinitionMap_t &GetBaseItemDefinitionMap() const { return m_mapBaseItems; }
-
 	typedef CUtlDict<int> BodygroupStateMap_t;
 	const BodygroupStateMap_t  &GetDefaultBodygroupStateMap() const { return m_dictDefaultBodygroupState; }
 
@@ -1918,8 +1918,6 @@ public:
 	const ItemSetMap_t &GetItemSets() const { return m_dictItemSets; }
 
 
-	typedef CUtlMap< uint32, const CEconItemDefinition* > PaintKitItemDefinitionMap_t;
-	const CEconItemDefinition *GetPaintKitItemDefinition( uint32 unPaintKitDefIndex ) const;
 	typedef CUtlMap< attrib_value_t, const CEconItemDefinition* > PaintCanItemDefinitionMap_t;
 	const CEconItemDefinition *GetPaintCanItemDefinition( attrib_value_t unPaintRGB ) const;
 	
@@ -2077,14 +2075,8 @@ private:
 	// List of all the tool items, is a sublist of mapItems
 	ToolsItemDefinitionMap_t							m_mapToolsItems;
 
-	// List of all paintkit tool item definitions
-	PaintKitItemDefinitionMap_t							m_mapPaintKitTools;
-
 	// List of all paint can tool item definitions, keyed by their paint color
 	PaintCanItemDefinitionMap_t							m_mapPaintCanTools;
-
-	// List of all base items, is a sublist of mapItems
-	BaseItemDefinitionMap_t								m_mapBaseItems;
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 	// What is the default item definition we'll return in the client code if we can't find the correct one?
