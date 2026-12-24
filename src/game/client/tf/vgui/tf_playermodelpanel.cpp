@@ -1328,7 +1328,7 @@ CEconItemView *CTFPlayerModelPanel::GetLoadoutItemFromMDLHandle( loadout_positio
 	{
 		CEconItemView *pItem = m_ItemsToCarry[i];
 		int iLoadoutSlot = pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex );
-		if ( ( IsMiscSlot( iLoadoutSlot ) && IsMiscSlot( iPosition ) ) ||
+		if ( ( IsCosmeticSlot( iLoadoutSlot ) && IsCosmeticSlot( iPosition ) ) ||
 			 ( ( iLoadoutSlot == iPosition ) && ( iLoadoutSlot <= LOADOUT_POSITION_PDA2 ) && ( iLoadoutSlot >= LOADOUT_POSITION_PRIMARY ) ) )
 		{
 			const char * pDisplayModel = pItem->GetPlayerDisplayModel( m_iCurrentClassIndex, m_iTeam );
@@ -1359,9 +1359,9 @@ void CTFPlayerModelPanel::RenderingMergedModel( IMatRenderContext *pRenderContex
 		modelpanel_particle_system_t iSystem;
 	} s_mergeModelSlot[] =
 	{
-		{ LOADOUT_POSITION_HEAD, SYSTEM_HEAD },
-		{ LOADOUT_POSITION_MISC, SYSTEM_MISC1 },
-		{ LOADOUT_POSITION_MISC2, SYSTEM_MISC2 },
+		{ LOADOUT_POSITION_COSMETIC1, SYSTEM_HEAD },
+		{ LOADOUT_POSITION_COSMETIC2, SYSTEM_MISC1 },
+		{ LOADOUT_POSITION_COSMETIC3, SYSTEM_MISC2 },
 		{ LOADOUT_POSITION_PRIMARY, SYSTEM_WEAPON },
 		{ LOADOUT_POSITION_SECONDARY, SYSTEM_WEAPON },
 		{ LOADOUT_POSITION_MELEE, SYSTEM_WEAPON },
@@ -1409,9 +1409,9 @@ void CTFPlayerModelPanel::RenderingMergedModel( IMatRenderContext *pRenderContex
 IMaterial* CTFPlayerModelPanel::GetOverrideMaterial( MDLHandle_t mdlHandle ) 
 {
 	loadout_positions_t s_iPosition[] = {
-		LOADOUT_POSITION_HEAD,
-		LOADOUT_POSITION_MISC,
-		LOADOUT_POSITION_MISC2,
+		LOADOUT_POSITION_COSMETIC1,
+		LOADOUT_POSITION_COSMETIC2,
+		LOADOUT_POSITION_COSMETIC3,
 		LOADOUT_POSITION_PRIMARY,
 		LOADOUT_POSITION_SECONDARY,
 		LOADOUT_POSITION_MELEE

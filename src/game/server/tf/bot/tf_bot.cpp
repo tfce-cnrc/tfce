@@ -4367,7 +4367,7 @@ void CTFBot::RandomizeCosmetics( void )
 	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 		return;
 
-	// Any cosmetic can go in any cosmetic slot. The schema loads them all into the misc slot.
+	// Any cosmetic can go in any cosmetic slot. The schema loads them all into the first one.
 	CUtlVector< const CTFItemDefinition * > vecCosmetics[ TF_CLASS_COUNT ];
 
 	const CEconItemSchema::ItemDefinitionMap_t &mapItemDefs = GetItemSchema()->GetItemDefinitionMap();
@@ -4384,7 +4384,7 @@ void CTFBot::RandomizeCosmetics( void )
 
 		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 		{
-			if ( pDef->CanBeUsedByClass( iClass ) && pDef->GetLoadoutSlot( iClass ) == LOADOUT_POSITION_MISC )
+			if ( pDef->CanBeUsedByClass( iClass ) && IsCosmeticSlot( pDef->GetLoadoutSlot( iClass ) ) )
 			{
 				vecCosmetics[iClass].AddToTail( pDef );
 			}
@@ -4392,7 +4392,7 @@ void CTFBot::RandomizeCosmetics( void )
 	}
 
 	const float flEmptyChance = tf_bot_cosmetics_empty_chance.GetFloat();
-	static const loadout_positions_t s_CosmeticSlots[] = { LOADOUT_POSITION_HEAD, LOADOUT_POSITION_MISC, LOADOUT_POSITION_MISC2 };
+	static const loadout_positions_t s_CosmeticSlots[] = { LOADOUT_POSITION_COSMETIC1, LOADOUT_POSITION_COSMETIC2, LOADOUT_POSITION_COSMETIC3 };
 
 	CTFPlayerInventory *pInventory = Inventory();
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
@@ -4402,7 +4402,7 @@ void CTFBot::RandomizeCosmetics( void )
 		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 		{
 			const SLoadoutEntry &entry = pInventory->GetLoadoutEntry( iClass, iSlot );
-			if ( !IsMiscSlot( iSlot ) && !entry.IsStock() )
+			if ( !IsCosmeticSlot( iSlot ) && !entry.IsStock() )
 			{
 				unUsedRegions |= GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex )->GetEquipRegionMaskForClass( iClass );
 			}

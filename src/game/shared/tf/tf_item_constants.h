@@ -57,14 +57,14 @@ enum loadout_positions_t
 	LOADOUT_POSITION_PDA2,
 
 	// Wearables. If you add new wearable slots, make sure you add them to IsWearableSlot() below this.
-	LOADOUT_POSITION_HEAD,
-	LOADOUT_POSITION_MISC,
+	LOADOUT_POSITION_COSMETIC1,
+	LOADOUT_POSITION_COSMETIC2,
 
 	// other
 	LOADOUT_POSITION_ACTION,
 
 	// More wearables, yay!
-	LOADOUT_POSITION_MISC2,
+	LOADOUT_POSITION_COSMETIC3,
 
 	// taunts
 	LOADOUT_POSITION_TAUNT,
@@ -84,7 +84,7 @@ enum loadout_positions_t
 constexpr int LOADOUT_WEAPON_POSITION_COUNT = LOADOUT_POSITION_PDA2 + 1;
 
 const loadout_positions_t FIRST_LOADOUT_SLOT_WITH_CHARGE_METER( LOADOUT_POSITION_PRIMARY );
-const loadout_positions_t LAST_LOADOUT_SLOT_WITH_CHARGE_METER( LOADOUT_POSITION_MISC2 );
+const loadout_positions_t LAST_LOADOUT_SLOT_WITH_CHARGE_METER( LOADOUT_POSITION_COSMETIC3 );
 
 const char *GetLoadoutPositionName( loadout_positions_t iLoadout );
 loadout_positions_t GetLoadoutPositionByName( const char *pszLoadoutPositionName );
@@ -95,11 +95,12 @@ loadout_positions_t GetLoadoutPositionByName( const char *pszLoadoutPositionName
 // the shorter term, we'll break compatibility in staging where no-one cares but leave public unchanged.
 	#define	LOADOUT_MAX_WEARABLES_COUNT ( 8 /* !!! -- LOADOUT_POSITION_COUNT - 3 */ )
 
-inline bool IsMiscSlot( int iSlot )
+/// Any cosmetic can go in any of these slots. The schema loads them all into the first.
+inline bool IsCosmeticSlot( int iSlot )
 {
-	return iSlot == LOADOUT_POSITION_MISC
-		|| iSlot == LOADOUT_POSITION_MISC2
-		|| iSlot == LOADOUT_POSITION_HEAD
+	return iSlot == LOADOUT_POSITION_COSMETIC1
+		|| iSlot == LOADOUT_POSITION_COSMETIC2
+		|| iSlot == LOADOUT_POSITION_COSMETIC3
 		;
 }
 
@@ -123,10 +124,8 @@ inline bool IsTauntSlot( int iSlot )
 
 inline bool IsWearableSlot( int iSlot ) 
 {
-	return iSlot == LOADOUT_POSITION_HEAD
-		|| iSlot == LOADOUT_POSITION_MISC
-		|| iSlot == LOADOUT_POSITION_ACTION
-		|| IsMiscSlot( iSlot )
+	return iSlot == LOADOUT_POSITION_ACTION
+		|| IsCosmeticSlot( iSlot )
 		|| IsTauntSlot( iSlot );
 }
 

@@ -157,9 +157,9 @@ CEconNotification_HasNewItemsOnKill::CEconNotification_HasNewItemsOnKill( int iV
 //-----------------------------------------------------------------------------
 bool AreSlotsConsideredIdentical( int iBaseSlot, int iTestSlot )
 {
-	if ( iBaseSlot == LOADOUT_POSITION_MISC )
+	if ( iBaseSlot == LOADOUT_POSITION_COSMETIC1 )
 	{
-		return IsMiscSlot( iTestSlot );
+		return IsCosmeticSlot( iTestSlot );
 	}
 
 	if ( iBaseSlot == LOADOUT_POSITION_BUILDING )
@@ -423,7 +423,7 @@ bool CTFInventoryManager::SlotContainsBaseItems( int iSlot )
 			return true;
 	}
 	// Normal game
-	return iSlot < LOADOUT_POSITION_HEAD;
+	return iSlot < LOADOUT_POSITION_COSMETIC1;
 }
 
 //-----------------------------------------------------------------------------

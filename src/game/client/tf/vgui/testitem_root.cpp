@@ -436,11 +436,7 @@ int CTestItemRoot::FindReplaceableItemsForSelectedClass( CUtlVector<item_definit
 		}
 		else
 		{
-			bValidSlot = (iDefSlot == LOADOUT_POSITION_HEAD || iDefSlot == LOADOUT_POSITION_MISC );
-			if ( !bValidSlot )
-			{
-				bValidSlot = pDef->CanBePlacedInSlot(LOADOUT_POSITION_HEAD) || pDef->CanBePlacedInSlot(LOADOUT_POSITION_MISC);
-			}
+			bValidSlot = IsCosmeticSlot( iDefSlot );
 		}
 		if ( !bValidSlot )
 			continue;

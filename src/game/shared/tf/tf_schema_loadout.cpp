@@ -268,7 +268,7 @@ bool TF_IsSchemaItemSelectable( const CTFItemDefinition *pDef )
 
 	// Stock weapons are selectable so they can be customized. Stock items in other slots
 	// (spellbook, grappling hook, canteen) are handed out by the game mode instead.
-	if ( pDef->IsBaseItem() && pDef->GetDefaultLoadoutSlot() >= LOADOUT_POSITION_HEAD )
+	if ( pDef->IsBaseItem() && pDef->GetDefaultLoadoutSlot() >= LOADOUT_POSITION_COSMETIC1 )
 		return false;
 
 	// Tools, gifts, noise makers, crates, canteens and other consumables
@@ -305,7 +305,7 @@ bool TF_IsSchemaItemSelectable( const CTFItemDefinition *pDef )
 			return false;
 
 		// Legacy festive weapons. Festivizing is applied as a customization instead.
-		if ( !V_strnicmp( pszName, "Festive ", 8 ) && pDef->GetDefaultLoadoutSlot() < LOADOUT_POSITION_HEAD )
+		if ( !V_strnicmp( pszName, "Festive ", 8 ) && pDef->GetDefaultLoadoutSlot() < LOADOUT_POSITION_COSMETIC1 )
 			return false;
 	}
 

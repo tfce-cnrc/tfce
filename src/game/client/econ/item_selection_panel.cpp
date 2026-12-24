@@ -37,10 +37,10 @@ const char *g_szEquipSlotHeader[] =
 	"#ItemSel_PDA",			// LOADOUT_POSITION_BUILDING,
 	"#ItemSel_PDA",			// LOADOUT_POSITION_PDA,
 	"#ItemSel_PDA",			// LOADOUT_POSITION_PDA2
-	"#ItemSel_MISC",		// LOADOUT_POSITION_HEAD
-	"#ItemSel_MISC",		// LOADOUT_POSITION_MISC
+	"#ItemSel_MISC",		// LOADOUT_POSITION_COSMETIC1
+	"#ItemSel_MISC",		// LOADOUT_POSITION_COSMETIC2
 	"#ItemSel_ACTION",		// LOADOUT_POSITION_ACTION
-	"#ItemSel_MISC",		// LOADOUT_POSITION_MISC2
+	"#ItemSel_MISC",		// LOADOUT_POSITION_COSMETIC3
 	"#ItemSel_TAUNT",		// LOADOUT_POSITION_TAUNT
 	"#ItemSel_TAUNT",		// LOADOUT_POSITION_TAUNT2
 	"#ItemSel_TAUNT",		// LOADOUT_POSITION_TAUNT3
@@ -788,12 +788,12 @@ CEquippableItemsForSlotGenerator::CEquippableItemsForSlotGenerator( int iClass, 
 {
 	m_DuplicateCountsMap.SetLessFunc( DefLessFunc( DuplicateCountMap_t::KeyType_t ) );
 
-	// Misc and building slot items have multiple positions they can be assigned to in the loadout
-	// screen but internally they're all tagged as "misc slot" items so that's what we search for.
+	// Cosmetic and building slot items have multiple positions they can be assigned to in the loadout
+	// screen but internally they're all tagged with the first one so that's what we search for.
 	int iSearchSlot = iSlot;
-	if ( IsMiscSlot( iSearchSlot ) )
+	if ( IsCosmeticSlot( iSearchSlot ) )
 	{
-		iSearchSlot = LOADOUT_POSITION_MISC;
+		iSearchSlot = LOADOUT_POSITION_COSMETIC1;
 	}
 	else if ( IsBuildingSlot( iSearchSlot ) )
 	{

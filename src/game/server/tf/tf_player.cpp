@@ -4235,9 +4235,9 @@ bool CTFPlayer::ItemIsAllowed( CEconItemView *pItem )
 		switch ( iSlot )
 		{
 		case LOADOUT_POSITION_MELEE:
-		case LOADOUT_POSITION_HEAD:
-		case LOADOUT_POSITION_MISC:
-		case LOADOUT_POSITION_MISC2:
+		case LOADOUT_POSITION_COSMETIC1:
+		case LOADOUT_POSITION_COSMETIC2:
+		case LOADOUT_POSITION_COSMETIC3:
 		case LOADOUT_POSITION_ACTION:
 		case LOADOUT_POSITION_TAUNT:
 		case LOADOUT_POSITION_TAUNT2:
@@ -5046,14 +5046,14 @@ void CTFPlayer::ValidateWearables( TFPlayerClassData_t *pData )
 				CEconItemView *pItem = TFInventoryManager()->GetItemInLoadoutForClass( GetPlayerClass()->GetClassIndex(), iLoadoutSlot, &steamIDForPlayer );
 				itemMatch |= ItemsMatch( pData, pWearable->GetAttributeContainer()->GetItem(), pItem );
 
-				// Item says what slot it wants to be in, but Misc's and Taunts can be in multiple places, check against all
-				bool bLoadoutMisc = iLoadoutSlot == LOADOUT_POSITION_MISC;
+				// Item says what slot it wants to be in, but Cosmetics and Taunts can be in multiple places, check against all
+				bool bLoadoutCosmetic = IsCosmeticSlot( iLoadoutSlot );
 				bool bLoadoutTaunt = iLoadoutSlot == LOADOUT_POSITION_TAUNT;
-				if ( bLoadoutMisc || bLoadoutTaunt ) 
+				if ( bLoadoutCosmetic || bLoadoutTaunt ) 
 				{
 					for ( int i = LOADOUT_POSITION_INVALID + 1; i < CLASS_LOADOUT_POSITION_COUNT; i++ )
 					{
-						if ( ( bLoadoutMisc && IsMiscSlot( i ) ) || ( bLoadoutTaunt && IsTauntSlot( i ) ) )
+						if ( ( bLoadoutCosmetic && IsCosmeticSlot( i ) ) || ( bLoadoutTaunt && IsTauntSlot( i ) ) )
 						{
 							pItem = TFInventoryManager()->GetItemInLoadoutForClass( GetPlayerClass()->GetClassIndex(), i, &steamIDForPlayer );
 							itemMatch |= ItemsMatch( pData, pWearable->GetAttributeContainer()->GetItem(), pItem );
@@ -17212,7 +17212,9 @@ void CTFPlayer::DoTauntAttack( void )
 
 				int iSlot = econItemView->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
 
-				if ( iSlot == LOADOUT_POSITION_HEAD )
+				// No item is ever found: the schema loads cosmetics into the first cosmetic slot. This has
+				// been the case since they were all loaded into one slot, and this used to look in another.
+				if ( iSlot == LOADOUT_POSITION_COSMETIC2 )
 				{
 					hatVector.AddToTail( econItemView );
 				}
@@ -17528,10 +17530,10 @@ void CTFPlayer::ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet )
 			"loadout_slot_building",	// LOADOUT_POSITION_BUILDING,
 			"loadout_slot_pda",			// LOADOUT_POSITION_PDA,
 			"loadout_slot_pda2",		// LOADOUT_POSITION_PDA2,
-			"loadout_slot_head",		// LOADOUT_POSITION_HEAD,
-			"loadout_slot_misc",		// LOADOUT_POSITION_MISC,
+			"loadout_slot_cosmetic1",	// LOADOUT_POSITION_COSMETIC1,
+			"loadout_slot_cosmetic2",	// LOADOUT_POSITION_COSMETIC2,
 			"loadout_slot_action",		// LOADOUT_POSITION_ACTION,
-			"loadout_slot_misc2",		// LOADOUT_POSITION_MISC2
+			"loadout_slot_cosmetic3",	// LOADOUT_POSITION_COSMETIC3
 			"loadout_slot_taunt",		// LOADOUT_POSITION_TAUNT
 			"loadout_slot_taunt2",		// LOADOUT_POSITION_TAUNT2
 			"loadout_slot_taunt3",		// LOADOUT_POSITION_TAUNT3
