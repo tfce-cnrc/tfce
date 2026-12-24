@@ -589,7 +589,7 @@ bool CArmoryPanel::DefPassesFilter( const CTFItemDefinition *pDef, armory_filter
 
 	case ARMFILT_MISCITEMS:
 		{
-			bInList = (pDef->GetDefaultLoadoutSlot() == LOADOUT_POSITION_MISC);
+			bInList = IsCosmeticSlot( pDef->GetDefaultLoadoutSlot() );
 			break;
 		}
 

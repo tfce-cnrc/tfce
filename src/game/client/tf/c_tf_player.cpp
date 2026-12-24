@@ -9524,14 +9524,14 @@ void C_TFPlayer::CreateBoneAttachmentsFromWearables( C_TFRagdoll *pRagdoll, bool
 		CAttributeContainer *pCont		   = pItem->GetAttributeContainer();
 		CEconItemView		*pEconItemView = pCont ? pCont->GetItem() : nullptr;
 
-		// If this is a decapitated ragdoll, don't attach anything in our head/misc item slots.
+		// If this is a decapitated ragdoll, don't attach anything in our cosmetic item slots.
 		if ( IsDecapitationCustomDamageType( pRagdoll->GetDamageCustom() ) )
 		{
 			int iLoadoutSlot = pEconItemView
 							 ? pEconItemView->GetStaticData()->GetDefaultLoadoutSlot()
 							 : LOADOUT_POSITION_INVALID;
 
-			if ( iLoadoutSlot == LOADOUT_POSITION_HEAD || iLoadoutSlot == LOADOUT_POSITION_MISC )
+			if ( IsCosmeticSlot( iLoadoutSlot ) )
 				continue;
 		}
 

@@ -645,7 +645,7 @@ bool CTFItemDefinition::InitUsage( KeyValues *pKVItem, CUtlVector<CUtlString> *p
 	int iTypeSlot = LOADOUT_POSITION_INVALID;
 	switch ( m_eItemType )
 	{
-	case EItemType::Cosmetic:	iTypeSlot = LOADOUT_POSITION_MISC;		break;
+	case EItemType::Cosmetic:	iTypeSlot = LOADOUT_POSITION_COSMETIC1;	break;
 	case EItemType::Taunt:		iTypeSlot = LOADOUT_POSITION_TAUNT;		break;
 	case EItemType::Action:		iTypeSlot = LOADOUT_POSITION_ACTION;	break;
 	default:					break;
@@ -797,6 +797,10 @@ bool CTFItemDefinition::BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVIt
 			{
 				m_unLoadoutSlots[i] = 1u << m_iDefaultLoadoutSlot;
 			}
+		}
+		else
+		{
+			m_unLoadoutSlots[i] = 0;
 		}
 	}
 
@@ -1121,10 +1125,10 @@ const char *g_szLoadoutStrings[] =
 	"pda2",			// LOADOUT_POSITION_PDA2,
 
 	// Wearables
-	"head",			// LOADOUT_POSITION_HEAD,
-	"misc",			// LOADOUT_POSITION_MISC,
+	"cosmetic",		// LOADOUT_POSITION_COSMETIC1,
+	"",				// LOADOUT_POSITION_COSMETIC2
 	"action",		// LOADOUT_POSITION_ACTION,
-	"",				// LOADOUT_POSITION_MISC2
+	"",				// LOADOUT_POSITION_COSMETIC3
 
 	"taunt",		// LOADOUT_POSITION_TAUNT
 	"",				// LOADOUT_POSITION_TAUNT2
@@ -1136,7 +1140,7 @@ const char *g_szLoadoutStrings[] =
 	"",				// LOADOUT_POSITION_TAUNT8
 
 };
-static_assert( ARRAYSIZE( g_szLoadoutStrings ) <= CLASS_LOADOUT_POSITION_COUNT );	// we don't support mapping directly to slots like "misc2", "taunt2-8", etc.
+static_assert( ARRAYSIZE( g_szLoadoutStrings ) <= CLASS_LOADOUT_POSITION_COUNT );	// we don't support mapping directly to slots like "cosmetic2-3", "taunt2-8", etc.
 
 // Loadout positions used to display loadout slots to players (localized)
 const char *g_szLoadoutStringsForDisplay[] =
@@ -1151,10 +1155,10 @@ const char *g_szLoadoutStringsForDisplay[] =
 	"#LoadoutSlot_pda2",		// LOADOUT_POSITION_PDA2
 
 	// Wearables
-	"#LoadoutSlot_Misc",		// LOADOUT_POSITION_HEAD
-	"#LoadoutSlot_Misc",		// LOADOUT_POSITION_MISC
+	"#LoadoutSlot_Misc",		// LOADOUT_POSITION_COSMETIC1
+	"#LoadoutSlot_Misc",		// LOADOUT_POSITION_COSMETIC2
 	"#LoadoutSlot_Action",		// LOADOUT_POSITION_ACTION
-	"#LoadoutSlot_Misc",		// LOADOUT_POSITION_MISC2
+	"#LoadoutSlot_Misc",		// LOADOUT_POSITION_COSMETIC3
 	
 	"#LoadoutSlot_Taunt",		// LOADOUT_POSITION_TAUNT,
 	"#LoadoutSlot_Taunt2",		// LOADOUT_POSITION_TAUNT2,

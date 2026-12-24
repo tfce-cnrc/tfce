@@ -23,10 +23,10 @@ static const char *s_pszLoadoutSlotNames[] =
 	"building",
 	"pda",
 	"pda2",
-	"head",
-	"misc",
+	"cosmetic1",
+	"cosmetic2",
 	"action",
-	"misc2",
+	"cosmetic3",
 	"taunt",
 	"taunt2",
 	"taunt3",
@@ -284,7 +284,7 @@ static void PrintLoadoutSlot( CTFPlayer *pPlayer, int iClass, int iSlot, bool bA
 	{
 		Msg( "    %-10s %5d  %s (stock)\n", s_pszLoadoutSlotNames[iSlot], pItem->GetItemDefIndex(), GetItemName( pItem->GetItemDefinition(), szName, sizeof( szName ) ) );
 	}
-	else if ( bAlways || IsMiscSlot( iSlot ) )
+	else if ( bAlways || IsCosmeticSlot( iSlot ) )
 	{
 		Msg( "    %-10s %5s  (empty)\n", s_pszLoadoutSlotNames[iSlot], "-" );
 	}
@@ -316,7 +316,7 @@ static void PrintClassLoadout( CTFPlayer *pPlayer, int iClass, int iSlot )
 CON_COMMAND_F( cmd_sv_loadout_print, "Print the loadout of a player.\n"
 	"Usage: cmd_sv_loadout_print <player> [class|all|[class/]slot]\n"
 	"The player is a name, #userid or Steam ID. Without a class, the player's current class is printed.\n"
-	"Classes are names (\"soldier\") or, before a slash, numbers. Slots are names (\"primary\", \"misc2\") or numbers.",
+	"Classes are names (\"soldier\") or, before a slash, numbers. Slots are names (\"primary\", \"cosmetic1\") or numbers.",
 	FCVAR_GAMEDLL )
 {
 	// Listenserver host or rcon access only!
@@ -503,7 +503,7 @@ static void SetBotLoadout( CTFBot *pBot, const SLoadoutSlotSpec &spec, const CTF
 CON_COMMAND_F( tf_bot_slot_set, "Set an item in the loadout of a bot.\n"
 	"Usage: tf_bot_slot_set <bot|all> <[class/]slot> <itemdef|stock>\n"
 	"Without a class, the bot's current class is set. A class of \"all\" sets every class that can equip the item there.\n"
-	"Classes are names (\"soldier\") or numbers. Slots are names (\"primary\", \"misc2\") or numbers.\n"
+	"Classes are names (\"soldier\") or numbers. Slots are names (\"primary\", \"cosmetic1\") or numbers.\n"
 	"The item is a definition index, a definition name, or \"stock\" to clear the slot.",
 	FCVAR_GAMEDLL )
 {

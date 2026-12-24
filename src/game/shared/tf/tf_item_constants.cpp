@@ -19,14 +19,14 @@ static const char *s_loadout_position_names[] =
 	"LOADOUT_POSITION_PDA2",
 
 	// Wearables. If you add new wearable slots, make sure you add them to IsWearableSlot() below this.
-	"LOADOUT_POSITION_HEAD",
-	"LOADOUT_POSITION_MISC",
+	"LOADOUT_POSITION_COSMETIC1",
+	"LOADOUT_POSITION_COSMETIC2",
 	
 	// other
 	"LOADOUT_POSITION_ACTION",
 	
 	// More wearables, yay!
-	"LOADOUT_POSITION_MISC2",
+	"LOADOUT_POSITION_COSMETIC3",
 	
 	// taunts
 	"LOADOUT_POSITION_TAUNT",
