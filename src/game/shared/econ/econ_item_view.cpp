@@ -177,6 +177,7 @@ BEGIN_NETWORK_TABLE_NOBASE( CEconItemView, DT_ScriptCreatedItem )
 	SendPropInt( SENDINFO( m_iItemIDHigh ), 32, SPROP_UNSIGNED ),
 	SendPropInt( SENDINFO( m_iItemIDLow ), 32, SPROP_UNSIGNED ),
 	SendPropInt( SENDINFO( m_iAccountID ), 32, SPROP_UNSIGNED ),
+	SendPropInt( SENDINFO( m_iEquippedSlot ), 6 ),
 	SendPropBool( SENDINFO( m_bInitialized ) ),
 	SendPropBool( SENDINFO( m_bOnlyIterateItemViewAttributes) ),
 	SendPropDataTable(SENDINFO_DT(m_AttributeList), &REFERENCE_SEND_TABLE(DT_AttributeList)),
@@ -189,6 +190,7 @@ BEGIN_NETWORK_TABLE_NOBASE( CEconItemView, DT_ScriptCreatedItem )
 	RecvPropInt( RECVINFO( m_iItemIDHigh ) ),
 	RecvPropInt( RECVINFO( m_iItemIDLow ) ),
 	RecvPropInt( RECVINFO( m_iAccountID ) ),
+	RecvPropInt( RECVINFO( m_iEquippedSlot ) ),
 	RecvPropBool( RECVINFO( m_bInitialized ) ),
 	RecvPropBool( RECVINFO( m_bOnlyIterateItemViewAttributes ) ),
 	RecvPropDataTable(RECVINFO_DT(m_AttributeList), 0, &REFERENCE_RECV_TABLE(DT_AttributeList)),
@@ -221,6 +223,7 @@ CEconItemView::CEconItemView( void )
 	m_iEntityLevel = 0;
 	SetItemID( INVALID_ITEM_ID );
 	m_iInventoryPosition = 0;
+	m_iEquippedSlot = LOADOUT_POSITION_INVALID;
 	m_bInitialized = false;
 	m_bOnlyIterateItemViewAttributes = false;
 	m_iAccountID = 0;
@@ -338,6 +341,7 @@ CEconItemView& CEconItemView::operator=( const CEconItemView& src )
 	m_iEntityLevel = src.m_iEntityLevel;
 	SetItemID( src.GetItemID() );
 	m_iInventoryPosition = src.m_iInventoryPosition;
+	m_iEquippedSlot = src.m_iEquippedSlot;
 	m_bInitialized = src.m_bInitialized;
 	m_bOnlyIterateItemViewAttributes = src.m_bOnlyIterateItemViewAttributes;
 	m_iAccountID = src.m_iAccountID;
@@ -974,6 +978,21 @@ const char *CEconItemView::GetVisionFilteredDisplayModel() const
 		return nullptr;
 
 	return pData->GetVisionFilteredDisplayModel();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+int CEconItemView::GetLoadoutSlot( int iClass ) const
+{
+	const GameItemDefinition_t *pData = GetStaticData();
+	if ( !pData )
+		return LOADOUT_POSITION_INVALID;
+
+	if ( pData->HasSeveralSlots( iClass ) && pData->CanBeUsedInSlot( iClass, m_iEquippedSlot ) )
+		return m_iEquippedSlot;
+
+	return pData->GetLoadoutSlot( iClass );
 }
 
 //-----------------------------------------------------------------------------

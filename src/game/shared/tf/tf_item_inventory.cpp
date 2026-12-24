@@ -153,29 +153,6 @@ CEconNotification_HasNewItemsOnKill::CEconNotification_HasNewItemsOnKill( int iV
 #endif
 
 //-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool AreSlotsConsideredIdentical( int iBaseSlot, int iTestSlot )
-{
-	if ( iBaseSlot == LOADOUT_POSITION_COSMETIC1 )
-	{
-		return IsCosmeticSlot( iTestSlot );
-	}
-
-	if ( iBaseSlot == LOADOUT_POSITION_BUILDING )
-	{
-		return IsBuildingSlot( iTestSlot );
-	}
-
-	if ( iBaseSlot == LOADOUT_POSITION_TAUNT )
-	{
-		return IsTauntSlot( iTestSlot );
-	}
-
-	return iBaseSlot == iTestSlot;
-}
-
-//-----------------------------------------------------------------------------
 CTFInventoryManager g_TFInventoryManager;
 CInventoryManager *InventoryManager( void )
 {
@@ -259,23 +236,29 @@ void CTFInventoryManager::GenerateBaseItems( void )
 	const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
 	FOR_EACH_MAP( mapItems, it )
 	{
-		if ( !mapItems[it]->IsBaseItem() )
+		const auto *pItemDef = static_cast< const CTFItemDefinition * >( mapItems[it] );
+		if ( !pItemDef->IsBaseItem() || pItemDef->GetItemType() == EItemType::Weapon )
 			continue;
 
-		const item_definition_index_t unDefIndex = mapItems[it]->GetDefinitionIndex();
 		auto *pItem = new CEconItemView;
-		pItem->Init( unDefIndex, AE_USE_SCRIPT_VALUE, false );
+		pItem->Init( pItemDef->GetDefinitionIndex(), AE_USE_SCRIPT_VALUE, false );
 		m_pBaseLoadoutItems.AddToTail( pItem );
+	}
 
-		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	// Weapons know the slot they're equipped in, so each class and slot has its own
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	{
+		for ( int iSlot = 0; iSlot < LOADOUT_WEAPON_POSITION_COUNT; iSlot++ )
 		{
-			for ( int iSlot = 0; iSlot < LOADOUT_WEAPON_POSITION_COUNT; iSlot++ )
-			{
-				if ( GetItemSchema()->GetBaseWeapon( iClass, iSlot ) == unDefIndex )
-				{
-					m_pBaseWeapons[iClass][iSlot] = pItem;
-				}
-			}
+			const item_definition_index_t unDefIndex = GetItemSchema()->GetBaseWeapon( iClass, iSlot );
+			if ( unDefIndex == INVALID_ITEM_DEF_INDEX )
+				continue;
+
+			auto *pItem = new CEconItemView;
+			pItem->Init( unDefIndex, AE_USE_SCRIPT_VALUE, false );
+			pItem->SetEquippedSlot( iSlot );
+			m_pBaseLoadoutItems.AddToTail( pItem );
+			m_pBaseWeapons[iClass][iSlot] = pItem;
 		}
 	}
 }
@@ -316,11 +299,8 @@ int	CTFInventoryManager::GetAllUsableItemsForSlot( int iClass, int iSlot, CUtlVe
 		if ( !pItemData )
 			continue;
 
-		if ( !pItemData->CanBeUsedByClass(iClass) )
-			continue;
-
 		// Passing in iSlot of -1 finds all items usable by the class
-		if ( iSlot >= 0 && pItemData->GetLoadoutSlot( iClass ) != iSlot )
+		if ( iSlot >= 0 ? !pItemData->CanBeUsedInSlot( iClass, iSlot ) : !pItemData->CanBeUsedByClass( iClass ) )
 			continue;
 
 		pList->AddToTail( pItem );
@@ -678,6 +658,7 @@ void CTFPlayerInventory::RebuildLoadoutView( int iClass, int iSlot )
 
 	TF_BuildItemViewForEntry( entry, &view );
 	view.SetOverrideAccountID( m_OwnerID.GetAccountID() );
+	view.SetEquippedSlot( iSlot );
 
 #ifdef CLIENT_DLL
 	QueueWeaponSkinRequest( &view );
@@ -795,7 +776,8 @@ bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV, int *pnRejected )
 
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 	{
-		// Items are validated in slot order, so earlier slots win equip region conflicts
+		// Items are validated in slot order, so earlier slots win equip region conflicts,
+		// and keep an item that's also listed for later ones
 		equip_region_mask_t unUsedRegions = 0;
 		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 		{
@@ -809,7 +791,13 @@ bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV, int *pnRejected )
 			{
 				const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex );
 				const equip_region_mask_t unRegions = pDef ? pDef->GetEquipRegionMaskForClass( iClass ) : 0;
-				if ( unRegions & unUsedRegions )
+				bool bConflicts = ( unRegions & unUsedRegions ) != 0;
+				for ( int i = 0; i < iSlot && !bConflicts; i++ )
+				{
+					bConflicts = newEntries[iClass][i].m_unDefIndex == entry.m_unDefIndex;
+				}
+
+				if ( bConflicts )
 				{
 					entry.Reset();
 				}

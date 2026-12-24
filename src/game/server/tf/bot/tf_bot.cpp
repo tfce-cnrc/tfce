@@ -3990,10 +3990,9 @@ bool CTFBot::IsWeaponRestricted( CTFWeaponBase *weapon ) const
 	CEconItemView *pEconItemView = weapon->GetAttributeContainer()->GetItem();
 	if ( !pEconItemView )
 		return false;
-	CTFItemDefinition *pItemDef = pEconItemView->GetStaticData();
-	if ( !pItemDef )
+	if ( !pEconItemView->GetStaticData() )
 		return false;
-	int iLoadoutSlot = pItemDef->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
+	int iLoadoutSlot = pEconItemView->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
 
 	if ( HasWeaponRestriction( MELEE_ONLY ) )
 	{
@@ -4952,7 +4951,7 @@ void CTFBot::AddItem( const char* pszItemName )
 
 		// If we already have an item in that slot, remove it
 		int iClass = GetPlayerClass()->GetClassIndex();
-		int iSlot = pScriptItem->GetStaticData()->GetLoadoutSlot( iClass );
+		int iSlot = pScriptItem->GetLoadoutSlot( iClass );
 		equip_region_mask_t unNewItemRegionMask = pScriptItem->GetStaticData() ? pScriptItem->GetStaticData()->GetEquipRegionConflictMaskForClass( iClass ) : 0;
 
 		if ( IsWearableSlot( iSlot ) )

@@ -1431,7 +1431,7 @@ void BotGenerateAndWearItem( CTFPlayer *pBot, const char *itemName )
 void BotGenerateAndWearItem( CTFPlayer *pBot, CEconItemView *pItem )
 {
 	int iClass = pBot->GetPlayerClass()->GetClassIndex();
-	int iItemSlot = pItem->GetStaticData()->GetLoadoutSlot( iClass );
+	int iItemSlot = pItem->GetLoadoutSlot( iClass );
 	auto *pWeapon = dynamic_cast<CTFWeaponBase*>( pBot->GetEntityForLoadoutSlot( iItemSlot ) );
 
 	// we need to force translating the name here.

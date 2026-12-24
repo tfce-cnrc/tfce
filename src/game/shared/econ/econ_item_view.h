@@ -294,6 +294,13 @@ public:
 	const char				*GetExtraWearableViewModel() const;
 	const char				*GetVisionFilteredDisplayModel() const;
 
+	/// Return the load-out slot this item is in for a class: the one it's equipped in if
+	/// the class can place it in several, or else the one its definition gives
+	int						GetLoadoutSlot( int iClass ) const;
+	/// Set & Get the load-out slot this item is equipped in, -1 if it isn't. See GetLoadoutSlot.
+	void					SetEquippedSlot( int iSlot ) { m_iEquippedSlot = iSlot; }
+	int						GetEquippedSlot( void ) const { return m_iEquippedSlot; }
+
 	// Return the load-out slot that this item must be placed into
 	int						GetAnimationSlot( void ) const;
 	
@@ -371,6 +378,9 @@ protected:
 
 	// Position inside the player's inventory
 	CNetworkVar( uint32,	m_iInventoryPosition );
+
+	// Load-out slot this item is equipped in, -1 if it isn't
+	CNetworkVar( int,		m_iEquippedSlot );
 
 	// This is an alternate source of data, if this item models something that isn't in the SO cache.
 	CEconItem				*m_pNonSOEconItem;

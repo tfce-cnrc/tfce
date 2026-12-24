@@ -1065,8 +1065,7 @@ const char *CEquipSlotItemSelectionPanel::GetItemNotSelectableReason( const CEco
 	if ( !pItemData->CanBeUsedByClass(m_iClass) )
 		return "#Econ_GreyOutReason_CannotBeUsedByThisClass";
 
-	extern bool AreSlotsConsideredIdentical( int iBaseSlot, int iTestSlot );
-	if ( !AreSlotsConsideredIdentical( pItemData->GetLoadoutSlot(m_iClass), m_iSlot ) )
+	if ( !pItemData->CanBeUsedInSlot( m_iClass, m_iSlot ) )
 		return "#Econ_GreyOutReason_CannotBeUsedInThisSlot";
 
 	// Should we gray out this item? This will happen if we're coming from the loadout and we have equip region

@@ -22,8 +22,6 @@
 
 constexpr int LOADOUT_SLOT_USE_BASE_ITEM		= 0;
 
-bool AreSlotsConsideredIdentical( int iBaseSlot, int iTestSlot );
-
 namespace vgui
 {
 	class Panel;

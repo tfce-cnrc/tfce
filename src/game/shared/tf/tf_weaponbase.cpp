@@ -574,6 +574,42 @@ void CTFWeaponBase::BindWeaponInfo()
 }
 
 // -----------------------------------------------------------------------------
+// Purpose: The weapon bucket. It comes from the weapon data, unless the class can
+//			place the item in several slots. Then it follows the slot the item is
+//			equipped in.
+// -----------------------------------------------------------------------------
+int CTFWeaponBase::GetSlot() const
+{
+	CTFPlayer *pOwner = GetTFPlayerOwner();
+	const CEconItemView *pItem = GetAttributeContainer()->GetItem();
+	if ( pOwner && pItem && pItem->IsValid() )
+	{
+		const int iClass = m_bDisguiseWeapon ? pOwner->m_Shared.GetDisguiseClass() : pOwner->GetPlayerClass()->GetClassIndex();
+		const CTFItemDefinition *pItemDef = pItem->GetStaticData();
+		if ( pItemDef && pItemDef->HasSeveralSlots( iClass ) )
+		{
+			switch ( pItem->GetLoadoutSlot( iClass ) )
+			{
+			case LOADOUT_POSITION_PRIMARY:
+				return TF_WPN_TYPE_PRIMARY;
+
+			case LOADOUT_POSITION_SECONDARY:
+				// Spies have no primary weapon, their revolvers are in its bucket
+				return iClass == TF_CLASS_SPY ? TF_WPN_TYPE_PRIMARY : TF_WPN_TYPE_SECONDARY;
+
+			case LOADOUT_POSITION_MELEE:
+				return TF_WPN_TYPE_MELEE;
+
+			default:
+				break;
+			}
+		}
+	}
+
+	return BaseClass::GetSlot();
+}
+
+// -----------------------------------------------------------------------------
 // Purpose:
 // -----------------------------------------------------------------------------
 int CTFWeaponBase::GetWeaponID( void ) const
@@ -1378,7 +1414,7 @@ bool CTFWeaponBase::ForceWeaponSwitch() const
 	{
 		int iClass = pOwner->GetPlayerClass()->GetClassIndex();
 		const CEconItemView *pItem = GetAttributeContainer()->GetItem();
-		if ( pItem && pItem->GetStaticData()->GetLoadoutSlot( iClass ) == LOADOUT_POSITION_MELEE )
+		if ( pItem && pItem->GetLoadoutSlot( iClass ) == LOADOUT_POSITION_MELEE )
 		{
 			return true;
 		}
@@ -2672,7 +2708,7 @@ Activity CTFWeaponBase::GetInspectActivity( TFWeaponInspectStage inspectStage )
 	if ( pOwner && pItem )
 	{
 		int iClass = pOwner->GetPlayerClass()->GetClassIndex();
-		iLoadoutSlot = (loadout_positions_t)pItem->GetStaticData()->GetLoadoutSlot( iClass );
+		iLoadoutSlot = (loadout_positions_t)pItem->GetLoadoutSlot( iClass );
 	}
 
 	// default to primary slot

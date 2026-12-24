@@ -339,13 +339,13 @@ void TF_GetItemVariants( const CTFItemDefinition *pDef, int iClass, CUtlVector< 
 		if ( !pVariantDef )
 			continue;
 
-		// The reskin has to go in the same slot as the definition for that class
+		// The reskin has to go in every slot the definition does for that class
 		if ( iClass != TF_CLASS_UNDEFINED )
 		{
 			if ( !pDef->CanBeUsedByClass( iClass ) || !pVariantDef->CanBeUsedByClass( iClass ) )
 				continue;
 
-			if ( !AreSlotsConsideredIdentical( pVariantDef->GetLoadoutSlot( iClass ), pDef->GetLoadoutSlot( iClass ) ) )
+			if ( pDef->GetLoadoutSlots( iClass ) & ~pVariantDef->GetLoadoutSlots( iClass ) )
 				continue;
 		}
 
@@ -650,7 +650,7 @@ static const CTFItemDefinition *FindItemReskinnedBy( const CTFItemDefinition *pV
 		if ( !pDef )
 			continue;
 
-		if ( !pDef->CanBeUsedByClass( iClass ) || !AreSlotsConsideredIdentical( pDef->GetLoadoutSlot( iClass ), iSlot ) )
+		if ( !pDef->CanBeUsedInSlot( iClass, iSlot ) )
 			continue;
 
 		TF_GetItemVariants( pDef, iClass, vecVariants );
@@ -690,10 +690,8 @@ bool TF_ValidateLoadoutEntry( int iClass, int iSlot, SLoadoutEntry &entry )
 
 	bool bValid = pDef != nullptr
 		&& iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_LAST_NORMAL_CLASS
-		&& iSlot >= 0 && iSlot < CLASS_LOADOUT_POSITION_COUNT
 		&& TF_IsSchemaItemSelectable( pDef )
-		&& pDef->CanBeUsedByClass( iClass )
-		&& AreSlotsConsideredIdentical( pDef->GetLoadoutSlot( iClass ), iSlot );
+		&& pDef->CanBeUsedInSlot( iClass, iSlot );
 
 	if ( !bValid )
 	{

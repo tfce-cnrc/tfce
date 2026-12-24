@@ -217,7 +217,7 @@ void CTFHudPlayerClass::OnThink()
 	}
 
 	bool bLoadoutPositionChange = false;
-	int nLoadoutSlot = pPlayer->GetActiveTFWeapon() ? pPlayer->GetActiveTFWeapon()->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( m_nClass ) : LOADOUT_POSITION_PRIMARY;
+	int nLoadoutSlot = pPlayer->GetActiveTFWeapon() ? pPlayer->GetActiveTFWeapon()->GetAttributeContainer()->GetItem()->GetLoadoutSlot( m_nClass ) : LOADOUT_POSITION_PRIMARY;
 	if ( m_nLoadoutPosition != nLoadoutSlot )
 	{
 		m_nLoadoutPosition = nLoadoutSlot;
@@ -445,7 +445,7 @@ void CTFHudPlayerClass::UpdateModelPanel()
 				pWeapon = pCont ? pCont->GetItem() : nullptr;
 				if ( pWeapon )
 				{
-					nItemSlot = pWeapon->GetStaticData()->GetLoadoutSlot( nClass );
+					nItemSlot = pWeapon->GetLoadoutSlot( nClass );
 				}
 			}
 		}

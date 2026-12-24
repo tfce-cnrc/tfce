@@ -189,11 +189,11 @@ public:
 	bool		CanBeUsedByClass( int iClass ) const { return m_vbClassUsability.IsBitSet( iClass ); }
 	bool		CanBeUsedByAllClasses( void ) const;
 	bool		CanBePlacedInSlot( int nSlot ) const;
-	/// Can the class place the item in this exact slot?
-	bool		CanBeUsedInSlot( int iClass, int iSlot ) const
-	{
-		return iClass >= 0 && iClass < LOADOUT_COUNT && IsValidItemSlot( iSlot ) && ( m_unLoadoutSlots[iClass] & ( 1u << iSlot ) );
-	}
+	/// Can the class place the item in this slot? A cosmetic fits any cosmetic slot, and a taunt any taunt slot.
+	bool		CanBeUsedInSlot( int iClass, int iSlot ) const;
+	/// Slots the class can place the item in, a bit for each. Cosmetics and taunts only have their first slot's.
+	uint32		GetLoadoutSlots( int iClass ) const	{ return iClass >= 0 && iClass < LOADOUT_COUNT ? m_unLoadoutSlots[iClass] : 0; }
+	bool		HasSeveralSlots( int iClass ) const	{ const uint32 unSlots = GetLoadoutSlots( iClass ); return ( unSlots & ( unSlots - 1 ) ) != 0; }
 	const char	*GetPlayerDisplayModel( int iClass ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_pszPlayerDisplayModel[iClass]; }
 	virtual const char	*GetPlayerDisplayModelAlt( int iClass = 0 ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_pszPlayerDisplayModelAlt[iClass]; }
 

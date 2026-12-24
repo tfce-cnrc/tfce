@@ -4147,6 +4147,11 @@ bool CTFPlayer::ItemsMatch( TFPlayerClassData_t *pData, CEconItemView *pCurWeapo
 	if ( !pNewWeaponItem || !pNewWeaponItem->IsValid() )
 		return false;
 
+	// An item moved to another of its slots is given again, so it knows its new slot
+	const int iClass = GetPlayerClass()->GetClassIndex();
+	if ( pCurWeaponItem->GetLoadoutSlot( iClass ) != pNewWeaponItem->GetLoadoutSlot( iClass ) )
+		return false;
+
 	// If we already have a weapon in this slot but is not the same type, nuke it (changed classes)
 	// We don't need to do this for non-base items because they've already been verified above.
 	// Stock items have no item ID. Loadout items have an ID that changes whenever their look changes.
@@ -4207,7 +4212,7 @@ bool CTFPlayer::ItemIsAllowed( CEconItemView *pItem )
 		return false;
 
 	int iClass = GetPlayerClass()->GetClassIndex();
-	int iSlot = pItem->GetStaticData()->GetLoadoutSlot(iClass);
+	int iSlot = pItem->GetLoadoutSlot(iClass);
 
 	// Holiday Restriction
 	CEconItemDefinition* pData = pItem->GetStaticData();
@@ -4466,8 +4471,8 @@ void CTFPlayer::ManageRegularWeapons( TFPlayerClassData_t *pData )
 	// HACK Don't allow the parachute to be an active weapon
 	CTFWeaponBase *pCurr = GetActiveTFWeapon();
 	auto *pPrev = dynamic_cast<CTFWeaponBase*>( GetLastWeapon() );
-	if ( ( pCurr && pCurr->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) == LOADOUT_POSITION_ACTION )
-	  || ( pPrev && pPrev->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) == LOADOUT_POSITION_ACTION )
+	if ( ( pCurr && pCurr->GetAttributeContainer()->GetItem()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) == LOADOUT_POSITION_ACTION )
+	  || ( pPrev && pPrev->GetAttributeContainer()->GetItem()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) == LOADOUT_POSITION_ACTION )
 	  || ( pCurr && pCurr->GetWeaponID() == TF_WEAPON_PARACHUTE )
 	) {
 		m_bRegenerating.Set( false );
@@ -4480,7 +4485,7 @@ void CTFPlayer::ManageRegularWeapons( TFPlayerClassData_t *pData )
 		if ( m_bRememberActiveWeapon && m_iActiveWeaponTypePriorToDeath )
 		{
 			CTFWeaponBase *pWeapon = Weapon_OwnsThisID( m_iActiveWeaponTypePriorToDeath );
-			if ( pWeapon && pWeapon->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) != LOADOUT_POSITION_ACTION )
+			if ( pWeapon && pWeapon->GetAttributeContainer()->GetItem()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) != LOADOUT_POSITION_ACTION )
 			{
 				bWepSwitched = Weapon_Switch( pWeapon );
 			}
@@ -4560,7 +4565,7 @@ void CTFPlayer::ManageRegularWeapons( TFPlayerClassData_t *pData )
 				if ( !pItem )
 					continue;
 
-				int iSlot = pItem->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
+				int iSlot = pItem->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
 				if ( IsWearableSlot( iSlot ) )
 					continue;
 
@@ -4935,7 +4940,7 @@ void CTFPlayer::ValidateWeapons( TFPlayerClassData_t *pData, bool bResetWeapons 
 		if ( !pWeapon )
 			continue;
 
-		int iLoadoutSlot = pWeapon->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
+		int iLoadoutSlot = pWeapon->GetAttributeContainer()->GetItem()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
 		CEconItemView *pItem = GetLoadoutItem( GetPlayerClass()->GetClassIndex(), iLoadoutSlot );
 
 		// See if gamerules says this item isn't allowed right now
@@ -5030,7 +5035,7 @@ void CTFPlayer::ValidateWearables( TFPlayerClassData_t *pData )
 		{
 			auto *pWeapon = assert_cast< CTFWeaponBase* >( pTFWearable->GetWeaponAssociatedWith() );
 
-			int iLoadoutSlot = pWeapon->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
+			int iLoadoutSlot = pWeapon->GetAttributeContainer()->GetItem()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
 			if (iLoadoutSlot >= 0 )
 			{
 				CEconItemView *pItem = TFInventoryManager()->GetItemInLoadoutForClass( GetPlayerClass()->GetClassIndex(), iLoadoutSlot, &steamIDForPlayer );
@@ -5040,7 +5045,7 @@ void CTFPlayer::ValidateWearables( TFPlayerClassData_t *pData )
 		else
 		{
 			// Regular Wearable
-			int iLoadoutSlot = pWearable->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
+			int iLoadoutSlot = pWearable->GetAttributeContainer()->GetItem()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
 			if ( iLoadoutSlot >= 0 )
 			{
 				CEconItemView *pItem = TFInventoryManager()->GetItemInLoadoutForClass( GetPlayerClass()->GetClassIndex(), iLoadoutSlot, &steamIDForPlayer );
@@ -5143,7 +5148,7 @@ CBaseEntity	*CTFPlayer::GiveNamedItem( const char *pszName, int iSubType, const 
 		return nullptr;
 
 	// If I already own this type don't create one
-	if ( Weapon_OwnsThisType(pszName, iSubType) && !bForce)
+	if ( !bForce && OwnsWeaponTypeInSlot( pszName, iSubType, pScriptItem ) )
 	{
 		Assert(0);
 		return nullptr;
@@ -7750,7 +7755,8 @@ bool CTFPlayer::BumpWeapon( CBaseCombatWeapon *pWeapon )
 	// ----------------------------------------
 	// If I already have it just take the ammo
 	// ----------------------------------------
-	if (Weapon_OwnsThisType( pWeapon->GetClassname(), pWeapon->GetSubType())) 
+	auto *pTFWeapon = dynamic_cast< CTFWeaponBase * >( pWeapon );
+	if ( OwnsWeaponTypeInSlot( pWeapon->GetClassname(), pWeapon->GetSubType(), pTFWeapon ? pTFWeapon->GetAttributeContainer()->GetItem() : nullptr ) )
 	{
 		UTIL_Remove( pWeapon );
 		return true;
@@ -7768,6 +7774,34 @@ bool CTFPlayer::BumpWeapon( CBaseCombatWeapon *pWeapon )
 		Weapon_Equip( pWeapon );
 		return true;
 	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: A class's slots normally hold different types of weapons. An item with
+//			several slots can be held along with another weapon of its type though,
+//			like two shotguns.
+//-----------------------------------------------------------------------------
+bool CTFPlayer::OwnsWeaponTypeInSlot( const char *pszWeapon, int iSubType, const CEconItemView *pItem )
+{
+	const int iClass = GetPlayerClass()->GetClassIndex();
+	const CTFItemDefinition *pItemDef = pItem && pItem->IsValid() ? pItem->GetStaticData() : nullptr;
+
+	for ( int i = 0; i < MAX_WEAPONS; i++ )
+	{
+		auto *pWeapon = dynamic_cast< CTFWeaponBase * >( GetWeapon( i ) );
+		if ( !pWeapon || !FClassnameIs( pWeapon, pszWeapon ) || pWeapon->GetSubType() != iSubType )
+			continue;
+
+		const CEconItemView *pOwnedItem = pWeapon->GetAttributeContainer()->GetItem();
+		const CTFItemDefinition *pOwnedDef = pOwnedItem && pOwnedItem->IsValid() ? pOwnedItem->GetStaticData() : nullptr;
+		if ( pItemDef && pOwnedDef && ( pItemDef->HasSeveralSlots( iClass ) || pOwnedDef->HasSeveralSlots( iClass ) )
+			&& pItem->GetLoadoutSlot( iClass ) != pOwnedItem->GetLoadoutSlot( iClass ) )
+			continue;
+
+		return true;
+	}
+
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -17210,7 +17244,7 @@ void CTFPlayer::DoTauntAttack( void )
 			{
 				CEconItemView *econItemView = Inventory()->GetItem( i );
 
-				int iSlot = econItemView->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
+				int iSlot = econItemView->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() );
 
 				// No item is ever found: the schema loads cosmetics into the first cosmetic slot. This has
 				// been the case since they were all loaded into one slot, and this used to look in another.
@@ -19343,7 +19377,7 @@ CEconItemView	*CTFPlayer::ItemTesting_GetTestItem( int iClass, int iSlot )
 			if ( !pItem->GetStaticData()->CanBeUsedByClass( iClass ) )
 				continue;
 
-			if ( pItem->GetStaticData()->GetLoadoutSlot( iClass ) == iSlot )
+			if ( pItem->GetLoadoutSlot( iClass ) == iSlot )
 				return pItem;
 		}
 	}
