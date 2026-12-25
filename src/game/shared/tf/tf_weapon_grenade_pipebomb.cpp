@@ -85,6 +85,7 @@ static string_t s_iszTrainName;
 CTFGrenadePipebombProjectile::CTFGrenadePipebombProjectile()
 {
 	m_bTouched = false;
+	m_bExplodingOnWorld = false;
 	m_flChargeTime = 0.0f;
 	m_bDetonateOnPulse = false;
 #ifdef GAME_DLL
@@ -731,6 +732,7 @@ void CTFGrenadePipebombProjectile::PipebombTouch( CBaseEntity *pOther )
 
 	// Grenades that already touched a surface (rollers) still explode on enemy contact, at roller damage.
 	// The enemy they touched takes extra explosion damage, see TF_WEAPON_GRENADE_ROLLER_DIRECT_HIT_MULT.
+	// Grenades about to explode from touching a surface count as a normal direct hit instead.
 	if ( m_bTouched == true )
 	{
 		if ( m_iType == TF_GL_MODE_REGULAR && pOther->IsCombatCharacter() && pOther->GetTeamNumber() && pOther->GetTeamNumber() != GetTeamNumber() && pOther->m_takedamage != DAMAGE_NO )
@@ -880,6 +882,7 @@ void CTFGrenadePipebombProjectile::VPhysicsCollision( int index, gamevcollisione
 				CALL_ATTRIB_HOOK_INT_ON_OTHER( GetLauncher(), iExplodeOnWorld, grenade_explode_on_world_contact );
 				if ( iExplodeOnWorld )
 				{
+					m_bExplodingOnWorld = true;
 					SetDamage( m_flFullDamage );
 					SetThink( &CTFGrenadePipebombProjectile::Detonate );
 					SetNextThink( gpGlobals->curtime );
