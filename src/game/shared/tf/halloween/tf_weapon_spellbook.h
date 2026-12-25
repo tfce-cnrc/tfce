@@ -117,12 +117,7 @@ public:
 
 	// Hack for infinite ammo
 	bool	IsEnergyWeapon( void ) const override		{ return true; }
-	float			Energy_GetMaxEnergy( void ) const	{ return 500; }
-	float			Energy_GetEnergy( void ) const		{ return 500; }
-	bool			Energy_FullyCharged( void ) const	{ return true; }
-	bool			Energy_HasEnergy( void )			{ return true; }
-
-
+	bool	HasUnlimitedClip( void ) const override		{ return true; }
 
 #ifdef GAME_DLL
 	void			SaveLastWeapon( CBaseCombatWeapon *pWpn ) { m_pStoredLastWpn = pWpn; }

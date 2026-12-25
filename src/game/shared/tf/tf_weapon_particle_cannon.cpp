@@ -60,6 +60,7 @@ const float tf_particle_cannon_afterburn_rate = 6.f;
 //-----------------------------------------------------------------------------
 CTFParticleCannon::CTFParticleCannon() : CTFRocketLauncher()
 {
+	m_bChargedShot = false;
 #ifdef CLIENT_DLL
 	m_bEffectsThinking = false;
 	m_iChargeEffectBase = 0;
@@ -182,7 +183,7 @@ void CTFParticleCannon::PrimaryAttack( void )
 	if ( m_flChargeBeginTime > 0 )
 		return;
 
-	if ( !Energy_HasEnergy() )
+	if ( Clip1() <= 0 )
 		return;
 
 	m_bChargedShot = false;
@@ -195,7 +196,7 @@ void CTFParticleCannon::PrimaryAttack( void )
 void CTFParticleCannon::SecondaryAttack( void )
 {
 	// Check for ammunition.
-	if ( !Energy_FullyCharged() )
+	if ( Clip1() < GetMaxClip1() )
 	{
 		Reload();
 		return;
@@ -303,23 +304,17 @@ void CTFParticleCannon::ModifyProjectile( CBaseEntity* pProj )
 	pEnergyBall->SetColor( 1, GetParticleColor( 1 ) );
 	pEnergyBall->SetColor( 2, GetParticleColor( 2 ) );
 #endif
-
-	if ( m_bChargedShot )
-	{
-		Energy_DrainEnergy( Energy_GetMaxEnergy() );
-	}
-	else
-	{
-		Energy_DrainEnergy();
-	}
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: A charged shot uses up the whole clip
 //-----------------------------------------------------------------------------
-float CTFParticleCannon::GetProgress( void )
+int CTFParticleCannon::GetAmmoPerShot( void )
 {
-	return Energy_GetEnergy() / Energy_GetMaxEnergy();
+	if ( m_bChargedShot )
+		return m_iClip1;
+
+	return BaseClass::GetAmmoPerShot();
 }
 
 //-----------------------------------------------------------------------------
@@ -483,7 +478,7 @@ char const *CTFParticleCannon::GetShootSound( int iIndex ) const
 {
 	if ( iIndex == RELOAD )
 	{
-		bool bLastReload = (Energy_GetEnergy()+Energy_GetRechargeCost()) == Energy_GetMaxEnergy();
+		bool bLastReload = m_iClip1 + 1 == GetMaxClip1();
 		if ( bLastReload )
 		{
 			return "Weapon_CowMangler.ReloadFinal";

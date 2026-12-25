@@ -470,17 +470,15 @@ bool CTFWeaponBaseGun::CanBeSelected( void )
 //-----------------------------------------------------------------------------
 int CTFWeaponBaseGun::GetAmmoPerShot( void )
 {
-	if ( IsEnergyWeapon() )
+	if ( HasUnlimitedClip() )
 		return 0;
-	else
-	{
-		int iAmmoPerShot = 0;
-		CALL_ATTRIB_HOOK_INT( iAmmoPerShot, mod_ammo_per_shot );
-		if ( iAmmoPerShot > 0 )
-			return iAmmoPerShot;
 
-		return m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_iAmmoPerShot;
-	}
+	int iAmmoPerShot = 0;
+	CALL_ATTRIB_HOOK_INT( iAmmoPerShot, mod_ammo_per_shot );
+	if ( iAmmoPerShot > 0 )
+		return iAmmoPerShot;
+
+	return m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_iAmmoPerShot;
 }
 
 //-----------------------------------------------------------------------------
