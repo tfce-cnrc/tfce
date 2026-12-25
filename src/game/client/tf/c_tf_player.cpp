@@ -3864,6 +3864,8 @@ void C_TFPlayer::SetDormant( bool bDormant )
 		}
 
 		ToggleTypingEffect( false );
+
+		m_QueuedTracers.RemoveAll();
 	}
 
 	if ( IsDormant() && !bDormant )
@@ -5346,6 +5348,61 @@ bool C_TFPlayer::IsPlayerOnSteamFriendsList( C_BasePlayer *pPlayer )
 
 
 //-----------------------------------------------------------------------------
+// Purpose: Draw a bullet's tracer after a delay
+//-----------------------------------------------------------------------------
+void C_TFPlayer::QueueBulletTracer( CTFWeaponBase *pWpn, const Vector &vecSrc, const Vector &vecEnd, int nDamageType, float flDelay )
+{
+	SQueuedTracer &tracer = m_QueuedTracers[ m_QueuedTracers.AddToTail() ];
+	tracer.m_hFiringWeapon = pWpn;
+	tracer.m_hActiveWeapon = GetActiveTFWeapon();
+	tracer.m_vecSrc = vecSrc;
+	tracer.m_vecEnd = vecEnd;
+	tracer.m_nDamageType = nDamageType;
+	tracer.m_flDelay = flDelay;
+	tracer.m_flDrawTime = -1.f;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Draw the queued tracers that are due
+//-----------------------------------------------------------------------------
+void C_TFPlayer::UpdateQueuedTracers()
+{
+	if ( !IsAlive() )
+	{
+		m_QueuedTracers.RemoveAll();
+		return;
+	}
+
+	CTFWeaponBase *pActiveWeapon = GetActiveTFWeapon();
+
+	for ( int i = 0; i < m_QueuedTracers.Count(); )
+	{
+		SQueuedTracer &tracer = m_QueuedTracers[i];
+
+		// The clock runs ahead during prediction, so the delay is only counted from here.
+		if ( tracer.m_flDrawTime < 0.f )
+		{
+			tracer.m_flDrawTime = gpGlobals->curtime + tracer.m_flDelay;
+		}
+
+		// Tracers come out of the active weapon, so drop those of a weapon that was put away.
+		const bool bSameWeapon = pActiveWeapon && tracer.m_hActiveWeapon == pActiveWeapon;
+		if ( bSameWeapon && gpGlobals->curtime < tracer.m_flDrawTime )
+		{
+			++i;
+			continue;
+		}
+
+		if ( bSameWeapon )
+		{
+			DrawBulletTracer( tracer.m_hFiringWeapon, tracer.m_vecSrc, tracer.m_vecEnd, tracer.m_nDamageType );
+		}
+
+		m_QueuedTracers.Remove( i );
+	}
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 void C_TFPlayer::ClientThink()
@@ -5358,6 +5415,8 @@ void C_TFPlayer::ClientThink()
 	UpdateLookAt();
 
 	UpdateOverheadEffects();
+
+	UpdateQueuedTracers();
 
 	{
 		if ( !IsTaunting() && m_PlayerAnimState->IsGestureSlotActive( GESTURE_SLOT_VCD ) )
