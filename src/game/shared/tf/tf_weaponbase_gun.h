@@ -54,6 +54,8 @@ public:
 	void SecondaryAttack( void ) override;
 	bool Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
+	/// Time between primary attacks, including every bonus the weapon and its owner have
+	float GetPrimaryFireDelay( CTFPlayer *pPlayer ) const;
 	float GetCorrectedNextAttackTime( float flAttackTime, float flFireDelay ) const;
 
 	// Derived classes call this to fire a bullet.

@@ -6,6 +6,7 @@
 #include "cbase.h"
 #include "tf_fx_shared.h"
 #include "tf_weaponbase.h"
+#include "tf_weaponbase_gun.h"
 #include "takedamageinfo.h"
 #include "tf_gamerules.h"
 #include "tf_spread_pattern.h"
@@ -278,10 +279,7 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 		nCustomDamageType = pWeapon->GetCustomDamageType();
 	}
 
-	if ( iWeapon != TF_WEAPON_MINIGUN )
-	{
-		fireInfo.m_iTracerFreq = 2;
-	}
+	fireInfo.m_iTracerFreq = 2;
 
 	// Reset multi-damage structures.
 	ClearMultiDamage();
@@ -325,6 +323,15 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 		// With a perfectly accurate first shot, the first pellet goes down the middle and the rest spread around it.
 		GenerateUniformSpreadPattern( vecUniformSpread, nUniformSpreadPoints, eSpreadDomain, flFirstBulletVariance == 0.f, flSpreadJitter );
 	}
+
+	// Miniguns spread their tracers out over the time until the next shot, instead of emitting them all at once.
+	float flTracerInterval = 0.f;
+#ifdef CLIENT_DLL
+	if ( iWeapon == TF_WEAPON_MINIGUN && nBulletsPerShot > 1 )
+	{
+		flTracerInterval = static_cast< CTFWeaponBaseGun * >( pFiringWeapon )->GetPrimaryFireDelay( pPlayer ) / nBulletsPerShot;
+	}
+#endif
 
 	for ( int iBullet = 0; iBullet < nBulletsPerShot; ++iBullet )
 	{
@@ -398,7 +405,7 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 		fireInfo.m_bUseServerRandomSeed = pWpn && pWpn->UseServerRandomSeed();
 
 		// Fire a bullet.
-		pPlayer->FireBullet( pWpn, fireInfo, bDoEffects, nDamageType, nCustomDamageType );
+		pPlayer->FireBullet( pWpn, fireInfo, bDoEffects, nDamageType, nCustomDamageType, iBullet * flTracerInterval );
 
 		// Use new seed for next bullet.
 		++iSeed; 

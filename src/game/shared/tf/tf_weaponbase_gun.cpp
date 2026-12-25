@@ -99,26 +99,7 @@ void CTFWeaponBaseGun::PrimaryAttack( void )
 	if ( !CanAttack() )
 		return;
 
-	float flFireDelay = ApplyFireDelay( m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeFireDelay );
-	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pPlayer, flFireDelay, hwn_mult_postfiredelay );
-
-	// Some weapons change fire delay based on player's health
-	float flReducedHealthBonus = 1.0f;
-	CALL_ATTRIB_HOOK_FLOAT( flReducedHealthBonus, mult_postfiredelay_with_reduced_health );
-	if ( flReducedHealthBonus != 1.0f )
-	{
-		flReducedHealthBonus = RemapValClamped( pPlayer->HealthFraction(), 0.2f, 0.9f, flReducedHealthBonus, 1.0f );
-		flFireDelay *= flReducedHealthBonus;
-	}
-
-	if ( pPlayer->m_Shared.InCond( TF_COND_BLASTJUMPING ) )
-	{
-		CALL_ATTRIB_HOOK_FLOAT( flFireDelay, rocketjump_attackrate_bonus );	
-	}
-	else
-	{
-		CALL_ATTRIB_HOOK_FLOAT( flFireDelay, mul_nonrocketjump_attackrate );
-	}
+	float flFireDelay = GetPrimaryFireDelay( pPlayer );
 
 	if ( m_iPrimaryAmmoType == TF_AMMO_METAL )
 	{
@@ -213,6 +194,35 @@ void CTFWeaponBaseGun::PrimaryAttack( void )
 	}
 
 	pPlayer->m_Shared.OnAttack();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Time between primary attacks, including every bonus the weapon and its owner have
+//-----------------------------------------------------------------------------
+float CTFWeaponBaseGun::GetPrimaryFireDelay( CTFPlayer *pPlayer ) const
+{
+	float flFireDelay = ApplyFireDelay( m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeFireDelay );
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pPlayer, flFireDelay, hwn_mult_postfiredelay );
+
+	// Some weapons change fire delay based on player's health
+	float flReducedHealthBonus = 1.0f;
+	CALL_ATTRIB_HOOK_FLOAT( flReducedHealthBonus, mult_postfiredelay_with_reduced_health );
+	if ( flReducedHealthBonus != 1.0f )
+	{
+		flReducedHealthBonus = RemapValClamped( pPlayer->HealthFraction(), 0.2f, 0.9f, flReducedHealthBonus, 1.0f );
+		flFireDelay *= flReducedHealthBonus;
+	}
+
+	if ( pPlayer->m_Shared.InCond( TF_COND_BLASTJUMPING ) )
+	{
+		CALL_ATTRIB_HOOK_FLOAT( flFireDelay, rocketjump_attackrate_bonus );
+	}
+	else
+	{
+		CALL_ATTRIB_HOOK_FLOAT( flFireDelay, mul_nonrocketjump_attackrate );
+	}
+
+	return flFireDelay;
 }
 
 //-----------------------------------------------------------------------------

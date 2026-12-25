@@ -9927,10 +9927,93 @@ static void UTIL_PlayerBulletTrace( const Vector& vecStart, const Vector& vecEnd
 	}
 }
 
+#ifdef CLIENT_DLL
+//-----------------------------------------------------------------------------
+// Purpose: Draw a bullet's tracer, starting from the current position of the active weapon's muzzle
+//   Input: pWpn - the weapon that fired, or null if the shot was not predicted
+//          vecSrc - where the tracer starts if the weapon has no muzzle to start from
+//-----------------------------------------------------------------------------
+void C_TFPlayer::DrawBulletTracer( CTFWeaponBase *pWpn, const Vector &vecSrc, const Vector &vecEnd, int nDamageType )
+{
+	Vector vecStart = vecSrc;
+
+	// if this is a local player, start at attachment on view model
+	// else start on attachment on weapon model
+	int iUseAttachment = TRACER_DONT_USE_ATTACHMENT;
+	int iAttachment = 1;
+
+	{
+		C_BaseCombatWeapon *pWeapon = GetActiveWeapon();
+
+		if ( pWeapon )
+		{
+			iAttachment = pWeapon->LookupAttachment( "muzzle" );
+		}
+	}
+
+
+	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
+
+	bool bInToolRecordingMode = clienttools->IsInRecordingMode();
+
+	// If we're using a viewmodel, override vecStart with the muzzle of that - just for the visual effect, not gameplay.
+	if ( ( pLocalPlayer != nullptr ) && !pLocalPlayer->ShouldDrawThisPlayer() && !bInToolRecordingMode && pWpn )
+	{
+		C_BaseAnimating *pAttachEnt = pWpn->GetAppropriateWorldOrViewModel();
+		if ( pAttachEnt != nullptr )
+		{
+			pAttachEnt->GetAttachment( iAttachment, vecStart );
+		}
+	}
+	else if ( !IsDormant() )
+	{
+		// fill in with third person weapon model index
+		C_BaseCombatWeapon *pWeapon = GetActiveWeapon();
+
+		if( pWeapon )
+		{
+			int nModelIndex = pWeapon->GetModelIndex();
+			int nWorldModelIndex = pWeapon->GetWorldModelIndex();
+			if ( bInToolRecordingMode && nModelIndex != nWorldModelIndex )
+			{
+				pWeapon->SetModelIndex( nWorldModelIndex );
+			}
+
+			pWeapon->GetAttachment( iAttachment, vecStart );
+
+			if ( bInToolRecordingMode && nModelIndex != nWorldModelIndex )
+			{
+				pWeapon->SetModelIndex( nModelIndex );
+			}
+		}
+	}
+
+	if ( tf_useparticletracers.GetBool() )
+	{
+		const char *pszTracerEffect = GetTracerType();
+		if ( pszTracerEffect && pszTracerEffect[0] )
+		{
+			char szTracerEffect[128];
+			if ( nDamageType & DMG_CRITICAL )
+			{
+				Q_snprintf( szTracerEffect, sizeof(szTracerEffect), "%s_crit", pszTracerEffect );
+				pszTracerEffect = szTracerEffect;
+			}
+
+			UTIL_ParticleTracer( pszTracerEffect, vecStart, vecEnd, entindex(), iUseAttachment, true );
+		}
+	}
+	else
+	{
+		UTIL_Tracer( vecStart, vecEnd, entindex(), iUseAttachment, 5000, true, GetTracerType() );
+	}
+}
+#endif
+
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, bool bDoEffects, int nDamageType, int nCustomDamageType /*= TF_DMG_CUSTOM_NONE*/ )
+void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, bool bDoEffects, int nDamageType, int nCustomDamageType /*= TF_DMG_CUSTOM_NONE*/, float flTracerDelay /*= 0.f*/ )
 {
 	// Fire a bullet (ignoring the shooter).
 	Vector vecStart = info.m_vecSrc;
@@ -10205,78 +10288,18 @@ void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, 
 				MaybeDrawRailgunBeam( nullptr, pWpn, vStartPos, trace.endpos );
 			}
 
+			// Repeated predictions of a shot must not queue its tracers again or advance the count.
 			static int	tracerCount;
-			if ( ( ( info.m_iTracerFreq != 0 ) && ( tracerCount++ % info.m_iTracerFreq ) == 0 ) || (ePenetrateType == TF_DMG_CUSTOM_PENETRATE_ALL_PLAYERS) )
+			if ( te->CanPredict() && ( ( ( info.m_iTracerFreq != 0 ) && ( tracerCount++ % info.m_iTracerFreq ) == 0 ) || (ePenetrateType == TF_DMG_CUSTOM_PENETRATE_ALL_PLAYERS) ) )
 			{
-				// if this is a local player, start at attachment on view model
-				// else start on attachment on weapon model
-				int iUseAttachment = TRACER_DONT_USE_ATTACHMENT;
-				int iAttachment = 1;
-
+				// Dormant players might not think, which would leave their tracers queued.
+				if ( flTracerDelay > 0.f && !IsDormant() )
 				{
-					C_BaseCombatWeapon *pWeapon = GetActiveWeapon();
-
-					if ( pWeapon )
-					{
-						iAttachment = pWeapon->LookupAttachment( "muzzle" );
-					}
-				}
-
-
-				C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
-
-				bool bInToolRecordingMode = clienttools->IsInRecordingMode();
-
-				// If we're using a viewmodel, override vecStart with the muzzle of that - just for the visual effect, not gameplay.
-				if ( ( pLocalPlayer != nullptr ) && !pLocalPlayer->ShouldDrawThisPlayer() && !bInToolRecordingMode && pWpn )
-				{
-					C_BaseAnimating *pAttachEnt = pWpn->GetAppropriateWorldOrViewModel();
-					if ( pAttachEnt != nullptr )
-					{
-						pAttachEnt->GetAttachment( iAttachment, vecStart );
-					}
-				}
-				else if ( !IsDormant() )
-				{
-					// fill in with third person weapon model index
-					C_BaseCombatWeapon *pWeapon = GetActiveWeapon();
-
-					if( pWeapon )
-					{
-						int nModelIndex = pWeapon->GetModelIndex();
-						int nWorldModelIndex = pWeapon->GetWorldModelIndex();
-						if ( bInToolRecordingMode && nModelIndex != nWorldModelIndex )
-						{
-							pWeapon->SetModelIndex( nWorldModelIndex );
-						}
-
-						pWeapon->GetAttachment( iAttachment, vecStart );
-
-						if ( bInToolRecordingMode && nModelIndex != nWorldModelIndex )
-						{
-							pWeapon->SetModelIndex( nModelIndex );
-						}
-					}
-				}
-
-				if ( tf_useparticletracers.GetBool() )
-				{
-					const char *pszTracerEffect = GetTracerType();
-					if ( pszTracerEffect && pszTracerEffect[0] )
-					{
-						char szTracerEffect[128];
-						if ( nDamageType & DMG_CRITICAL )
-						{
-							Q_snprintf( szTracerEffect, sizeof(szTracerEffect), "%s_crit", pszTracerEffect );
-							pszTracerEffect = szTracerEffect;
-						}
-
-						UTIL_ParticleTracer( pszTracerEffect, vecStart, trace.endpos, entindex(), iUseAttachment, true );
-					}
+					QueueBulletTracer( pWpn, vecStart, trace.endpos, nDamageType, flTracerDelay );
 				}
 				else
 				{
-					UTIL_Tracer( vecStart, trace.endpos, entindex(), iUseAttachment, 5000, true, GetTracerType() );
+					DrawBulletTracer( pWpn, vecStart, trace.endpos, nDamageType );
 				}
 			}
 #endif

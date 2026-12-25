@@ -129,7 +129,7 @@ public:
 
 	CNewParticleEffect *SpawnHalloweenSpellFootsteps( ParticleAttachment_t eParticleAttachment, int iHalloweenFootstepType );
 
-	void FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, bool bDoEffects, int nDamageType, int nCustomDamageType = TF_DMG_CUSTOM_NONE );
+	void FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, bool bDoEffects, int nDamageType, int nCustomDamageType = TF_DMG_CUSTOM_NONE, float flTracerDelay = 0.f );
 
 	void ImpactWaterTrace( trace_t &trace, const Vector &vecStart );
 
@@ -596,6 +596,23 @@ private:
 	CNewParticleEffect	*m_pSaveMeEffect;
 	CNewParticleEffect	*m_pTypingEffect;
 	CNewParticleEffect	*m_pTauntWithMeEffect;
+
+	/// A bullet tracer waiting to be drawn, for weapons that spread their tracers out between shots
+	struct SQueuedTracer
+	{
+		CHandle< CTFWeaponBase >	m_hFiringWeapon;	///< Null if the shot was not predicted
+		CHandle< CTFWeaponBase >	m_hActiveWeapon;
+		Vector	m_vecSrc;
+		Vector	m_vecEnd;
+		int		m_nDamageType;
+		float	m_flDelay;
+		float	m_flDrawTime;	///< Negative until the first client think after the shot
+	};
+	CUtlVector< SQueuedTracer > m_QueuedTracers;
+
+	void DrawBulletTracer( CTFWeaponBase *pWpn, const Vector &vecSrc, const Vector &vecEnd, int nDamageType );
+	void QueueBulletTracer( CTFWeaponBase *pWpn, const Vector &vecSrc, const Vector &vecEnd, int nDamageType, float flDelay );
+	void UpdateQueuedTracers();
 
 	bool m_bUpdateObjectHudState;
 	bool	m_bBodygroupsDirty;
