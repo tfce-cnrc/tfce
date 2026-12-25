@@ -54,7 +54,8 @@ public:
 	int GetType( void ) const { return m_iType; } 
 	int			GetDamageType() override;
 	bool				HasStickyEffects() const { return m_iType == TF_GL_MODE_REMOTE_DETONATE || m_iType == TF_GL_MODE_REMOTE_DETONATE_PRACTICE; }
-	bool				IsRoller() const { return m_iType == TF_GL_MODE_REGULAR && m_bTouched; }
+	// Grenades that explode on their first contact with a surface never become rollers
+	bool				IsRoller() const { return m_iType == TF_GL_MODE_REGULAR && m_bTouched && !m_bExplodingOnWorld; }
 
 	void				SetChargeTime( float flChargeTime )				{ m_flChargeTime = flChargeTime; }
 
@@ -64,6 +65,7 @@ public:
 	float		m_flChargeTime;
 	bool		m_bPulsed;
 	float		m_flFullDamage;
+	bool		m_bExplodingOnWorld;	// Touched a surface, and explodes at full damage on the next think
 
 	void SetFullDamage( float flFullDamage ) { m_flFullDamage = flFullDamage; }
 
