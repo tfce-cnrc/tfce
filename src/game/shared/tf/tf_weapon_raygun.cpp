@@ -90,39 +90,14 @@ const char *CTFRaygun::GetMuzzleFlashParticleEffect( void )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTFRaygun::PrimaryAttack( void )
+int CTFRaygun::GetAmmoPerShot( void )
 {
-	if ( !Energy_HasEnergy() )
-		return;
+	int iNoDrain = 0;
+	CALL_ATTRIB_HOOK_INT( iNoDrain, energy_weapon_no_drain );
+	if ( iNoDrain > 0 )
+		return 0;
 
-	BaseClass::PrimaryAttack();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFRaygun::ModifyProjectile( CBaseEntity* pProj )
-{
-#ifdef GAME_DLL
-	/*
-	CTFProjectile_EnergyRing* pEnergyBall = dynamic_cast<CTFProjectile_EnergyRing*>( pProj );
-	if ( pEnergyBall == NULL )
-		return;
-
-	pEnergyBall->SetColor( 1, GetParticleColor( 1 ) );
-	pEnergyBall->SetColor( 2, GetParticleColor( 2 ) );
-	*/
-#endif
-
-	Energy_DrainEnergy();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-float CTFRaygun::GetProgress( void )
-{
-	return Energy_GetEnergy() / Energy_GetMaxEnergy();
+	return BaseClass::GetAmmoPerShot();
 }
 
 #ifdef CLIENT_DLL

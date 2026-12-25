@@ -15744,11 +15744,6 @@ void CTFHolidayEntity::Teleport()
 				continue;
 
 			pWeapon->GiveDefaultAmmo();
-
-			if ( pWeapon->IsEnergyWeapon() )
-			{
-				pWeapon->WeaponRegenerate();
-			}
 		}
 
 		m_vecDancers.AddToTail( pPlayer );

@@ -46,9 +46,6 @@ public:
 	float	GetProjectileGravity( void ) override;
 	bool	IsViewModelFlipped( void ) override;
 
-	const char*		GetEffectLabelText( void )			{ return "#TF_MANGLER"; }
-	float			GetProgress( void );
-
 	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 	bool	Deploy( void ) override;
 	void	WeaponReset( void ) override;
@@ -85,10 +82,8 @@ public:
 	virtual float	GetChargeBeginTime( void ) { return m_flChargeBeginTime; }
 	virtual float	GetChargeMaxTime( void ) { return TF_PARTICLE_MAX_CHARGE_TIME; }
 	virtual float	GetChargeForceReleaseTime( void ) { return GetChargeMaxTime(); }
-	float	Energy_GetShotCost( void ) const override { return 5.f; }
-	float	Energy_GetRechargeCost( void ) const override { return 5.f; }
 
-	bool			CanChargeFire( void ) { if (Energy_FullyCharged() && (m_flChargeBeginTime<=0)) return true; else return false; }
+	int		GetAmmoPerShot( void ) override;
 
 	bool	OwnerCanTaunt( void ) override;
 

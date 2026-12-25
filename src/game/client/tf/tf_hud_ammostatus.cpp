@@ -115,6 +115,14 @@ void CTFHudWeaponAmmo::ApplySchemeSettings( IScheme *pScheme )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Energy weapons reload their clip without any reserve ammo
+//-----------------------------------------------------------------------------
+static bool HasReservelessClip( const CTFWeaponBase *pWeapon )
+{
+	return pWeapon && pWeapon->IsEnergyWeapon() && !pWeapon->HasUnlimitedClip();
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 bool CTFHudWeaponAmmo::ShouldDraw( void )
@@ -140,7 +148,7 @@ bool CTFHudWeaponAmmo::ShouldDraw( void )
 	}
 
 	// Don't show for weapons that don't use any ammo
-	if ( !pWeapon->UsesPrimaryAmmo() )
+	if ( !pWeapon->UsesPrimaryAmmo() && !HasReservelessClip( pWeapon ) )
 		return false;
 
 	// Don't show for weapons that use metal for their primary ammo
@@ -247,13 +255,14 @@ void CTFHudWeaponAmmo::OnThink()
 	// Get the player and active weapon.
 	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
 	C_BaseCombatWeapon *pWeapon = GetActiveWeapon();
+	bool bReservelessClip = HasReservelessClip( dynamic_cast<CTFWeaponBase *>( pWeapon ) );
 
 	if ( m_flNextThink < gpGlobals->curtime )
 	{
 		hudlcd->SetGlobalStat( "(weapon_print_name)", pWeapon ? pWeapon->GetPrintName() : " " );
 		hudlcd->SetGlobalStat( "(weapon_name)", pWeapon ? pWeapon->GetName() : " " );
 
-		if ( !pPlayer || !pWeapon || !pWeapon->UsesPrimaryAmmo() )
+		if ( !pPlayer || !pWeapon || ( !pWeapon->UsesPrimaryAmmo() && !bReservelessClip ) )
 		{
 			hudlcd->SetGlobalStat( "(ammo_primary)", "n/a" );
 			hudlcd->SetGlobalStat( "(ammo_secondary)", "n/a" );
@@ -278,7 +287,7 @@ void CTFHudWeaponAmmo::OnThink()
 				nAmmo1 = pPlayer->GetAmmoCount( pWeapon->GetPrimaryAmmoType() );
 			}
 			// Clip ammo, so the second ammo is the total ammo.
-			else
+			else if ( !bReservelessClip )
 			{
 				nAmmo2 = pPlayer->GetAmmoCount( pWeapon->GetPrimaryAmmoType() );
 			}
@@ -292,7 +301,7 @@ void CTFHudWeaponAmmo::OnThink()
 				m_nAmmo2 = nAmmo2;
 				m_hCurrentActiveWeapon = pWeapon;
 
-				if ( m_hCurrentActiveWeapon.Get()->UsesClipsForAmmo1() )
+				if ( m_hCurrentActiveWeapon.Get()->UsesClipsForAmmo1() && !bReservelessClip )
 				{
 					UpdateAmmoLabels( true, true, false );
 
@@ -308,7 +317,7 @@ void CTFHudWeaponAmmo::OnThink()
 
 			// low ammo warning
 			int nTotalAmmo = nAmmo1 + nAmmo2;
-			int nMaxTotalAmmo = ((CTFPlayer*)pPlayer)->GetMaxAmmo( pWeapon->GetPrimaryAmmoType() );
+			int nMaxTotalAmmo = bReservelessClip ? 0 : ((CTFPlayer*)pPlayer)->GetMaxAmmo( pWeapon->GetPrimaryAmmoType() );
 			// include ammount in the current clip as well
 			if ( pWeapon->GetMaxClip1() > 0 )
 			{

@@ -193,7 +193,6 @@ BEGIN_NETWORK_TABLE( CTFWeaponBase, DT_TFWeaponBase )
 	RecvPropBool( RECVINFO( m_bDisguiseWeapon ) ),
 	RecvPropDataTable("LocalActiveTFWeaponData", 0, 0, &REFERENCE_RECV_TABLE(DT_LocalTFWeaponData)),
 	RecvPropDataTable("NonLocalTFWeaponData", 0, 0, &REFERENCE_RECV_TABLE(DT_TFWeaponDataNonLocal)),
-	RecvPropFloat( RECVINFO(m_flEnergy) ),
 	RecvPropEHandle( RECVINFO( m_hExtraWearable ) ),
 	RecvPropEHandle( RECVINFO( m_hExtraWearableViewModel ) ),
 	RecvPropBool( RECVINFO( m_bBeingRepurposedForTaunt ) ),
@@ -211,7 +210,6 @@ BEGIN_NETWORK_TABLE( CTFWeaponBase, DT_TFWeaponBase )
 	SendPropBool( SENDINFO( m_bDisguiseWeapon ) ),
 	SendPropDataTable("LocalActiveTFWeaponData", 0, &REFERENCE_SEND_TABLE(DT_LocalTFWeaponData), SendProxy_SendActiveLocalWeaponDataTable ),
 	SendPropDataTable("NonLocalTFWeaponData", 0, &REFERENCE_SEND_TABLE(DT_TFWeaponDataNonLocal), SendProxy_SendNonLocalWeaponDataTable ),
-	SendPropFloat( SENDINFO(m_flEnergy) ),
 	SendPropEHandle( SENDINFO( m_hExtraWearable ) ),
 	SendPropEHandle( SENDINFO( m_hExtraWearableViewModel ) ),
 	SendPropBool( SENDINFO( m_bBeingRepurposedForTaunt ) ),
@@ -236,7 +234,6 @@ BEGIN_PREDICTION_DATA( CTFWeaponBase )
 	DEFINE_PRED_FIELD_TOL( m_flLastFireTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),	
 	DEFINE_PRED_FIELD( m_bCurrentAttackIsCrit, FIELD_BOOLEAN, 0 ),
 	DEFINE_PRED_FIELD( m_iCurrentSeed, FIELD_INTEGER, 0 ),
-	DEFINE_PRED_FIELD( m_flEnergy, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD_TOL( m_flEffectBarRegenTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),	
 	DEFINE_PRED_FIELD( m_bBeingRepurposedForTaunt, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
 #endif
@@ -315,8 +312,6 @@ CTFWeaponBase::CTFWeaponBase()
 	m_flLastDeployTime = 0;
 
 	m_bDisguiseWeapon = false;
-
-	m_flEnergy = Energy_GetMaxEnergy();
 
 	m_iAmmoToAdd = 0;
 
@@ -432,11 +427,6 @@ void CTFWeaponBase::Activate( void )
 void CTFWeaponBase::GiveDefaultAmmo( void )
 {
 	BaseClass::GiveDefaultAmmo();
-
-	if ( IsEnergyWeapon() )
-	{
-		m_flEnergy = Energy_GetMaxEnergy();
-	}
 }
 
 // -----------------------------------------------------------------------------
@@ -631,10 +621,8 @@ bool CTFWeaponBase::IsWeapon( int iWeapon ) const
 // -----------------------------------------------------------------------------
 int	CTFWeaponBase::GetMaxClip1( void ) const
 {
-	if ( IsEnergyWeapon() )
-	{
-		return Energy_GetMaxEnergy();
-	}
+	if ( HasUnlimitedClip() )
+		return 1;
 
 	// Handle the itemdef mod first...
 	float flClip = BaseClass::GetMaxClip1();
@@ -1888,7 +1876,7 @@ bool CTFWeaponBase::Reload( void )
 #endif // GAME_DLL
 	m_iConsecutiveShots = 0;
 
-	if ( IsEnergyWeapon() && !Energy_FullyCharged() )
+	if ( IsEnergyWeapon() && Clip1() < GetMaxClip1() )
 	{
 		return ReloadSingly();
 	}
@@ -2184,7 +2172,7 @@ bool CTFWeaponBase::ReloadSingly( void )
 
 			if ( IsEnergyWeapon() )
 			{
-				if ( Energy_FullyCharged() )
+				if ( Clip1() >= GetMaxClip1() )
 				{
 					m_iReloadMode.Set( TF_RELOAD_FINISH );
 				}
@@ -2237,7 +2225,7 @@ void CTFWeaponBase::IncrementAmmo( void )
 	{
 		if ( IsEnergyWeapon() )
 		{
-			Energy_Recharge();
+			m_iClip1 = Min( m_iClip1 + 1, GetMaxClip1() );
 		}
 		else if ( !CheckReloadMisfire() ) 
 		{
@@ -2608,7 +2596,7 @@ void CTFWeaponBase::ItemPostFrame( void )
 		return;
 	}
 
-	bool bNeedsReload = NeedsReloadForAmmo1( GetMaxClip1() ) || ( IsEnergyWeapon() && !Energy_FullyCharged() );
+	bool bNeedsReload = NeedsReloadForAmmo1( GetMaxClip1() ) || ( IsEnergyWeapon() && Clip1() < GetMaxClip1() );
 
 	// If we're not shooting, and we want to autoreload, press our reload key
 	if ( !AutoFiresFullClip() && pOwner->ShouldAutoReload() && UsesClipsForAmmo1() && !(pOwner->m_nButtons & (IN_ATTACK|IN_ATTACK2)) && bNeedsReload )
@@ -3148,8 +3136,6 @@ void CTFWeaponBase::WeaponReset( void )
 	m_iReloadMode.Set( TF_RELOAD_START );
 
 	m_bResetParity = !m_bResetParity;
-
-	m_flEnergy = Energy_GetMaxEnergy();
 }
 
 //-----------------------------------------------------------------------------
@@ -6400,78 +6386,8 @@ bool CTFWeaponBase::IsPassiveWeapon( void ) const
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-float CTFWeaponBase::Energy_GetMaxEnergy( void ) const
-{
-	// This is a terrible hack to support clip size upgrades.
-	// Basically -- figure out the desired number of shots,
-	// and return the amount of energy required for that.
-
-	int iNumShots = ENERGY_WEAPON_MAX_CHARGE / Energy_GetShotCost();
-	CALL_ATTRIB_HOOK_FLOAT( iNumShots, mult_clipsize_upgrade );
-
-	return ( iNumShots * Energy_GetShotCost() );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CTFWeaponBase::Energy_FullyCharged( void ) const
-{
-	if ( m_flEnergy >= Energy_GetMaxEnergy() )
-		return true;
-	else
-		return false;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CTFWeaponBase::Energy_HasEnergy( void )
-{
-	if ( m_flEnergy >= Energy_GetShotCost() )
-		return true;
-	else
-		return false;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-void CTFWeaponBase::Energy_DrainEnergy( void )
-{
-	Energy_DrainEnergy( Energy_GetShotCost() );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-void CTFWeaponBase::Energy_DrainEnergy( float flDrain )
-{
-	m_flEnergy -= flDrain;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CTFWeaponBase::Energy_Recharge( void )
-{
-	m_flEnergy += Energy_GetRechargeCost();
-	if ( Energy_FullyCharged() )
-	{
-		m_flEnergy = Energy_GetMaxEnergy();
-		return true;
-	}
-	else
-		return false;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
 void CTFWeaponBase::WeaponRegenerate( void )
 {
-	m_flEnergy = Energy_GetMaxEnergy();
 }
 
 //-----------------------------------------------------------------------------
@@ -6517,7 +6433,7 @@ void CTFWeaponBase::CheckReload( void )
 		if ( !pOwner )
 			return;
 
-		if ( !Energy_HasEnergy() )
+		if ( Clip1() <= 0 )
 		{
 			Reload();
 			return;
@@ -6525,13 +6441,13 @@ void CTFWeaponBase::CheckReload( void )
 
 		if ((m_bInReload) && (m_flNextPrimaryAttack <= gpGlobals->curtime))
 		{
-			if ( pOwner->m_nButtons & (IN_ATTACK | IN_ATTACK2) && Energy_HasEnergy() )
+			if ( pOwner->m_nButtons & (IN_ATTACK | IN_ATTACK2) )
 			{
 				m_bInReload = false;
 				return;
 			}
 
-			if ( !Energy_FullyCharged() )
+			if ( Clip1() < GetMaxClip1() )
 			{
 				Reload();
 			}

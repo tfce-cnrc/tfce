@@ -238,7 +238,6 @@ protected:
 	const IHandleEntity *m_pPassEnt2;
 };
 
-constexpr int ENERGY_WEAPON_MAX_CHARGE		= 20;
 
 #define TF_PARTICLE_WEAPON_BLUE_1	Vector( 0.345, 0.52, 0.635 )
 #define TF_PARTICLE_WEAPON_BLUE_2	Vector( 0.145, 0.427, 0.55 )
@@ -288,7 +287,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	virtual bool UsesPrimaryAmmo();
 	virtual float UberChargeAmmoPerShot( void ) { float fAmmo = 0; CALL_ATTRIB_HOOK_FLOAT( fAmmo, ubercharge_ammo ); return fAmmo * 0.01f; }
 
-	int	Clip1() override { return IsEnergyWeapon() ? Energy_GetEnergy() : m_iClip1; }
+	int	Clip1() override { return m_iClip1; }
 	int	Clip2() override { return m_iClip2; }
 
 	bool HasAmmo( void ) override;
@@ -494,19 +493,11 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	bool				IsPassiveWeapon( void ) const;
 
-	// Energy Weapons
+	// Energy weapons load their clip without using any reserve ammo
 	virtual bool		IsEnergyWeapon( void ) const { return false; }
+	// Energy weapons with an unlimited clip never have to reload
+	virtual bool		HasUnlimitedClip( void ) const { return false; }
 	virtual bool		IsBlastImpactWeapon( void ) const { return false; }
-	float				Energy_GetMaxEnergy( void ) const;
-	float				Energy_GetEnergy( void ) const { return m_flEnergy; }
-	void				Energy_SetEnergy( float flEnergy ) { m_flEnergy = flEnergy; }
-	bool				Energy_FullyCharged( void ) const;
-	bool				Energy_HasEnergy( void );
-	void				Energy_DrainEnergy( void );
-	void				Energy_DrainEnergy( float flDrain );
-	bool				Energy_Recharge( void );
-	virtual float		Energy_GetShotCost( void ) const { return 4.f; }
-	virtual float		Energy_GetRechargeCost( void ) const { return 4.f; }
 
 	virtual Vector		GetParticleColor( int iColor );
 
@@ -712,7 +703,6 @@ protected:
 
 	CNetworkVar(	bool,	m_bReloadedThroughAnimEvent );
 
-	CNetworkVar( float, m_flEnergy );
 
 public:
 #ifdef GAME_DLL

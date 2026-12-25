@@ -34,33 +34,16 @@ public:
 	float		GetProjectileGravity( void ) override;
 	bool		IsViewModelFlipped( void ) override;
 
-	const char*			GetEffectLabelText( void )			{ return "#TF_BISON"; }
-	float				GetProgress( void );
-
 	bool		Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 	bool		Deploy( void ) override;
 	void		ItemPostFrame( void ) override;
-
-	void		PrimaryAttack( void ) override;
-	void		ModifyProjectile( CBaseEntity* pProj ) override;
 
 	const char*	GetMuzzleFlashParticleEffect( void ) override;
 
 	virtual float		GetDamage( void ) { return 20.f; }
 
 	bool		IsEnergyWeapon( void ) const override { return true; }
-	float		Energy_GetShotCost( void ) const override
-	{
-		int iNoDrain = 0;
-		CALL_ATTRIB_HOOK_INT( iNoDrain, energy_weapon_no_drain );
-		if ( iNoDrain > 0 )
-		{
-			return 0.0f;
-		}
-
-		return 5.f; 
-	}
-	float		Energy_GetRechargeCost( void ) const override { return 5.f; }
+	int			GetAmmoPerShot( void ) override;
 
 #ifdef CLIENT_DLL
 	void		DispatchMuzzleFlash( const char* effectName, C_BaseEntity* pAttachEnt ) override;
@@ -92,7 +75,6 @@ public:
 
 	int			GetWeaponID( void ) const override				{ return TF_WEAPON_DRG_POMSON; }
 	float		GetProjectileSpeed( void ) OVERRIDE;
-	const char*			GetEffectLabelText( void )				{ return "#TF_POMSON_HUD"; }
 
 	const char *GetMuzzleFlashParticleEffect( void ) override	{ return "drg_pomson_muzzleflash"; }
 	virtual const char *GetIdleParticleEffect( void )			{ return "drg_pomson_idle"; }

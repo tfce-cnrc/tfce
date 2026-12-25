@@ -125,6 +125,7 @@ public:
 
 	int GetWeaponID( void ) const override			{ return TF_WEAPON_FLAREGUN_REVENGE; }
 	bool IsEnergyWeapon( void ) const override { return true; }
+	bool HasUnlimitedClip( void ) const override { return true; }
 
 	int GetCustomDamageType() const override;
 
