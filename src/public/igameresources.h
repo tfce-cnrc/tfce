@@ -32,6 +32,7 @@ public:
 	virtual int		GetPlayerScore( int index ) = 0;
 	virtual int		GetPing( int index ) = 0;
 //	virtual int		GetPacketloss( int index ) = 0;
+	virtual int		GetConnectionScore( int index ) = 0;	// 0 (stable) to 100, from jitter, loss and choke
 	virtual int		GetDeaths( int index ) = 0;
 	virtual int		GetFrags( int index ) = 0;
 	virtual int		GetTeam( int index ) = 0;

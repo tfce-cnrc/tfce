@@ -602,6 +602,9 @@ public:
 	CUserCmd *				GetCurrentCommand( void )	{ return m_pCurrentCommand; }
 	float					GetTimeSinceLastUserCommand( void ) { return ( !IsConnected() || IsFakeClient() || IsBot() ) ? 0.f : gpGlobals->curtime - m_flLastUserCommandTime; }
 
+	// Average command arrival jitter in seconds since the last call. Resets the average.
+	float					TakeCommandJitter();
+
 	// Team Handling
 	void			ChangeTeam( int iTeamNum ) OVERRIDE { ChangeTeam( iTeamNum, false, false ); }
 	virtual void			ChangeTeam( int iTeamNum, bool bAutoTeam, bool bSilent, bool bAutoBalance = false );
@@ -1256,6 +1259,14 @@ private:
 
 	// Store the last time we successfully processed a usercommand
 	float			m_flLastUserCommandTime;
+
+	void			SampleCommandJitter( int nCommandNumber );
+
+	// Arrival of the last command packet, for measuring jitter
+	double			m_flLastCmdArrivalTime;
+	int				m_nLastCmdArrivalNumber;
+	float			m_flCmdJitterSum;
+	int				m_nCmdJitterSamples;
 
 public:
 	virtual unsigned int PlayerSolidMask( bool brushOnly = false ) const;	// returns the solid mask for the given player, so bots can have a more-restrictive set

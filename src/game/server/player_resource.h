@@ -35,6 +35,7 @@ protected:
 	// Data for each player that's propagated to all clients
 	// Stored in individual arrays so they can be sent down via datatables
 	CNetworkArray( int, m_iPing, MAX_PLAYERS_ARRAY_SAFE );
+	CNetworkArray( int, m_iConnectionScore, MAX_PLAYERS_ARRAY_SAFE );
 	CNetworkArray( int, m_iScore, MAX_PLAYERS_ARRAY_SAFE );
 	CNetworkArray( int, m_iDeaths, MAX_PLAYERS_ARRAY_SAFE );
 	CNetworkArray( int, m_bConnected, MAX_PLAYERS_ARRAY_SAFE );
@@ -45,6 +46,9 @@ protected:
 	CNetworkArray( int, m_bValid, MAX_PLAYERS_ARRAY_SAFE );
 	CNetworkArray( int, m_iUserID, MAX_PLAYERS_ARRAY_SAFE );
 		
+	// Unrounded m_iConnectionScore, so that averaging doesn't lose small changes
+	float m_flConnectionScore[MAX_PLAYERS_ARRAY_SAFE];
+
 	int	m_nUpdateCounter;
 };
 

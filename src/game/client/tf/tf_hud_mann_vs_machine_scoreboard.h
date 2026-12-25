@@ -114,10 +114,10 @@ private:
 	CPanelAnimationVarAliasType( int, m_iMedalSpacerWidth, "medal_spacer_width", "4", "proportional_int" );
 	CPanelAnimationVar( int, m_iAvatarWidth, "avatar_width", "32" );		// Avatar width doesn't scale with resolution
 	CPanelAnimationVarAliasType( int, m_iSpacerWidth, "spacer_width", "2", "proportional_int" );
-	CPanelAnimationVarAliasType( int, m_iNameWidth, "name_width", "94", "proportional_int" );
+	CPanelAnimationVarAliasType( int, m_iNameWidth, "name_width", "84", "proportional_int" );
 	CPanelAnimationVarAliasType( int, m_iStatWidth, "stat_width", "43", "proportional_int" );
 	CPanelAnimationVarAliasType( int, m_iClassWidth, "class_width", "25", "proportional_int" );
-	CPanelAnimationVarAliasType( int, m_iPingWidth, "ping_width", "25", "proportional_int" );
+	CPanelAnimationVarAliasType( int, m_iPingWidth, "ping_width", "35", "proportional_int" );
 };
 
 #endif // TF_HUD_MANN_VS_MACHINE_SCOREBOARD_H

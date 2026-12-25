@@ -350,7 +350,9 @@ void CTFHudMannVsMachineScoreboard::UpdatePlayerList ()
 			}
 			else
 			{
-				pKeyValues->SetString( "ping", ConvertScoreboardValueToString( g_PR->GetPing( playerIndex ) ) );
+				char szPing[16];
+				V_sprintf_safe( szPing, "%d/%d", g_PR->GetPing( playerIndex ), g_PR->GetConnectionScore( playerIndex ) );
+				pKeyValues->SetString( "ping", szPing );
 			}
 		}
 
