@@ -8,6 +8,7 @@
 #include "player.h"
 #include "player_resource.h"
 #include <coordsize.h>
+#include "inetchannelinfo.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -17,6 +18,7 @@ IMPLEMENT_SERVERCLASS_ST_NOBASE(CPlayerResource, DT_PlayerResource)
 //	SendPropArray( SendPropString( SENDINFO(m_szName[0]) ), SENDARRAYINFO(m_szName) ),
 	SendPropArray3( SENDINFO_ARRAY3(m_iPing), SendPropInt( SENDINFO_ARRAY(m_iPing), 10, SPROP_UNSIGNED ) ),
 //	SendPropArray( SendPropInt( SENDINFO_ARRAY(m_iPacketloss), 7, SPROP_UNSIGNED ), m_iPacketloss ),
+	SendPropArray3( SENDINFO_ARRAY3(m_iConnectionScore), SendPropInt( SENDINFO_ARRAY(m_iConnectionScore), 7, SPROP_UNSIGNED ) ),
 	SendPropArray3( SENDINFO_ARRAY3(m_iScore), SendPropInt( SENDINFO_ARRAY(m_iScore), 12 ) ),
 	SendPropArray3( SENDINFO_ARRAY3(m_iDeaths), SendPropInt( SENDINFO_ARRAY(m_iDeaths), 12 ) ),
 	SendPropArray3( SENDINFO_ARRAY3(m_bConnected), SendPropInt( SENDINFO_ARRAY(m_bConnected), 1, SPROP_UNSIGNED ) ),
@@ -32,6 +34,8 @@ BEGIN_DATADESC( CPlayerResource )
 
 	// DEFINE_ARRAY( m_iPing, FIELD_INTEGER, MAX_PLAYERS_ARRAY_SAFE ),
 	// DEFINE_ARRAY( m_iPacketloss, FIELD_INTEGER, MAX_PLAYERS_ARRAY_SAFE ),
+	// DEFINE_ARRAY( m_iConnectionScore, FIELD_INTEGER, MAX_PLAYERS_ARRAY_SAFE ),
+	// DEFINE_ARRAY( m_flConnectionScore, FIELD_FLOAT, MAX_PLAYERS_ARRAY_SAFE ),
 	// DEFINE_ARRAY( m_iScore, FIELD_INTEGER, MAX_PLAYERS_ARRAY_SAFE ),
 	// DEFINE_ARRAY( m_iDeaths, FIELD_INTEGER, MAX_PLAYERS_ARRAY_SAFE ),
 	// DEFINE_ARRAY( m_bConnected, FIELD_INTEGER, MAX_PLAYERS_ARRAY_SAFE ),
@@ -51,6 +55,35 @@ LINK_ENTITY_TO_CLASS( player_manager, CPlayerResource );
 CPlayerResource *g_pPlayerResource;
 
 //-----------------------------------------------------------------------------
+// Purpose: Rates how unstable a player's connection is, from 0 (stable) up to,
+//			but never reaching, 100
+//-----------------------------------------------------------------------------
+static float CalcConnectionScore( CBasePlayer *pPlayer )
+{
+	constexpr float flJitterWeight = 1.0f / 3.0f;	// per millisecond
+	constexpr float flLossWeight = 4.0f;			// per percent
+	constexpr float flChokeWeight = 1.0f;			// per percent
+	constexpr float flMidpoint = 30.0f;				// instability which scores 50
+
+	if ( pPlayer->IsBot() || pPlayer->IsFakeClient() )
+		return 0.0f;
+
+	INetChannelInfo *pNetChanInfo = engine->GetPlayerNetInfo( pPlayer->entindex() );
+	if ( !pNetChanInfo )
+		return 0.0f;
+
+	// Only loss from the player is known here. Choke from the player is left out,
+	// as a low cl_cmdrate raises it without anything being wrong.
+	const float flInstability = flJitterWeight * 1000.0f * pPlayer->TakeCommandJitter()
+		+ flLossWeight * 100.0f * pNetChanInfo->GetAvgLoss( FLOW_INCOMING )
+		+ flChokeWeight * 100.0f * pNetChanInfo->GetAvgChoke( FLOW_OUTGOING );
+
+	// Sigmoid over [0, inf), so small amounts barely count and large ones level off
+	const float flSquared = flInstability * flInstability;
+	return 100.0f * flSquared / ( flSquared + flMidpoint * flMidpoint );
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 void CPlayerResource::Spawn( void )
@@ -68,6 +101,8 @@ void CPlayerResource::Spawn( void )
 void CPlayerResource::Init( int iIndex )
 {
 	m_iPing.Set( iIndex, 0 );
+	m_iConnectionScore.Set( iIndex, 0 );
+	m_flConnectionScore[iIndex] = 0.0f;
 	m_iScore.Set( iIndex, 0 );
 	m_iDeaths.Set( iIndex, 0 );
 	m_bConnected.Set( iIndex, 0 );
@@ -147,6 +182,9 @@ void CPlayerResource::UpdateConnectedPlayer( int iIndex, CBasePlayer *pPlayer )
 				
 		m_iPing.Set( iIndex, ping );
 		// m_iPacketloss.Set( iSlot, packetloss );
+
+		m_flConnectionScore[iIndex] = 0.8f * m_flConnectionScore[iIndex] + 0.2f * CalcConnectionScore( pPlayer );
+		m_iConnectionScore.Set( iIndex, RoundFloatToInt( m_flConnectionScore[iIndex] ) );
 	}
 
 	CSteamID steamID;
@@ -161,6 +199,8 @@ void CPlayerResource::UpdateConnectedPlayer( int iIndex, CBasePlayer *pPlayer )
 //-----------------------------------------------------------------------------
 void CPlayerResource::UpdateDisconnectedPlayer( int iIndex )
 {
+	m_iConnectionScore.Set( iIndex, 0 );
+	m_flConnectionScore[iIndex] = 0.0f;
 	m_bConnected.Set( iIndex, 0 );
 	m_iAccountID.Set( iIndex, 0 );
 	m_bValid.Set( iIndex, 0 );

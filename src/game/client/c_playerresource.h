@@ -47,6 +47,7 @@ public : // IGameResources interface
 	const char *GetPlayerName( int index ) override;
 	int		GetPing( int index ) override;
 //	virtual int		GetPacketloss( int index );
+	int		GetConnectionScore( int index ) override;
 	int		GetPlayerScore( int index ) override;
 	int		GetDeaths( int index ) override;
 	int		GetTeam( int index ) override;
@@ -68,6 +69,7 @@ protected:
 	// Stored in individual arrays so they can be sent down via datatables
 	string_t	m_szName[MAX_PLAYERS_ARRAY_SAFE];
 	int		m_iPing[MAX_PLAYERS_ARRAY_SAFE];
+	int		m_iConnectionScore[MAX_PLAYERS_ARRAY_SAFE];
 	int		m_iScore[MAX_PLAYERS_ARRAY_SAFE];
 	int		m_iDeaths[MAX_PLAYERS_ARRAY_SAFE];
 	bool	m_bConnected[MAX_PLAYERS_ARRAY_SAFE];

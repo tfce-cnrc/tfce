@@ -858,8 +858,11 @@ void CTFClientScoreBoardDialog::InitPlayerList( SectionedListPanel *pPlayerList 
 		pPlayerList->AddColumnToSection( 0, "spacer", "", 0, m_iSpacerWidth );
 	}
 	
+	// as text, the connection score is shown next to the ping, which takes about twice the space
+	const int nPingWidth = tf_scoreboard_ping_as_text.GetBool() ? 2 * m_iPingWidth : m_iPingWidth;
+
 	// the player avatar is always a fixed size, so as we change resolutions we need to vary the size of the name column to adjust the total width of all the columns
-	m_nExtraSpace = pPlayerList->GetWide() - m_iMedalColumnWidth - m_iAvatarWidth - m_iSpacerWidth - m_iNameWidth - m_iKillstreakWidth - m_iKillstreakImageWidth - m_iNemesisWidth - m_iNemesisWidth - m_iScoreWidth - m_iClassWidth - m_iPingWidth - m_iSpacerWidth - ( 2 * SectionedListPanel::COLUMN_DATA_INDENT ); // the SectionedListPanel will indent the columns on either end by SectionedListPanel::COLUMN_DATA_INDENT 
+	m_nExtraSpace = pPlayerList->GetWide() - m_iMedalColumnWidth - m_iAvatarWidth - m_iSpacerWidth - m_iNameWidth - m_iKillstreakWidth - m_iKillstreakImageWidth - m_iNemesisWidth - m_iNemesisWidth - m_iScoreWidth - m_iClassWidth - nPingWidth - m_iSpacerWidth - ( 2 * SectionedListPanel::COLUMN_DATA_INDENT ); // the SectionedListPanel will indent the columns on either end by SectionedListPanel::COLUMN_DATA_INDENT 
 
 	pPlayerList->AddColumnToSection( 0, "name", "#TF_Scoreboard_Name", 0, m_iNameWidth + m_nExtraSpace );
 	pPlayerList->AddColumnToSection( 0, "killstreak", "", SectionedListPanel::COLUMN_RIGHT, m_iKillstreakWidth );
@@ -871,11 +874,11 @@ void CTFClientScoreBoardDialog::InitPlayerList( SectionedListPanel *pPlayerList 
 
 	if ( tf_scoreboard_ping_as_text.GetBool() )
 	{
-		pPlayerList->AddColumnToSection( 0, "ping", "#TF_Scoreboard_Ping", SectionedListPanel::COLUMN_RIGHT, m_iPingWidth );
+		pPlayerList->AddColumnToSection( 0, "ping", "#TF_Scoreboard_Ping", SectionedListPanel::COLUMN_RIGHT, nPingWidth );
 	}
 	else
 	{
-		pPlayerList->AddColumnToSection( 0, "ping", "", SectionedListPanel::COLUMN_IMAGE | SectionedListPanel::COLUMN_RIGHT, m_iPingWidth );
+		pPlayerList->AddColumnToSection( 0, "ping", "", SectionedListPanel::COLUMN_IMAGE | SectionedListPanel::COLUMN_RIGHT, nPingWidth );
 	}
 }
 
@@ -1232,7 +1235,9 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 				{
 					if ( tf_scoreboard_ping_as_text.GetBool() )
 					{
-						pKeyValues->SetInt( "ping", nPing );
+						char szPing[16];
+						V_sprintf_safe( szPing, "%d/%d", nPing, g_PR->GetConnectionScore( playerIndex ) );
+						pKeyValues->SetString( "ping", szPing );
 					}
 					else
 					{

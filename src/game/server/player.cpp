@@ -639,6 +639,11 @@ CBasePlayer::CBasePlayer( )
 	m_flLastUserCommandTime = 0.f;
 	m_nMovementTicksForUserCmdProcessingRemaining = 0;
 
+	m_flLastCmdArrivalTime = 0.0;
+	m_nLastCmdArrivalNumber = 0;
+	m_flCmdJitterSum = 0.f;
+	m_nCmdJitterSamples = 0;
+
 	m_flLastObjectiveTime = -1.f;
 }
 
@@ -3391,6 +3396,45 @@ void CBasePlayer::ClientSettingsChanged()
 ConVar sv_usercmd_custom_random_seed( "sv_usercmd_custom_random_seed", "1", FCVAR_CHEAT, "When enabled server will populate an additional random seed independent of the client" );
 
 //-----------------------------------------------------------------------------
+// Purpose: Compares when a command packet arrived with when it was due. The
+//			client creates one command per tick, so the command number tells how
+//			much time passed on its side, even if packets were lost or held back.
+// Input  : nCommandNumber - newest command in the packet
+//-----------------------------------------------------------------------------
+void CBasePlayer::SampleCommandJitter( int nCommandNumber )
+{
+	// Keeps a single hitch from dominating the average
+	constexpr double flMaxSample = 0.2;
+
+	const double flNow = Plat_FloatTime();
+
+	// The number comes from the client, so it can be anything
+	const int64 nElapsedTicks = int64( nCommandNumber ) - m_nLastCmdArrivalNumber;
+	if ( m_flLastCmdArrivalTime > 0.0 && nElapsedTicks > 0 && nElapsedTicks <= TIME_TO_TICKS( 1.0f ) )
+	{
+		const double flDeviation = fabs( ( flNow - m_flLastCmdArrivalTime ) - nElapsedTicks * double( TICK_INTERVAL ) );
+		m_flCmdJitterSum += Min( flDeviation, flMaxSample );
+		m_nCmdJitterSamples++;
+	}
+
+	m_flLastCmdArrivalTime = flNow;
+	m_nLastCmdArrivalNumber = nCommandNumber;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Averages the samples taken since the last call, in seconds
+//-----------------------------------------------------------------------------
+float CBasePlayer::TakeCommandJitter()
+{
+	const float flJitter = m_nCmdJitterSamples > 0 ? m_flCmdJitterSum / m_nCmdJitterSamples : 0.f;
+
+	m_flCmdJitterSum = 0.f;
+	m_nCmdJitterSamples = 0;
+
+	return flJitter;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 // Input  : *buf - 
 //			totalcmds - 
@@ -3404,6 +3448,12 @@ void CBasePlayer::ProcessUsercmds( CUserCmd *cmds, int numcmds, int totalcmds,
 {
 	CCommandContext *ctx = AllocCommandContext();
 	Assert( ctx );
+
+	if ( totalcmds > 0 )
+	{
+		// The newest command comes first
+		SampleCommandJitter( cmds[0].command_number );
+	}
 
 	int i;
 	for ( i = totalcmds - 1; i >= 0; i-- )
