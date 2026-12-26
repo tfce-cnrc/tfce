@@ -730,6 +730,7 @@ client_sources = files(
 	'tf/tf_hud_boss_health.cpp',
 	'tf/tf_hud_building_status.cpp',
 	'tf/tf_hud_chat.cpp',
+	'tf/tf_crosshair_set.cpp',
 	'tf/tf_hud_crosshair.cpp',
 	'tf/tf_svg_texture.cpp',
 	'tf/tf_hud_damageindicator.cpp',

@@ -1,0 +1,11 @@
+// See default.txt for the format
+
+"crosshairs"
+{
+	"name"	"#TF_Crosshair_6"
+
+	"materials/vgui/crosshairs/crosshair6.svg"
+	{
+		"*"	"1"
+	}
+}

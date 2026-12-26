@@ -47,6 +47,7 @@
 #include "c_tf_player.h"
 #include "c_baseviewmodel.h"
 #include "tf_viewmodel.h"
+#include "tf_crosshair_set.h"
 #include "hud_crosshair.h"
 #include "c_tf_playerresource.h"
 #include "clientmode_tf.h"
@@ -3787,8 +3788,7 @@ int CTFWeaponBase::GetWorldModelIndex( void )
 
 bool CTFWeaponBase::ShouldDrawCrosshair( void )
 {
-	const char *crosshairfile = cl_crosshair_file.GetString();
-	if ( !crosshairfile || !crosshairfile[0] )
+	if ( TFCrosshair_IsDefaultSet( cl_crosshair_file.GetString() ) )
 	{
 		// Default crosshair.
 		return GetTFWpnData().m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_bDrawCrosshair;

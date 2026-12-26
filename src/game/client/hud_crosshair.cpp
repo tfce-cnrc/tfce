@@ -85,7 +85,7 @@ bool CHudCrosshair::ShouldDraw( void )
 	if ( pWeapon && !pWeapon->ShouldDrawCrosshair() )
 		return false;
 
-    bNeedsDraw = m_pCrosshair && 
+    bNeedsDraw = HasCrosshair() && 
         crosshair.GetInt() &&
         !engine->IsDrawingLoadingImage() &&
         !engine->IsPaused() && 
