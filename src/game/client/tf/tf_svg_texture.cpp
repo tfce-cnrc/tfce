@@ -226,11 +226,17 @@ void C_SvgTexture::DrawCentered( const C_SvgImage &image, int x, int y, float fl
 	int nDrawHalfWidth = RoundFloatToInt( nHalfWidth * flStretch );
 	int nDrawHalfHeight = RoundFloatToInt( nHalfHeight * flStretch );
 
+	// The surface draws panels half a pixel off, which puts pixel centers on the
+	// far edges of texels. Rounding then decides which texel is sampled, so some
+	// rows and columns would be repeated. Move back by a quarter of a texel, which
+	// is clear of the edges and would also be if pixel centers were on texel centers.
+	const float flOffset = -0.25f / m_nTextureSize;
+
 	vgui::ISurface *pSurf = vgui::surface();
 	pSurf->DrawSetColor( clr );
 	pSurf->DrawSetTexture( m_iTextureID );
 	pSurf->DrawTexturedSubRect( x - nDrawHalfWidth, y - nDrawHalfHeight, x + nDrawHalfWidth, y + nDrawHalfHeight,
-		0.f, 0.f, (float)( nHalfWidth * 2 ) / m_nTextureSize, (float)( nHalfHeight * 2 ) / m_nTextureSize );
+		flOffset, flOffset, flOffset + (float)( nHalfWidth * 2 ) / m_nTextureSize, flOffset + (float)( nHalfHeight * 2 ) / m_nTextureSize );
 	pSurf->DrawSetTexture( 0 );
 }
 
