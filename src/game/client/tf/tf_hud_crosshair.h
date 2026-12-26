@@ -12,7 +12,7 @@
 #endif
 
 #include "hud_crosshair.h"
-#include "tf_svg_texture.h"
+#include "tf_crosshair_set.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -28,17 +28,21 @@ public:
 	void Init() OVERRIDE;
 	void LevelShutdown( void ) OVERRIDE;
 	bool ShouldDraw() OVERRIDE;
+	bool HasCrosshair() OVERRIDE { return GetCrosshairEntry() != nullptr; }
 
 protected:
 	void Paint() OVERRIDE;
 	void FireGameEvent( IGameEvent * event ) OVERRIDE;
 
 private:
-	int					m_iCrosshairTextureID;
-	IVguiMatInfo		*m_pCrosshairMaterial;
-	C_SvgTexture		m_SvgCrosshair;			// used instead of the texture if the crosshair is an SVG
+	void					UpdateCrosshairSet();
+	const SCrosshairEntry	*GetCrosshairEntry();
 
-	char				m_szPreviousCrosshair[256];	// name of the current crosshair
+	C_CrosshairSet		m_CrosshairSet;
+	C_SvgTexture		m_SvgTexture;
+	CUtlString			m_strLoadedSet;		// value of cl_crosshair_file the set was loaded for
+	bool				m_bSetLoaded;
+
 	float				m_flTimeToHideUntil;
 };
 

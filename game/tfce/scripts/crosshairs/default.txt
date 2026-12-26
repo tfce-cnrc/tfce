@@ -1,0 +1,75 @@
+// Crosshair set: which crosshair each weapon uses.
+//
+// A set is selected with cl_crosshair_file, by its file name without the
+// extension. Each block names an SVG image and lists the weapons that use it:
+//
+//	"materials/vgui/crosshairs/<image>.svg"
+//	{
+//		"32"				"1"		// an item definition index
+//		"tf_weapon_minigun"	"2"		// an item class
+//		"*"					"1"		// every other weapon
+//	}
+//
+// The most specific match is used, and the last one if there are several. The
+// value is the size of the image, where 1 makes its longer side as many pixels
+// long as cl_crosshair_scale. A size of 0 hides the crosshair.
+//
+// To change or add a set, put it in custom/<any name>/scripts/crosshairs, and
+// its images in custom/<any name>/materials/vgui/crosshairs.
+
+"crosshairs"
+{
+	"name"	"#TF_Crosshair_Default"
+
+	"materials/vgui/crosshairs/default_circle.svg"
+	{
+		"*"	"1"
+	}
+
+	"materials/vgui/crosshairs/default_cross.svg"
+	{
+		"tf_weapon_bonesaw"	"1"
+		"tf_weapon_breakable_sign"	"1"
+		"tf_weapon_fireaxe"	"1"
+		"tf_weapon_knife"	"1"
+		"tf_weapon_laser_pointer"	"1"
+		"tf_weapon_revolver"	"1"
+		"tf_weapon_rocketpack"	"1"
+		"tf_weapon_sniperrifle"	"1"
+		"tf_weapon_sniperrifle_classic"	"1"
+		"tf_weapon_sniperrifle_decap"	"1"
+	}
+
+	"materials/vgui/crosshairs/default_brackets.svg"
+	{
+		"tf_weapon_charged_smg"	"1"
+		"tf_weapon_compound_bow"	"1"
+		"tf_weapon_crossbow"	"1"
+		"tf_weapon_drg_pomson"	"1"
+		"tf_weapon_flaregun"	"1"
+		"tf_weapon_flaregun_revenge"	"1"
+		"tf_weapon_grapplinghook"	"1"
+		"tf_weapon_handgun_scout_secondary"	"1"
+		"tf_weapon_mechanical_arm"	"1"
+		"tf_weapon_pep_brawler_blaster"	"1"
+		"tf_weapon_pistol"	"1"
+		"tf_weapon_raygun"	"1"
+		"tf_weapon_scattergun"	"1"
+		"tf_weapon_sentry_revenge"	"1"
+		"tf_weapon_shotgun"	"1"
+		"tf_weapon_shotgun_primary"	"1"
+		"tf_weapon_smg"	"1"
+		"tf_weapon_soda_popper"	"1"
+		"tf_weapon_syringegun_medic"	"1"
+	}
+
+	"materials/vgui/crosshairs/default_medigun.svg"
+	{
+		"tf_weapon_medigun"	"1"
+	}
+
+	"materials/vgui/crosshairs/default_minigun.svg"
+	{
+		"tf_weapon_minigun"	"2"
+	}
+}
