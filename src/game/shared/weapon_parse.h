@@ -123,10 +123,6 @@ public:
 	CHudTexture	 					*iconInactive;
 	CHudTexture 					*iconAmmo;
 	CHudTexture 					*iconAmmo2;
-	CHudTexture 					*iconCrosshair;
-	CHudTexture 					*iconAutoaim;
-	CHudTexture 					*iconZoomedCrosshair;
-	CHudTexture 					*iconZoomedAutoaim;
 	CHudTexture						*iconSmall;
 
 	// The data this info was parsed from, when it didn't come from a script file.

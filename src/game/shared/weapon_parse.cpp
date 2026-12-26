@@ -341,10 +341,6 @@ FileWeaponInfo_t::FileWeaponInfo_t()
 	iconInactive = nullptr;
 	iconAmmo = nullptr;
 	iconAmmo2 = nullptr;
-	iconCrosshair = nullptr;
-	iconAutoaim = nullptr;
-	iconZoomedCrosshair = nullptr;
-	iconZoomedAutoaim = nullptr;
 	bShowUsageHint = false;
 	m_bAllowFlipping = true;
 	m_bBuiltRightHanded = true;

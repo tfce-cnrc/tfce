@@ -520,38 +520,6 @@ CHudTexture const *CBaseCombatWeapon::GetSpriteAmmo2( void ) const
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudTexture const *CBaseCombatWeapon::GetSpriteCrosshair( void ) const
-{
-	return GetWpnData().iconCrosshair;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CHudTexture const *CBaseCombatWeapon::GetSpriteAutoaim( void ) const
-{
-	return GetWpnData().iconAutoaim;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CHudTexture const *CBaseCombatWeapon::GetSpriteZoomedCrosshair( void ) const
-{
-	return GetWpnData().iconZoomedCrosshair;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CHudTexture const *CBaseCombatWeapon::GetSpriteZoomedAutoaim( void ) const
-{
-	return GetWpnData().iconZoomedAutoaim;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 const char *CBaseCombatWeapon::GetShootSound( int iIndex ) const
 {
 	return GetWpnData().aShootSounds[ iIndex ];
