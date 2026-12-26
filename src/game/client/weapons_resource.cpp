@@ -99,8 +99,6 @@ void WeaponsResource::LoadWeaponSprites( WEAPON_FILE_INFO_HANDLE hWeaponFileInfo
 	pWeaponInfo->iconInactive = nullptr;
 	pWeaponInfo->iconAmmo = nullptr;
 	pWeaponInfo->iconAmmo2 = nullptr;
-	pWeaponInfo->iconCrosshair = nullptr;
-	pWeaponInfo->iconAutoaim = nullptr;
 	pWeaponInfo->iconSmall = nullptr;
 
 	CUtlDict< CHudTexture *, int > tempList;
@@ -127,37 +125,6 @@ void WeaponsResource::LoadWeaponSprites( WEAPON_FILE_INFO_HANDLE hWeaponFileInfo
 	}
 
 	CHudTexture *p;
-	p = FindHudTextureInDict( tempList, "crosshair" );
-	if ( p )
-	{
-		pWeaponInfo->iconCrosshair = gHUD.AddUnsearchableHudIconToList( *p );
-	}
-
-	p = FindHudTextureInDict( tempList, "autoaim" );
-	if ( p )
-	{
-		pWeaponInfo->iconAutoaim = gHUD.AddUnsearchableHudIconToList( *p );
-	}
-
-	p = FindHudTextureInDict( tempList, "zoom" );
-	if ( p )
-	{
-		pWeaponInfo->iconZoomedCrosshair = gHUD.AddUnsearchableHudIconToList( *p );
-	}
-	else
-	{
-		pWeaponInfo->iconZoomedCrosshair = pWeaponInfo->iconCrosshair; //default to non-zoomed crosshair
-	}
-
-	p = FindHudTextureInDict( tempList, "zoom_autoaim" );
-	if ( p )
-	{
-		pWeaponInfo->iconZoomedAutoaim = gHUD.AddUnsearchableHudIconToList( *p );
-	}
-	else
-	{
-		pWeaponInfo->iconZoomedAutoaim = pWeaponInfo->iconZoomedCrosshair;  //default to zoomed crosshair
-	}
 
 	auto *pHudHR = GET_HUDELEMENT( CHudHistoryResource );	
 	if( pHudHR )
