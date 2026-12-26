@@ -6,11 +6,12 @@ game/tfce/cfg/
 game/tfce/custom/
 game/tfce/materials/vgui/logos/
 
-# Rasterized vector images
+# Rasterized vector images + other generated data
 game/tfce/icon_big.tga
 game/tfce/resource/game-icon.bmp
 game/tfce/resource/game.ico
 game/tfce/materials/logo/new_tf2_logo.vtf
+game/tfce/resource/tfce_*.txt
 
 # Bot nav meshes
 *.nav

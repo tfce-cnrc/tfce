@@ -122,8 +122,10 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
   # Renders the game icon and logo from their SVG sources (see
-  # scripts/generate_assets.py) once for every platform's package. Runs on the
-  # plain runner, since sourcepp's wheels need a newer glibc than Sniper has.
+  # scripts/generate_assets.py) once for every platform's package.
+  # Also generates the localization from json.
+  # Runs on the plain runner, since sourcepp's wheels need a newer glibc than
+  # Sniper has.
   assets:
     runs-on: ubuntu-latest
     steps:
@@ -147,6 +149,9 @@ jobs:
       - name: Generate assets
         run: python ./scripts/generate_assets.py
 
+      - name: Generate localization
+        run: python ./scripts/build_localization.py build
+
       # Paths are kept relative to game/tfce, so the artifact unpacks straight
       # into a package's mod folder.
       - name: Upload assets
@@ -156,6 +161,7 @@ jobs:
           path: |
             game/tfce/icon_big.tga
             game/tfce/materials/logo/new_tf2_logo.vtf
+            game/tfce/resource/tfce_*.txt
           if-no-files-found: error
 
   build-linux:
