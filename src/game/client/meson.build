@@ -949,6 +949,7 @@ client_sources = files(
 	'tf/vgui/tf_controls.cpp',
 	'tf/vgui/menus/tf_menu_page.cpp',
 	'tf/vgui/menus/tf_native_file_dialog.cpp',
+	'tf/vgui/menus/tf_crosshair_preview.cpp',
 	'tf/vgui/menus/tf_cvar_controls.cpp',
 	'tf/vgui/menus/tf_options_page.cpp',
 	'tf/vgui/menus/tf_options_advanced.cpp',

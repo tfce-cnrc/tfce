@@ -68,6 +68,8 @@ public:
 	void			SetCvar( const char *pszCvar ) { m_strCvar = pszCvar; }
 	void			AddValue( const char *pszLabel, const char *pszValue );
 	void			ClearValues();
+	// The value of the selected row, or null if there is none
+	const char		*GetSelectedValue();
 	// Selects a row and treats it as unmodified, without reporting a change
 	void			SetInitialRow( int nRow );
 
