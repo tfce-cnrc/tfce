@@ -14,6 +14,7 @@
 
 class CTFCvarCheckButton;
 class CTFCvarComboBox;
+class CTFCrosshairPreview;
 
 namespace vgui
 {
@@ -104,7 +105,7 @@ private:
 };
 
 //-----------------------------------------------------------------------------
-// Purpose: Spray and download settings
+// Purpose: Crosshair, spray and download settings
 //-----------------------------------------------------------------------------
 class CTFOptionsSubMultiplayer : public CTFOptionsTab
 {
@@ -121,9 +122,17 @@ public:
 	void	OnPageHide() OVERRIDE;
 	void	OnPageCancel() OVERRIDE;
 
+protected:
+	void	OnSliderMoved( vgui::Panel *pSlider ) OVERRIDE;
+
 private:
 	MESSAGE_FUNC_PTR( OnTextChanged, "TextChanged", panel );
 	MESSAGE_FUNC_CHARPTR( OnFileSelected, "FileSelected", fullpath );
+
+	void			RefreshCrosshairList();
+	void			UpdateCrosshairPreview();
+	void			UpdateCrosshairPreviewStyle();
+	float			GetSliderValue( const char *pszSlider, float flDefault );
 
 	void			OpenImportDialog();
 	void			OpenFallbackImportDialog();
@@ -131,6 +140,9 @@ private:
 	void			RefreshSprayList( const char *pszSelect );
 	void			UpdateSprayPreview();
 	const char		*GetSelectedSpray();
+
+	CTFCvarComboBox		*m_pCrosshairList;
+	CTFCrosshairPreview	*m_pCrosshairPreview;
 
 	vgui::ComboBox		*m_pSprayList;
 	vgui::ImagePanel	*m_pSprayPreview;

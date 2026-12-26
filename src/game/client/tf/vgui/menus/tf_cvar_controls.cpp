@@ -187,6 +187,12 @@ void CTFCvarComboBox::ClearValues()
 	m_nStartRow = -1;
 }
 
+const char *CTFCvarComboBox::GetSelectedValue()
+{
+	int nRow = GetActiveItem();
+	return m_vecValues.IsValidIndex( nRow ) ? m_vecValues[nRow].Get() : nullptr;
+}
+
 void CTFCvarComboBox::SetInitialRow( int nRow )
 {
 	m_nStartRow = nRow;

@@ -2,6 +2,8 @@
 
 #include "cbase.h"
 #include "tf_options_tabs.h"
+#include "tf_crosshair_preview.h"
+#include "GameUI/cvarslider.h"
 #include "tf_spray_import.h"
 #include "filesystem.h"
 #include <vgui/ILocalize.h>
@@ -387,6 +389,8 @@ void CTFOptionsSubVoice::EndMicTest()
 CTFOptionsSubMultiplayer::CTFOptionsSubMultiplayer( Panel *pParent )
 	: BaseClass( pParent, "OptionsSubMultiplayer", "resource/ui/menus/OptionsSubMultiplayer.res" )
 {
+	m_pCrosshairList = nullptr;
+	m_pCrosshairPreview = nullptr;
 	m_pSprayList = nullptr;
 	m_pSprayPreview = nullptr;
 	m_bRefreshing = false;
@@ -395,6 +399,10 @@ CTFOptionsSubMultiplayer::CTFOptionsSubMultiplayer( Panel *pParent )
 void CTFOptionsSubMultiplayer::ApplySchemeSettings( IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
+
+	m_pCrosshairList = dynamic_cast< CTFCvarComboBox * >( FindChildByName( "CrosshairList" ) );
+	m_pCrosshairPreview = dynamic_cast< CTFCrosshairPreview * >( FindChildByName( "CrosshairPreview" ) );
+	RefreshCrosshairList();
 
 	m_pSprayList = dynamic_cast< ComboBox * >( FindChildByName( "SprayList" ) );
 	if ( m_pSprayList )
@@ -408,7 +416,13 @@ void CTFOptionsSubMultiplayer::ApplySchemeSettings( IScheme *pScheme )
 
 void CTFOptionsSubMultiplayer::OnResetData()
 {
+	// Find sets that were added since the page was last open, before the list
+	// selects the current one
+	RefreshCrosshairList();
+
 	BaseClass::OnResetData();
+
+	UpdateCrosshairPreview();
 
 	ConVarRef cl_logofile( "cl_logofile" );
 	char szName[ MAX_PATH ];
@@ -441,6 +455,54 @@ void CTFOptionsSubMultiplayer::OnCommand( const char *pszCommand )
 	}
 
 	BaseClass::OnCommand( pszCommand );
+}
+
+void CTFOptionsSubMultiplayer::RefreshCrosshairList()
+{
+	if ( !m_pCrosshairList )
+		return;
+
+	CUtlVector< SCrosshairSetInfo > vecSets;
+	TFCrosshair_ListSets( vecSets );
+
+	m_pCrosshairList->ClearValues();
+	FOR_EACH_VEC( vecSets, i )
+	{
+		m_pCrosshairList->AddValue( vecSets[i].m_strLabel, vecSets[i].m_strName );
+	}
+}
+
+void CTFOptionsSubMultiplayer::UpdateCrosshairPreview()
+{
+	if ( !m_pCrosshairList || !m_pCrosshairPreview )
+		return;
+
+	m_pCrosshairPreview->SetCrosshairSet( m_pCrosshairList->GetSelectedValue() );
+	UpdateCrosshairPreviewStyle();
+}
+
+void CTFOptionsSubMultiplayer::UpdateCrosshairPreviewStyle()
+{
+	if ( !m_pCrosshairPreview )
+		return;
+
+	m_pCrosshairPreview->SetCrosshairScale( GetSliderValue( "CrosshairScale", 32.f ) );
+	m_pCrosshairPreview->SetCrosshairColor( Color(
+		(int)GetSliderValue( "CrosshairRed", 200.f ),
+		(int)GetSliderValue( "CrosshairGreen", 200.f ),
+		(int)GetSliderValue( "CrosshairBlue", 200.f ), 255 ) );
+}
+
+float CTFOptionsSubMultiplayer::GetSliderValue( const char *pszSlider, float flDefault )
+{
+	auto *pSlider = dynamic_cast< CCvarSlider * >( FindChildByName( pszSlider ) );
+	return pSlider ? pSlider->GetSliderValue() : flDefault;
+}
+
+void CTFOptionsSubMultiplayer::OnSliderMoved( Panel *pSlider )
+{
+	BaseClass::OnSliderMoved( pSlider );
+	UpdateCrosshairPreviewStyle();
 }
 
 void CTFOptionsSubMultiplayer::OpenImportDialog()
@@ -544,6 +606,12 @@ void CTFOptionsSubMultiplayer::OnFileSelected( const char *pszFullPath )
 
 void CTFOptionsSubMultiplayer::OnTextChanged( Panel *pPanel )
 {
+	if ( pPanel && pPanel == m_pCrosshairList )
+	{
+		UpdateCrosshairPreview();
+		return;
+	}
+
 	if ( pPanel != m_pSprayList || m_bRefreshing )
 		return;
 
