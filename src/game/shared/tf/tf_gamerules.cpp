@@ -84,7 +84,6 @@
 	#include "tf_extra_map_entity.h"
 	#include "tf_weapon_grenade_pipebomb.h"
 	#include "tf_weapon_flaregun.h"
-	#include "tf_weapon_sniperrifle.h"
 	#include "tf_weapon_knife.h"
 	#include "tf_weapon_jar.h"
 	#include "halloween/tf_weapon_spellbook.h"
@@ -128,6 +127,7 @@
 #include "tf_weapon_buff_item.h"
 #include "tf_weapon_flamethrower.h"
 #include "tf_weapon_medigun.h"
+#include "tf_weapon_sniperrifle.h"
 
 #include "econ_holidays.h"
 #include "rtime.h"
@@ -8456,6 +8456,13 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 				// Add Sniper Rage On Assists
 				float flRageGain = 0;
 				CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pAssister, flRageGain, rage_on_assists );
+
+				auto *pRifle = dynamic_cast<CTFSniperRifle*>( pAssister->GetActiveTFWeapon() );
+				if ( pRifle && pRifle->HasFocus() )
+				{
+					flRageGain += TF_SNIPERRIFLE_FOCUS_GAIN_ON_ASSIST;
+				}
+
 				if (flRageGain != 0)
 				{
 					pAssister->m_Shared.ModifyRage(flRageGain);
@@ -17489,6 +17496,12 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 	case 875:	// explode_on_ignite
 		{
 			return ( iWeaponID == TF_WEAPON_JAR_GAS );
+		}
+	case 4082:	// "sniper focus"
+		{
+			// The Sydney Sleeper and the Classic already stay zoomed in
+			auto *pRifle = dynamic_cast< CTFSniperRifle* >( pEntity );
+			return ( pRifle && !pRifle->IsJarateRifle() && iWeaponID != TF_WEAPON_SNIPERRIFLE_CLASSIC );
 		}
 	}
 

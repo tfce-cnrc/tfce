@@ -432,17 +432,20 @@ void CTFSniperRifle::ItemPostFrame( void )
 		}
 	}
 
-	// Sniper Rage (Hitman's heatmaker)
-	// Activate on 'R'
-	// no longer need full charge
-	if ( (pPlayer->m_nButtons & IN_RELOAD ) && pPlayer->m_Shared.GetRageMeter() > 1.0f )
+	CheckActivateFocus( pPlayer );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The reload key activates Focus, which doesn't need a full meter
+//-----------------------------------------------------------------------------
+void CTFSniperRifle::CheckActivateFocus( CTFPlayer *pPlayer )
+{
+	if ( !( pPlayer->m_nButtons & IN_RELOAD ) || pPlayer->m_Shared.GetRageMeter() <= 1.0f || pPlayer->m_Shared.IsRageDraining() )
+		return;
+
+	if ( HasFocus() )
 	{
-		int iBuffType = 0;
-		CALL_ATTRIB_HOOK_INT( iBuffType, set_buff_type );
-		if ( iBuffType > 0 )
-		{
-			pPlayer->m_Shared.ActivateRageBuff( pPlayer, iBuffType );
-		}
+		pPlayer->m_Shared.ActivateRageBuff( pPlayer, TF_SNIPERRIFLE_FOCUS_BUFF_TYPE );
 	}
 }
 
@@ -816,18 +819,17 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 		// If we have more bullets, zoom out, play the bolt animation and zoom back in
 		if ( HasAmmoToFire( pPlayer ) )
 		{
-			// Some rifles stay zoomed in after firing
+			// Some rifles stay zoomed in after firing, and Focus lets others do so
 			int iKeepZoom = 0;
 			CALL_ATTRIB_HOOK_INT( iKeepZoom, sniper_keep_zoom_after_shot );
 
-			if ( iKeepZoom )
+			if ( iKeepZoom || pPlayer->m_Shared.InCond( TF_COND_SNIPERCHARGE_RAGE_BUFF ) )
 			{
 				// Staying zoomed in restarts the charging and damage delays once the next shot can be fired, as if
 				// we had just scoped in. Headshots can crit again right away.
 				m_flKeptZoomShotTime = Max( gpGlobals->curtime, (float)m_flNextPrimaryAttack );
 			}
-			// do not zoom out if we're under rage or about to enter it
-			else if ( !( pPlayer->m_Shared.InCond( TF_COND_SNIPERCHARGE_RAGE_BUFF ) ) )
+			else
 			{
 				float flUnzoomDelay = 0.5f;
 				// Since sniper rifles don't actually use clips the fast reload hook also affects unzoom and zoom delays
@@ -1641,12 +1643,6 @@ int CSniperDot::DrawModel( int flags )
 	if ( pWeapon )
 	{
 		pWeapon->ApplyChargeSpeedModifications( flChargePerSec );
-	}
-
-	// Sniper Rage
-	if ( pPlayer->m_Shared.InCond( TF_COND_SNIPERCHARGE_RAGE_BUFF ) ) 
-	{
-		flChargePerSec *= 1.25f;
 	}
 
 	float flStrength;

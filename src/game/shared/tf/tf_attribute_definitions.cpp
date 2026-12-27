@@ -3139,6 +3139,11 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_SniperKeepsZoomAfterShot" ),
+	// The value is TF_SNIPERRIFLE_FOCUS_BUFF_TYPE
+	SAttributeDefinitionInfo( 4082, "sniper focus", "set_buff_type" )
+		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
+		.Effect( ATTRIB_EFFECT_POSITIVE )
+		.Description( "#Attrib_SniperFocus" ),
 };
 
 const int g_nAttributeDefinitionCount = ARRAYSIZE( g_AttributeDefinitions );

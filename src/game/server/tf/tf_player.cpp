@@ -10412,6 +10412,13 @@ void CTFPlayer::Event_KilledOther( CBaseEntity *pVictim, const CTakeDamageInfo &
 			// Add Sniper Rage On Kills
 			float flRageGain = 0;
 			CALL_ATTRIB_HOOK_FLOAT( flRageGain, rage_on_kill );
+
+			auto *pRifle = dynamic_cast<CTFSniperRifle*>( GetActiveTFWeapon() );
+			if ( pRifle && pRifle->HasFocus() )
+			{
+				flRageGain += TF_SNIPERRIFLE_FOCUS_GAIN_ON_KILL;
+			}
+
 			if (flRageGain != 0)
 			{
 				m_Shared.ModifyRage(flRageGain);

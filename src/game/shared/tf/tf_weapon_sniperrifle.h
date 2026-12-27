@@ -82,6 +82,11 @@ protected:
 	CNetworkVar( float, m_flChargeStartTime );
 };
 
+// Focus, an MvM upgrade: kills and assists fill a meter, which keeps the rifle zoomed in after firing while it drains
+constexpr int TF_SNIPERRIFLE_FOCUS_BUFF_TYPE			= 6;		// Value of set_buff_type, an index into g_RageBuffTypes
+constexpr float TF_SNIPERRIFLE_FOCUS_GAIN_ON_KILL		= 35.f;		// Out of 100
+constexpr float TF_SNIPERRIFLE_FOCUS_GAIN_ON_ASSIST	= 15.f;
+
 //=============================================================================
 //
 // Sniper Rifle class.
@@ -153,6 +158,8 @@ public:
 
 	virtual int		GetBuffType() { int iBuffType = 0; CALL_ATTRIB_HOOK_INT( iBuffType, set_buff_type ); return iBuffType; }
 
+	bool			HasFocus()		{ return GetBuffType() == TF_SNIPERRIFLE_FOCUS_BUFF_TYPE; }
+
 	float			GetProgress( void );
 	bool			IsRageFull( void ); // same as GetProgress() without the division by 100.0f
 	const char*		GetEffectLabelText( void ) { return "#TF_SNIPERRAGE"; }
@@ -182,6 +189,8 @@ protected:
 	void ZoomOutIn( void );
 
 	void HandleNoScopeFireDeny( void );
+
+	void CheckActivateFocus( CTFPlayer *pPlayer );
 
 	bool HasAmmoToFire( CTFPlayer *pPlayer ) const;
 	bool CanScopeIn( CTFPlayer *pPlayer ) const;
