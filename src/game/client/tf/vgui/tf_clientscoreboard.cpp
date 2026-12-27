@@ -108,6 +108,23 @@ static const char *pszPingIconsDead[SCOREBOARD_PING_ICONS] = {
 	"../hud/scoreboard_ping_bot_blue_d",
 };
 static_assert( SCOREBOARD_PING_ICONS == PING_MAX_TYPES );
+
+//-----------------------------------------------------------------------------
+// Purpose: Pick the ping icon from the worse of the latency and connection score tiers
+//-----------------------------------------------------------------------------
+static int GetPingIconIndex( int nPing, int nConnectionScore )
+{
+	if ( nPing >= 275 || nConnectionScore >= 30 )
+		return PING_VERY_HIGH;
+
+	if ( nPing >= 200 || nConnectionScore >= 20 )
+		return PING_HIGH;
+
+	if ( nPing >= 100 || nConnectionScore >= 10 )
+		return PING_MED;
+
+	return PING_LOW;
+}
 //......................................................
 
 static const char *pszDominationIcons[SCOREBOARD_DOMINATION_ICONS] = {
@@ -1241,21 +1258,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 					}
 					else
 					{
-						int iIndex = PING_VERY_HIGH;
-
-						if ( nPing < 125 )
-						{
-							iIndex = PING_LOW;
-						}
-						else if ( nPing < 200 )
-						{
-							iIndex = PING_MED;
-						}
-						else if ( nPing < 275 )
-						{
-							iIndex = PING_HIGH;
-						}
-							
+						int iIndex = GetPingIconIndex( nPing, g_PR->GetConnectionScore( playerIndex ) );
 						pKeyValues->SetInt( "ping", bAlive ? m_iImagePing[iIndex] : m_iImagePingDead[iIndex] );
 					}
 				}
