@@ -129,17 +129,6 @@
 					"secondary_ammo"	"None"
 					"bucket"	"2"
 					"bucket_position"	"0"
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 					"scout"
 					{
 						"printname"	"#TF_Weapon_Bat"
@@ -317,17 +306,6 @@
 						"melee_hit_world"	"Weapon_Bat.HitWorld"
 						"burst"	"Weapon_Bat.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -357,17 +335,6 @@
 						"melee_hit"	"Weapon_Bat.HitFlesh"
 						"melee_hit_world"	"Weapon_Bat.HitWorld"
 						"burst"	"Weapon_Bat.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -401,17 +368,6 @@
 						"special1"	"Weapon_Baseball.HitWorld"
 						"special2"	"Weapon_BaseballBat.HitBall"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -443,17 +399,6 @@
 						"burst"	"Weapon_Bat.MissCrit"
 						"special1"	"Weapon_Baseball.HitWorld"
 						"special2"	"Weapon_BaseballBat.HitBall"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -487,17 +432,6 @@
 						"burst"	"Weapon_BoneSaw.MissCrit"
 						"taunt"	"Taunt.MedicViolin"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -530,17 +464,6 @@
 						"melee_hit_world"	"Weapon_Bottle.HitWorld"
 						"burst"	"Weapon_Bottle.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -571,17 +494,6 @@
 						"melee_hit"	"Weapon_FireAxe.HitFlesh"
 						"melee_hit_world"	"Weapon_FireAxe.HitWorld"
 						"burst"	"Weapon_FireAxe.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -615,17 +527,6 @@
 						"melee_hit_world"	"Weapon_Fist.HitWorld"
 						"burst"	"Weapon_Fist.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -651,17 +552,6 @@
 					"HasTeamSkins_Worldmodel"	"1"
 					"SoundData"
 					{
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -710,17 +600,6 @@
 						"special3"	"Weapon_GrenadeLauncher.ModeSwitch"
 						"burst"	"Weapon_LooseCannon.Shootcrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -764,17 +643,6 @@
 						"single_shot"	"Weapon_SMG.Single"
 						"burst"	"Weapon_SMG.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -812,17 +680,6 @@
 						"melee_hit_world"	"Weapon_Machete.HitWorld"
 						"burst"	"Weapon_Machete.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -855,17 +712,6 @@
 						"melee_hit"	"Weapon_Machete.HitFlesh"
 						"melee_hit_world"	"Weapon_Machete.HitWorld"
 						"burst"	"Weapon_Machete.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -914,17 +760,6 @@
 						"burst"	"Weapon_CompoundBow.SingleCrit"
 						"special2"	"Player.UseDeny"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -968,17 +803,6 @@
 						"burst"	"Weapon_CompoundBow.SingleCrit"
 						"reload"	"Weapon_CompoundBow.WorldReload"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1021,17 +845,6 @@
 						"special1"	"Weapon_Shotgun.Pump"
 						"burst"	"Weapon_Shotgun.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1062,17 +875,6 @@
 						"melee_hit"	"Weapon_FireAxe.HitFlesh"
 						"melee_hit_world"	"Weapon_FireAxe.HitWorld"
 						"burst"	"Weapon_FireAxe.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1106,17 +908,6 @@
 						"melee_hit"	"Weapon_Fist.HitFlesh"
 						"melee_hit_world"	"Weapon_Fist.HitWorld"
 						"burst"	"Weapon_Fist.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1156,17 +947,6 @@
 						"special2"	"Weapon_FlameThrower.PilotLoop"
 						"special3"	"Weapon_FlameThrower.WindDown"
 						"burst"	"Weapon_FlameThrower.FireLoopCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1211,17 +991,6 @@
 						"empty"	"Weapon_FlareGun.ClipEmpty"
 						"burst"	"Weapon_FlareGun.SingleCrit"
 						"special2"	"Player.UseDeny"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1268,17 +1037,6 @@
 						"double_shot"	"Weapon_ManMelter.altfire_lp"
 						"special2"	"Player.UseDeny"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1320,17 +1078,6 @@
 						"single_shot"	"WeaponGrapplingHook.Shoot"
 						"burst"	"Weapon_CompoundBow.SingleCrit"
 						"reload"	"Weapon_CompoundBow.WorldReload"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1379,17 +1126,6 @@
 						"special3"	"Weapon_GrenadeLauncher.ModeSwitch"
 						"burst"	"Weapon_GrenadeLauncher.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1431,17 +1167,6 @@
 						"single_shot"	"Weapon_Pistol.Single"
 						"burst"	"Weapon_Pistol.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1467,17 +1192,6 @@
 					"anim_prefix"	"pda"
 					"SoundData"
 					{
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1516,17 +1230,6 @@
 						"melee_hit_world"	"Weapon_Machete.HitWorld"
 						"burst"	"Weapon_Machete.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1559,17 +1262,6 @@
 						"melee_hit"	"Weapon_Machete.HitFlesh"
 						"melee_hit_world"	"Weapon_Machete.HitWorld"
 						"burst"	"Weapon_Machete.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1608,17 +1300,6 @@
 						"melee_hit_world"	"Weapon_Machete.HitWorld"
 						"burst"	"Weapon_Machete.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1650,17 +1331,6 @@
 						"melee_hit_world"	"Weapon_Katana.HitWorld"
 						"burst"	"Weapon_Katana.MissCrit"
 						"deploy"	"Weapon_Katana.Draw"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1694,17 +1364,6 @@
 						"melee_hit"	"Weapon_Knife.HitFlesh"
 						"melee_hit_world"	"Weapon_Knife.HitWorld"
 						"burst"	"Weapon_Knife.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1745,17 +1404,6 @@
 						"empty"	"Weapon_SniperRifle.ClipEmpty"
 						"burst"	"Weapon_SniperRifle.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1784,17 +1432,6 @@
 					"SoundData"
 					{
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1822,17 +1459,6 @@
 					"anim_prefix"	"secondary"
 					"SoundData"
 					{
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -1868,17 +1494,6 @@
 						"single_shot"	"Weapon_Pistol.Single"
 						"burst"	"Weapon_Pistol.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1908,17 +1523,6 @@
 					"anim_prefix"	"shotgun"
 					"MuzzleFlashModel"	"models/effects/sentry1_muzzle/sentry1_muzzle.mdl"
 					"MuzzleFlashModelDuration"	"0.1"
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -1960,17 +1564,6 @@
 						"special3"	"Weapon_Minigun.Spin"
 						"burst"	"Weapon_Minigun.FireCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2001,17 +1594,6 @@
 						"melee_hit"	"Weapon_Fist.HitFlesh"
 						"melee_hit_world"	"Weapon_Fist.HitWorld"
 						"burst"	"Weapon_Fist.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 					"soldier"
 					{
@@ -2063,17 +1645,6 @@
 						"single_shot"	"Weapon_RPG.Single"
 						"burst"	"Weapon_RPG.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2100,17 +1671,6 @@
 					{
 					}
 					"DontDrop"	"1"
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2137,17 +1697,6 @@
 					{
 					}
 					"DontDrop"	"1"
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2177,17 +1726,6 @@
 					{
 					}
 					"DontDrop"	"1"
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2232,17 +1770,6 @@
 						"reload"	"Weapon_Scatter_Gun.WorldReload"
 						"special1"	"Weapon_Scatter_Gun.Pump"
 						"burst"	"Weapon_Scatter_Gun.SingleCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -2290,17 +1817,6 @@
 						"special3"	"Weapon_StickyBombLauncher.ModeSwitch"
 						"burst"	"Weapon_StickyBombLauncher.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2343,17 +1859,6 @@
 						"empty"	"Weapon_Pistol.ClipEmpty"
 						"single_shot"	"Weapon_Pistol.Single"
 						"burst"	"Weapon_Pistol.SingleCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 					"engineer"
 					{
@@ -2401,17 +1906,6 @@
 						"special1"	"Weapon_Shotgun.Pump"
 						"burst"	"Weapon_Shotgun.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2450,17 +1944,6 @@
 						"single_shot"	"Weapon_Revolver.Single"
 						"burst"	"Weapon_Revolver.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2496,17 +1979,6 @@
 						"burst"	"Weapon_Wrench.MissCrit"
 						"special1"	"Weapon_Wrench.HitBuilding_Success"
 						"special2"	"Weapon_Wrench.HitBuilding_Failure"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -2551,17 +2023,6 @@
 						"single_shot"	"Weapon_RPG.Single"
 						"burst"	"Weapon_RPG.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2603,17 +2064,6 @@
 					{
 						"single_shot"	"Weapon_RPG.Single"
 						"burst"	"Weapon_RPG.SingleCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -2658,17 +2108,6 @@
 						"single_shot"	"Weapon_RPG_DirectHit.Single"
 						"burst"	"Weapon_RPG_DirectHit.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2711,17 +2150,6 @@
 						"double_shot"	"Weapon_FlameThrower.AirBurstAttack"
 						"burst"	"Weapon_RPG.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2755,17 +2183,6 @@
 						"melee_hit_world"	"Weapon_FireAxe.HitWorld"
 						"burst"	"Weapon_FireAxe.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2789,17 +2206,6 @@
 					"HasTeamSkins_Worldmodel"	"1"
 					"SoundData"
 					{
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -2846,17 +2252,6 @@
 						"special1"	"Weapon_Scatter_Gun.Pump"
 						"burst"	"Weapon_Scatter_Gun.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2902,17 +2297,6 @@
 						"special1"	"Weapon_Shotgun.Pump"
 						"burst"	"Weapon_Shotgun.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -2952,17 +2336,6 @@
 						"reload"	"Weapon_Shotgun.WorldReload"
 						"special1"	"Weapon_Shotgun.Pump"
 						"burst"	"Weapon_Shotgun.SingleCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 					"soldier"
 					{
@@ -3041,17 +2414,6 @@
 						"special1"	"Weapon_Shotgun.Pump"
 						"burst"	"Weapon_Shotgun.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3097,17 +2459,6 @@
 						"special1"	"Weapon_Shotgun.Pump"
 						"burst"	"Weapon_Shotgun.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3130,17 +2481,6 @@
 					"secondary_ammo"	"None"
 					"bucket"	"2"
 					"bucket_position"	"0"
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 					"soldier"
 					{
 						"printname"	"#TF_Weapon_Shovel"
@@ -3212,17 +2552,6 @@
 						"burst"	"Weapon_Slap.SwingCrit"
 						"deploy"	"Weapon_Slap.Draw"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3266,17 +2595,6 @@
 						"single_shot"	"Weapon_SMG.Single"
 						"burst"	"Weapon_SMG.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3314,17 +2632,6 @@
 						"reload"	"Weapon_SniperRifle.WorldReload"
 						"empty"	"Weapon_SniperRifle.ClipEmpty"
 						"burst"	"Weapon_SniperRifle.SingleCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -3364,17 +2671,6 @@
 						"empty"	"Weapon_SniperRifle.ClipEmpty"
 						"burst"	"Weapon_SniperRifle.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3412,17 +2708,6 @@
 						"reload"	"Weapon_SniperRifle.WorldReload"
 						"empty"	"Weapon_SniperRifle.ClipEmpty"
 						"burst"	"Weapon_SniperRifle.SingleCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -3468,17 +2753,6 @@
 						"special1"	"Weapon_Scatter_Gun.Pump"
 						"burst"	"Weapon_Scatter_Gun.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3517,17 +2791,6 @@
 						"melee_hit_world"	"Weapon_Machete.HitWorld"
 						"burst"	"Weapon_Machete.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3560,17 +2823,6 @@
 						"melee_hit_world"	"Weapon_Bottle.HitWorld"
 						"burst"	"Weapon_Bottle.MissCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3602,17 +2854,6 @@
 						"melee_hit"	"Weapon_Bottle.HitFlesh"
 						"melee_hit_world"	"Weapon_Bottle.HitWorld"
 						"burst"	"Weapon_Bottle.MissCrit"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -3652,17 +2893,6 @@
 						"single_shot"	"Weapon_SyringeGun.Single"
 						"burst"	"Weapon_SyringeGun.SingleCrit"
 					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
-					}
 				}
 			}
 		}
@@ -3698,17 +2928,6 @@
 						"burst"	"Weapon_Wrench.MissCrit"
 						"special1"	"Weapon_Wrench.HitBuilding_Success"
 						"special2"	"Weapon_Wrench.HitBuilding_Failure"
-					}
-					"TextureData"
-					{
-						"ammo"
-						{
-							"file"	"sprites/a_icons1"
-							"x"	"55"
-							"y"	"60"
-							"width"	"73"
-							"height"	"15"
-						}
 					}
 				}
 			}
@@ -3885,7 +3104,6 @@
 			"mouse_pressed_sound"	"ui/item_bottle_pickup.wav"
 		}
 
-
 		"halloween_costume_piece_2011"
 		{
 			"item_class"		"tf_wearable"
@@ -3900,7 +3118,6 @@
 			}
 			"mouse_pressed_sound" 	"ui/item_hat_pickup.wav"
 		}
-
 
 		"halloween2013"
 		{
@@ -3957,12 +3174,10 @@
 			"mouse_pressed_sound"	"ui/item_hat_pickup.wav"
 		}
 
-
 		"halloween2014"
 		{
 			"holiday_restriction"	"halloween_or_fullmoon"
 		}
-
 
 		"zombie"
 		{
