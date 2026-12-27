@@ -1,16 +1,16 @@
 # Meson build for the Linux and Windows game binaries.
 #
 # Linux: configure and build inside the Steam Runtime 3 (Sniper) SDK, as ./buildmeson does:
-#   CC=x86_64-linux-gnu-gcc CXX=x86_64-linux-gnu-g++ meson setup _meson_/release -Dsdk_config=release
-#   meson compile -C _meson_/release
-#   meson install -C _meson_/release    # copies binaries into ../game
+#   CC=x86_64-linux-gnu-gcc CXX=x86_64-linux-gnu-g++ meson setup _meson_/debug-lite -Dsdk_config=debug-lite
+#   meson compile -C _meson_/debug-lite
+#   meson install -C _meson_/debug-lite    # copies binaries into ../game
 #
 # Windows: from an x64 Visual Studio developer prompt, with the MSVC compiler:
-#   meson setup _meson_/release --native-file windows.ini -Dsdk_config=release
-#   meson compile -C _meson_/release
-#   meson install -C _meson_/release
+#   meson setup _meson_/debug-lite --native-file windows.ini -Dsdk_config=debug-lite
+#   meson compile -C _meson_/debug-lite
+#   meson install -C _meson_/debug-lite
 #
-# -Dsdk_config also takes debug, or release-lite for an optimized build without
+# -Dsdk_config also takes debug, or release for an optimized build without
 # debug info.
 #
 # The compiler and linker flags carry over the ones Valve's VPC generator used.
@@ -53,7 +53,7 @@ version_script = is_windows ? [] : files('devtools/version_script.linux.txt')
 # Compiler flags
 #
 
-# release-lite is release without debug info.
+# release is debug-lite without debug info.
 sdk_config = get_option('sdk_config')
 
 # Defines every project receives on both platforms.
@@ -71,7 +71,7 @@ if sdk_config == 'debug'
 else
 	opt_args = ['/O2', '/Ob2', '/Oi', '/Ot', '/Oy-', '/GF', '/Gy', '/MT']
 	# /Z7 keeps debug info in the objects, so parallel compiles share no PDB.
-	opt_args += sdk_config == 'release-lite' ? [] : ['/Z7', '/Zo']
+	opt_args += sdk_config == 'release' ? [] : ['/Z7', '/Zo']
 	config_defines = [
 		'-DNDEBUG',
 		'-D_ALLOW_RUNTIME_LIBRARY_MISMATCH', '-D_ALLOW_ITERATOR_DEBUG_LEVEL_MISMATCH', '-D_ALLOW_MSC_VER_MISMATCH',
@@ -100,13 +100,13 @@ else
 		'-O2', '-fno-strict-aliasing', '-ffast-math', '-fno-omit-frame-pointer',
 		'-fno-delete-null-pointer-checks', '-ftree-vectorize', '-fpredictive-commoning', '-funswitch-loops',
 	]
-	opt_args += sdk_config == 'release-lite' ? ['-g0'] : ['-g', '-fvar-tracking-assignments']
+	opt_args += sdk_config == 'release' ? ['-g0'] : ['-g', '-fvar-tracking-assignments']
 	config_defines = ['-DNDEBUG']
 endif
 
-# The prebuilt static libraries carry their own debug info, so release-lite
+# The prebuilt static libraries carry their own debug info, so release
 # also has the linker drop it.
-debug_link_args = sdk_config == 'release-lite' ? ['-Wl,--strip-debug'] : []
+debug_link_args = sdk_config == 'release' ? ['-Wl,--strip-debug'] : []
 
 common_args = [
 	opt_args,
@@ -131,9 +131,12 @@ common_args = [
 cpp_only_args = [
 	'-Wno-overloaded-virtual', '-Wno-placement-new', '-Wno-c++20-compat', '-Wno-mismatched-new-delete',
 	'-Wno-class-memaccess', '-Wno-conversion-null', '-Wno-invalid-offsetof', '-Wno-reorder',
-	# Catch overrides that silently stopped matching their base, and unmarked switch fallthrough
-	'-Wsuggest-override', '-Wimplicit-fallthrough',
+	# Catch unmarked switch fallthrough
+	'-Wimplicit-fallthrough',
 ]
+# Catch overrides that silently stopped matching their base. The many existing
+# unmarked overrides would flood the output, so release leaves this out.
+cpp_only_args += sdk_config == 'release' ? [] : ['-Wsuggest-override']
 
 endif # is_windows
 
@@ -167,7 +170,7 @@ add_project_link_arguments(
 	'/INCREMENTAL:NO', '/OPT:REF', '/OPT:NOICF', '/ignore:4221',
 	'/NODEFAULTLIB:libc', '/NODEFAULTLIB:libcd',
 	sdk_config == 'debug' ? ['/NODEFAULTLIB:libcmt', '/NODEFAULTLIB:libcpmt'] : ['/NODEFAULTLIB:libcmtd', '/NODEFAULTLIB:libcpmtd'],
-	sdk_config == 'release-lite' ? [] : ['/DEBUG:FULL'],
+	sdk_config == 'release' ? [] : ['/DEBUG:FULL'],
 	'shell32.lib', 'user32.lib', 'advapi32.lib', 'gdi32.lib', 'comdlg32.lib', 'ole32.lib',
 	'winmm.lib', 'ws2_32.lib', 'wsock32.lib', 'rpcrt4.lib', 'version.lib',
 	language: 'cpp',

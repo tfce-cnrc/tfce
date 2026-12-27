@@ -103,8 +103,8 @@ Clients don't trust servers, and servers don't trust clients. Players join serve
 * **Overrides:** Mark them `override`. After changing a virtual function's signature, check all derived classes on both client and server.
 * **Engine interfaces:** Never reorder or alter the virtual functions of interfaces shared with the engine, or the layout of structs passed to it. The engine is prebuilt and won't change to match.
 * **Switches:** Mark intended fallthrough. Several inherited fallthroughs turned out to be bugs.
-* **Asserts:** They are compiled out of release builds, so they can't be the only guard. Also check that they contain no needed side effects.
-* **Floats:** Linux release builds use `-ffast-math`, so NaN and infinity checks through ordinary comparisons can be optimized away.
+* **Asserts:** They are compiled out of `release` and `debug-lite` builds, so they can't be the only guard. Also check that they contain no needed side effects.
+* **Floats:** Linux `release` and `debug-lite` builds use `-ffast-math`, so NaN and infinity checks through ordinary comparisons can be optimized away.
 * **64-bit:** Look for pointers stored in `int`, and `long`, which differs in size between Linux and Windows.
 
 ## Removals
@@ -146,7 +146,7 @@ The project removes a lot of inherited code, so check what's left behind:
 
 ## Before Approving
 
-- [ ] `./src/buildmeson release-lite` succeeds without new warnings
+- [ ] `./src/buildmeson release` succeeds without new warnings
 - [ ] `./src/buildmeson debug` succeeds, and the changed feature runs without new asserts
 - [ ] `scripts/build_localization.py check` passes, if strings changed
 - [ ] The feature was tried in game, and on a dedicated server with a separate client if it touches networking or prediction

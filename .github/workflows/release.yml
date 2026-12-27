@@ -183,13 +183,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.ccache
-          key: ccache-release-lite-${{ github.sha }}
-          restore-keys: ccache-release-lite-
+          key: ccache-release-${{ github.sha }}
+          restore-keys: ccache-release-
 
       - name: Build
         run: |
           ccache --zero-stats
-          ./src/buildmeson release-lite
+          ./src/buildmeson release
           ccache --show-stats
 
       - name: Download assets
@@ -280,9 +280,9 @@ jobs:
 #       shell: pwsh
 #       run: |
 #         $PSNativeCommandUseErrorActionPreference = $true
-#         meson setup _meson_/release-lite --native-file windows.ini -Dsdk_config=release-lite
-#         meson compile -C _meson_/release-lite
-#         meson install -C _meson_/release-lite
+#         meson setup _meson_/release --native-file windows.ini -Dsdk_config=release
+#         meson compile -C _meson_/release
+#         meson install -C _meson_/release
 
 #     - name: Download assets
 #       uses: actions/download-artifact@v4

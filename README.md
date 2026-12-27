@@ -43,7 +43,7 @@ Inside the cloned directory, run:
 ./src/buildmeson
 ```
 
-This builds all the projects inside the Steam Runtime 3 (Sniper) SDK container and copies the binaries into `game`. Pass `debug` for a build with integrated debug symbols, or `release-lite` for an optimized build without debug info; the default is `release`, which emits stripped debug information.
+This builds all the projects inside the Steam Runtime 3 (Sniper) SDK container and copies the binaries into `game`. Pass `debug` for a build with integrated debug symbols, or `release` for an optimized build without debug info; the default is `debug-lite`, an optimized build with its debug information split into separate files.
 
 For asset generation, run:
 ```bash
@@ -68,12 +68,12 @@ Requirements:
 
 From an "x64 Native Tools Command Prompt for VS 2022", inside the cloned directory, navigate to `src` and run:
 ```bat
-meson setup _meson_\release --native-file windows.ini -Dsdk_config=release
-meson compile -C _meson_\release
-meson install -C _meson_\release
+meson setup _meson_\debug-lite --native-file windows.ini -Dsdk_config=debug-lite
+meson compile -C _meson_\debug-lite
+meson install -C _meson_\debug-lite
 ```
 
-`-Dsdk_config` takes the same `debug`, `release-lite` and `release` values as on Linux.
+`-Dsdk_config` takes the same `debug`, `debug-lite` and `release` values as on Linux.
 
 From the root of the cloned directory, you can then navigate to `game` and run the mod launcher:
 ```
