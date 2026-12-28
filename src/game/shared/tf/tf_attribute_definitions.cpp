@@ -138,7 +138,7 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BatLaunchesBalls" ),
+		.Description( "#Attrib_BatLaunchesStunBalls" ),
 	SAttributeDefinitionInfo( 42, "sniper no headshots", "set_weapon_mode" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1489,7 +1489,7 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 435, "cleaver description", "desc_cleaver_description" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Cleaver_Description" ),
+		.Description( "#Attrib_CleaverThrow" ),
 	SAttributeDefinitionInfo( 436, "ragdolls plasma effect", "ragdolls_plasma_effect" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -3144,6 +3144,11 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_SniperFocus" ),
+	SAttributeDefinitionInfo( 4083, "minicrit vs slowed", "minicrit_vs_slowed" )
+		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
+		.Value( ATTRVALUE_BOOL )
+		.Effect( ATTRIB_EFFECT_POSITIVE )
+		.Description( "#Attrib_MiniCritVsSlowed" ),
 };
 
 const int g_nAttributeDefinitionCount = ARRAYSIZE( g_AttributeDefinitions );

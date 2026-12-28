@@ -981,7 +981,6 @@ CTFProjectile_Cleaver::CTFProjectile_Cleaver()
 }
 
 #ifdef GAME_DLL
-constexpr float FLIGHT_TIME_TO_REDUCE_COOLDOWN	= 0.5f;
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
@@ -1001,7 +1000,7 @@ void CTFProjectile_Cleaver::OnHit( CBaseEntity *pOther )
 	if ( !pPlayer )
 		return;
 
-	// Can't bleed an invul player.
+	// Can't hurt an invul player.
 	if ( pPlayer->m_Shared.IsInvulnerable() || pPlayer->m_Shared.InCond( TF_COND_INVULNERABLE_WEARINGOFF ) )
 		return;
 
@@ -1015,20 +1014,6 @@ void CTFProjectile_Cleaver::OnHit( CBaseEntity *pOther )
 	}
 
 	CBaseEntity *pInflictor = GetLauncher();
-
-	float flLifeTime = gpGlobals->curtime - m_flCreationTime;
-	if ( flLifeTime >= FLIGHT_TIME_TO_REDUCE_COOLDOWN )
-	{
-		auto pLauncher = dynamic_cast<CTFWeaponBase*>( pInflictor );
-		if ( pLauncher && pOwner != pPlayer && pLauncher->HasEffectBarRegeneration() )
-		{
-			pLauncher->DecrementBarRegenTime( 1.5f );
-		}
-	}
-
-	// just do the bleed effect directly since the bleed
-	// attribute comes from the inflictor, which is the cleaver.
-	pPlayer->m_Shared.MakeBleed( pOwner, (CTFCleaver *)GetLauncher(), 5.f );
 
 	// Give 'em a love tap.
 	const trace_t *pTrace = &CBaseEntity::GetTouchTrace();

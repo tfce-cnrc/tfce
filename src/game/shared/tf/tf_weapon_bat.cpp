@@ -29,8 +29,6 @@
 #include "entity_healthkit.h"
 #endif
 
-const float DEFAULT_ORNAMENT_EXPLODE_RADIUS = 50.0f;
-const float DEFAULT_ORNAMENT_EXPLODE_DAMAGE_MULT = 0.9f;
 
 //=============================================================================
 //
@@ -133,10 +131,9 @@ PRECACHE_WEAPON_REGISTER( tf_projectile_stun_ball );
 #define TF_WEAPON_STUNBALL_MODEL			"models/weapons/w_models/w_baseball.mdl"
 
 #if defined( GAME_DLL )
-ConVar tf_scout_stunball_base_duration( "tf_scout_stunball_base_duration", "4.0", FCVAR_DEVELOPMENTONLY );
 ConVar tf_scout_stunball_base_speed( "tf_scout_stunball_base_speed", "3000", FCVAR_DEVELOPMENTONLY );
 ConVar sv_proj_stunball_damage( "sv_proj_stunball_damage", "30", FCVAR_DEVELOPMENTONLY );
-ConVar sv_proj_ornament_damage( "sv_proj_ornament_damage", "15", FCVAR_DEVELOPMENTONLY );
+ConVar sv_proj_ornament_damage( "sv_proj_ornament_damage", "10", FCVAR_DEVELOPMENTONLY );
 #endif
 // -- TFStunBall
 
@@ -768,7 +765,11 @@ void CTFStunBall::Explode( trace_t *pTrace, int bitsDamageType )
 // Purpose: Stun the person we smashed into.
 //-----------------------------------------------------------------------------
 constexpr float FLIGHT_TIME_TO_MAX_STUN	= 0.8f;
-constexpr float TF_STUNBALL_LONG_RANGE_DURATION	= 5.f;
+constexpr float TF_STUNBALL_MIN_SLOW_DURATION	= 1.f;
+constexpr float TF_STUNBALL_MAX_SLOW_DURATION	= 6.f;
+constexpr float TF_STUNBALL_STUN_DURATION		= 4.f;	// Includes the recovery animation
+constexpr float TF_STUNBALL_SLOW_AMOUNT			= 0.5f;
+constexpr float TF_ORNAMENT_BLEED_DURATION		= 4.f;
 void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 {
 	if ( !pOther || !pOther->IsPlayer() )
@@ -792,46 +793,38 @@ void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 	// We have a more intense stun based on our travel time.
 	float flLifeTime = Min( gpGlobals->curtime - m_flCreationTime, FLIGHT_TIME_TO_MAX_STUN );
 	float flLifeTimeRatio = flLifeTime / FLIGHT_TIME_TO_MAX_STUN;
-	if ( flLifeTimeRatio > 0.1f )
+	bool bMax = flLifeTimeRatio >= 1.f;
+	bool bBoss = TFGameRules() && TFGameRules()->GameModeUsesMiniBosses() && ( pPlayer->IsMiniBoss() || pPlayer->GetModelScale() > 1.0f );
+
+	// The longer the ball travels, the longer it slows its victim
+	float flSlowDuration = RemapValClamped( flLifeTimeRatio, 0.f, 1.f, TF_STUNBALL_MIN_SLOW_DURATION, TF_STUNBALL_MAX_SLOW_DURATION );
+	float flSlowAmount = TF_STUNBALL_SLOW_AMOUNT;
+
+	// MvM bots
+	if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() && pPlayer->IsBot() )
 	{
-		bool bMax = flLifeTimeRatio >= 1.f;
-		bool bBoss = TFGameRules() && TFGameRules()->GameModeUsesMiniBosses() && ( pPlayer->IsMiniBoss() || pPlayer->GetModelScale() > 1.0f );
+		// Distance mod
+		flSlowAmount = ( bMax ) ? 1.f : RemapValClamped( flLifeTimeRatio, 0.1f, 0.99f, 0.5f, 0.75 );
+	}
 
-		// The longer the ball travels, the longer it slows its victim
-		int iStunFlags = TF_STUN_SOUND | TF_STUN_MOVEMENT;
-		float flStunAmount = 0.5f;
-		float flStunDuration = tf_scout_stunball_base_duration.GetFloat() * flLifeTimeRatio;
+	CTF_GameStats.Event_PlayerStunBall( pOwner, bMax );
 
-		// Long range hits stop the victim from moving or attacking instead, and mark them for death
-		if ( bMax )
+	if ( pPlayer->GetWaterLevel() != WL_Eyes )
+	{
+		// Long range hits also keep the victim from moving or attacking. The slow outlasts this stun.
+		bool bStun = bMax && !bBoss;
+		if ( bStun )
 		{
-			iStunFlags = TF_STUN_SPECIAL_SOUND | TF_STUN_MOVEMENT;
-			flStunDuration = TF_STUNBALL_LONG_RANGE_DURATION;
-
-			if ( !bBoss )
-			{
-				// Control stuns add the time of their recovery animation
-				iStunFlags |= TF_STUN_CONTROLS;
-				flStunAmount = 1.f;
-				flStunDuration -= CONTROL_STUN_ANIM_TIME;
-			}
-
-			pPlayer->m_Shared.AddCond( TF_COND_MARKEDFORDEATH, TF_STUNBALL_LONG_RANGE_DURATION, pOwner );
+			// Control stuns add the time of their recovery animation
+			pPlayer->m_Shared.StunPlayer( TF_STUNBALL_STUN_DURATION - CONTROL_STUN_ANIM_TIME, 1.f, TF_STUN_SPECIAL_SOUND | TF_STUN_MOVEMENT | TF_STUN_CONTROLS, pOwner );
 		}
 
-		// MvM bots
-		if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() && pPlayer->IsBot() )
+		int iSlowFlags = TF_STUN_MOVEMENT;
+		if ( !bStun )
 		{
-			// Distance mod
-			flStunAmount = ( bMax ) ? 1.f : RemapValClamped( flLifeTimeRatio, 0.1f, 0.99f, 0.5f, 0.75 );
+			iSlowFlags |= bMax ? TF_STUN_SPECIAL_SOUND : TF_STUN_SOUND;
 		}
-
-		CTF_GameStats.Event_PlayerStunBall( pOwner, ( bMax ) ? true : false );
-
-		if ( pPlayer->GetWaterLevel() != WL_Eyes )
-		{
-			pPlayer->m_Shared.StunPlayer( flStunDuration, flStunAmount, iStunFlags, pOwner );
-		}
+		pPlayer->m_Shared.StunPlayer( flSlowDuration, flSlowAmount, iSlowFlags, pOwner );
 	}
 
 	// Give 'em a love tap.
@@ -1224,21 +1217,9 @@ void CTFBall_Ornament::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 	if ( pPlayer->m_Shared.IsInvulnerable() || pPlayer->m_Shared.InCond( TF_COND_INVULNERABLE_WEARINGOFF ) )
 		return;
 
-	bool bIsCriticalHit = IsCritical();
-	float flBleedTime = 5.0f;
-	bool bIsLongRangeHit = false;
-
-	// long distance hit is always a crit
-	float flLifeTime = gpGlobals->curtime - m_flCreationTime;
-	if ( flLifeTime >= FLIGHT_TIME_TO_MAX_STUN )
-	{
-		bIsCriticalHit = true;
-		bIsLongRangeHit = true;
-	}
-
 	// just do the bleed effect directly since the bleed
 	// attribute comes from the inflictor, which is the bat.
-	pPlayer->m_Shared.MakeBleed( pOwner, (CTFBat_Giftwrap *)GetLauncher(), flBleedTime );
+	pPlayer->m_Shared.MakeBleed( pOwner, (CTFBat_Giftwrap *)GetLauncher(), TF_ORNAMENT_BLEED_DURATION );
 
 	// Apply particle effect to victim (the remaining effects happen inside Explode)
 	DispatchParticleEffect( "xms_ornament_glitter", PATTACH_POINT_FOLLOW, pPlayer, "head" );
@@ -1257,7 +1238,7 @@ void CTFBall_Ornament::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 	info.SetDamageForce( GetDamageForce() );
 	info.SetDamagePosition( GetAbsOrigin() );
 	int iDamageType = GetDamageType();
-	if ( bIsCriticalHit )
+	if ( IsCritical() )
 		iDamageType |= DMG_CRITICAL;
 	info.SetDamageType( iDamageType );
 
@@ -1290,7 +1271,7 @@ void CTFBall_Ornament::PipebombTouch( CBaseEntity *pOther )
 	if ( pOther == GetThrower() )
 		return;
 
-	// Explode (does radius damage, triggers particles and sound effects).
+	// Shatter (triggers particles and sound effects).
 	Explode( &pTrace, DMG_BLAST|DMG_PREVENT_PHYSICS_FORCE );
 
 	if ( !InSameTeam( pOther ) && pOther->m_takedamage != DAMAGE_NO )
@@ -1363,15 +1344,6 @@ void CTFBall_Ornament::Explode( trace_t *pTrace, int bitsDamageType )
 	EmitSound( filter, entindex(), params );
 	CSingleUserRecipientFilter attackerFilter( pOwner );
 	EmitSound( attackerFilter, pOwner->entindex(), params );
-
-	// Explosion damage is some fraction of our base damage
-	float flExplodeDamage = GetDamage() * DEFAULT_ORNAMENT_EXPLODE_DAMAGE_MULT;
-
-	// Do radius damage
-	Vector vecBlastForce(0.0f, 0.0f, 0.0f);
-	CTakeDamageInfo info( this, GetThrower(), m_hLauncher, vecBlastForce, GetAbsOrigin(), flExplodeDamage, bitsDamageType, TF_DMG_CUSTOM_BASEBALL, &vecOrigin );
-	CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, DEFAULT_ORNAMENT_EXPLODE_RADIUS, nullptr, 0.0f, 0.0f );
-	TFGameRules()->RadiusDamage( radiusinfo );
 
 	UTIL_Remove( this );
 }

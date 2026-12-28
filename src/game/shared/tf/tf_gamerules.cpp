@@ -4843,6 +4843,17 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 						break;
 					}
 
+					// Some weapons mini-crit slowed targets
+					int iMiniCritVsSlowed = 0;
+					CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iMiniCritVsSlowed, minicrit_vs_slowed );
+					if ( iMiniCritVsSlowed && pVictim && pVictim->m_Shared.IsSlowedDown() )
+					{
+						bAllSeeCrit = true;
+						info.SetCritType( CTakeDamageInfo::CRIT_MINI );
+						eBonusEffect = kBonusEffect_MiniCrit;
+						break;
+					}
+
 					// Some weapons mini-crit targets low on health
 					float flMiniCritHealthFraction = 0.f;
 					CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flMiniCritHealthFraction, minicrit_vs_health_fraction );

@@ -214,6 +214,7 @@ constexpr int TF_SPY_CLOAK_FLICKER_DAMAGE			= 10;		// Hits over this much damage
 constexpr float TF_SPY_CLOAKED_AFTERBURN_MULT		= 0.5f;	// Cloaked Spies take this much of the afterburn they're given
 constexpr float TF_SPY_STEALTH_BURN_REVEAL_TIME		= 5.f;		// Uncloaked equivalent afterburn that reveals a cloaked Spy
 constexpr float TF_TIMED_SPEED_BONUS				= 1.2f;
+constexpr float TF_RADIUS_HEAL_RATE					= 20.f;	// Health per second of the Amputator's taunt
 constexpr float TF_MOVESPEED_PERCENT_HU				= 300.f;	// Movement speed that a +100% movement speed bonus adds
 constexpr float TF_HEAVY_ENERGY_BUFF_SPEED_BONUS	= 0.3f;	// Movement speed bonus while Heavy's energy buff lasts, as a fraction of TF_MOVESPEED_PERCENT_HU
 constexpr float TF_SPY_QUIET_CLOAK_VOLUME			= 0.4f;	// Volume of the cloak sound for items with a quieter decloak
@@ -9647,6 +9648,18 @@ bool CTFPlayerShared::IsSnared( void )
 		return false;
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Indicates that a slowdown effect is reducing our movement speed.
+//			The brief forward-only slows that come with knockback don't count.
+//-----------------------------------------------------------------------------
+bool CTFPlayerShared::IsSlowedDown( void )
+{
+	if ( HasAirDashSlow() )
+		return true;
+
+	return GetAmountStunned( TF_STUN_MOVEMENT ) > 0.f && !( GetActiveStunInfo()->iStunFlags & TF_STUN_MOVEMENT_FORWARD_ONLY );
+}
+
 //=============================================================================
 //
 // Shared player code that isn't CTFPlayerShared
@@ -13993,7 +14006,7 @@ void CTFPlayerShared::PulseMedicRadiusHeal( void )
 				if ( m_iRadiusHealTargets.Find( iPlayerIndex ) == m_iRadiusHealTargets.InvalidIndex() )
 				{
 					m_iRadiusHealTargets.AddToTail( iPlayerIndex );
-					pTFPlayer->m_Shared.Heal( m_pOuter, 25.f, 1.f, 1.f );
+					pTFPlayer->m_Shared.Heal( m_pOuter, TF_RADIUS_HEAL_RATE, 1.f, 1.f );
 				}
 			}
 			else

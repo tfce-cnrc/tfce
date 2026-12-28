@@ -7980,6 +7980,14 @@ void CTFPlayer::ClearBlastJumpState( void )
 	m_Shared.RemoveCond( TF_COND_BLASTJUMPING );
 }
 
+// How much damage fills one point of a rage meter, before the buff type's own scale
+constexpr float TF_RAGE_SCALE_DAMAGE_DEALT	= 6.f;
+
+static float GetBurnRageScale( void )
+{
+	return TFGameRules()->IsMannVsMachineMode() ? 12.f : 3.f;
+}
+
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
@@ -8053,6 +8061,23 @@ void HandleRageGain( CTFPlayer *pPlayer, unsigned int iRequiredBuffFlags, float 
 		}
 	}
 
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Kills fill the banner and 'Mmmph' meters as much as this much damage would
+//-----------------------------------------------------------------------------
+constexpr float TF_RAGE_KILL_DAMAGE	= 50.f;
+
+static void HandleRageGainOnKill( CTFPlayer *pPlayer )
+{
+	if ( pPlayer->IsPlayerClass( TF_CLASS_SOLDIER ) )
+	{
+		HandleRageGain( pPlayer, kRageBuffFlag_OnDamageDealt, TF_RAGE_KILL_DAMAGE, TF_RAGE_SCALE_DAMAGE_DEALT );
+	}
+	else if ( pPlayer->IsPlayerClass( TF_CLASS_PYRO ) )
+	{
+		HandleRageGain( pPlayer, kRageBuffFlag_OnBurnDamageDealt, TF_RAGE_KILL_DAMAGE, GetBurnRageScale() );
+	}
 }
 
 // we want to ship this...do not remove
@@ -8903,7 +8928,7 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 	{
 		// Buff flag 1: we get rage when we deal damage. Here, that means the soldier that attacked
 		// gets rage when we take damage.
-		HandleRageGain( pTFAttacker, kRageBuffFlag_OnDamageDealt, info.GetDamage() * flRageScale, 6.0f );
+		HandleRageGain( pTFAttacker, kRageBuffFlag_OnDamageDealt, info.GetDamage() * flRageScale, TF_RAGE_SCALE_DAMAGE_DEALT );
 
 		// Buff flag 2: we get rage when we take damage.
 		if (  !( info.GetDamageType() & DMG_FALL ) )
@@ -8916,8 +8941,7 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 		bool bFlamethrowerFlames = info.GetWeapon() && info.GetInflictor() == info.GetWeapon();
 		if ( bFlamethrowerFlames && ( ( info.GetDamageType() & DMG_BURN ) != 0 || ( info.GetDamageType() & DMG_PLASMA ) != 0 ) )
 		{
-			float flInverseRageGainScale = TFGameRules()->IsMannVsMachineMode() ? 12.f : 3.f;
-			HandleRageGain( pTFAttacker, kRageBuffFlag_OnBurnDamageDealt, info.GetDamage() * flRageScale, flInverseRageGainScale );
+			HandleRageGain( pTFAttacker, kRageBuffFlag_OnBurnDamageDealt, info.GetDamage() * flRageScale, GetBurnRageScale() );
 		}
 	}
 
@@ -10403,6 +10427,12 @@ void CTFPlayer::Event_KilledOther( CBaseEntity *pVictim, const CTakeDamageInfo &
 					}
 				}
 			}
+		}
+
+		// Soldier banners and the Phlogistinator
+		if ( pTFVictim && pTFVictim->GetTeamNumber() != GetTeamNumber() )
+		{
+			HandleRageGainOnKill( this );
 		}
 
 		// Sniper Kill Rage

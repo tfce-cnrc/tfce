@@ -664,7 +664,7 @@ constexpr int TF_BURNING_DMG				= 4;
 
 // Bleeding
 constexpr float TF_BLEEDING_FREQUENCY		= 0.5f;
-constexpr int TF_BLEEDING_DMG				= 4;
+constexpr int TF_BLEEDING_DMG				= 6;
 
 // disguising
 constexpr float TF_TIME_TO_DISGUISE			= 2.0f;

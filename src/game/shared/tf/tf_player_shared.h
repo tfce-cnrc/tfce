@@ -626,6 +626,7 @@ public:
 
 	// A short cap of TF_AIR_DASH_SLOW_SPEED on the player's speed after an air jump
 	void AddAirDashSlow( float flDuration );
+	bool IsSlowedDown( void );		// Has any slowdown effect, including self-inflicted ones
 	bool HasAirDashSlow( void ) const { return m_flAirDashSlowEndTime > gpGlobals->curtime; }
 
 	// Disguised Spies can choose to keep their own speed instead of matching their disguise
