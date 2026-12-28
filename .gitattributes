@@ -31,8 +31,13 @@ buildmeson text
 
 .gitignore text
 README.md text
-CONTRIBUTING text
+CONTRIBUTING.md text
 LICENSE text
+AGENTS.MD text
+REVIEW.md text
+requirements.txt text
+.lvimrc text
+.nvim.lua text
 
 *.exe binary
 *.dll binary
@@ -43,3 +48,5 @@ ccache binary
 
 # Generated UTF-16 localization files (scripts/build_localization.py)
 game/tfce/resource/tfce_*.txt binary
+
+*.mp3 filter=lfs diff=lfs merge=lfs -text

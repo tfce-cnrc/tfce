@@ -1,9 +1,36 @@
 // Voice callouts added by this mod
 
+// Sniper callouts
+Response PlayerSniperCalloutScout
+{
+	speak "scout_sniperidentify"
+}
+
+Response PlayerSniperCalloutPyro
+{
+	speak "pyro_sniperidentify"
+}
+
+Response PlayerSniperCalloutDemoman
+{
+	speak "demoman_sniperidentify"
+}
+
+Response PlayerSniperCalloutSniper
+{
+	speak "sniper_sniperidentify"
+}
+
+Response PlayerSniperCalloutSpy
+{
+	speak "spy_sniperidentify"
+}
+
+// Sniper responses used in MvM are reused
 Rule PlayerSniperScout
 {
 	criteria ConceptPlayerSniper IsScout
-	Response PlayerIncomingScout
+	Response PlayerSniperCalloutScout
 }
 
 Rule PlayerSniperSoldier
@@ -15,13 +42,13 @@ Rule PlayerSniperSoldier
 Rule PlayerSniperPyro
 {
 	criteria ConceptPlayerSniper IsPyro
-	Response PlayerIncomingPyro
+	Response PlayerSniperCalloutPyro
 }
 
 Rule PlayerSniperDemoman
 {
 	criteria ConceptPlayerSniper IsDemoman
-	Response PlayerIncomingDemoman
+	Response PlayerSniperCalloutDemoman
 }
 
 Rule PlayerSniperHeavy
@@ -45,11 +72,11 @@ Rule PlayerSniperMedic
 Rule PlayerSniperSniper
 {
 	criteria ConceptPlayerSniper IsSniper
-	Response PlayerIncomingSniper
+	Response PlayerSniperCalloutSniper
 }
 
 Rule PlayerSniperSpy
 {
 	criteria ConceptPlayerSniper IsSpy
-	Response PlayerIncomingSpy
+	Response PlayerSniperCalloutSpy
 }

@@ -1,0 +1,46 @@
+// Voice lines added by this mod
+
+"scout_sniperidentify"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1.000"
+	"pitch"			"PITCH_NORM"
+	"soundlevel"	"SNDLVL_95dB"
+	"wave"			"vo/scout_sniperidentify.mp3"
+}
+
+"pyro_sniperidentify"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1.000"
+	"pitch"			"PITCH_NORM"
+	"soundlevel"	"SNDLVL_95dB"
+	"wave"			"vo/pyro_sniperidentify.mp3"
+}
+
+"demoman_sniperidentify"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1.000"
+	"pitch"			"PITCH_NORM"
+	"soundlevel"	"SNDLVL_95dB"
+	"wave"			"vo/demoman_sniperidentify.mp3"
+}
+
+"sniper_sniperidentify"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1.000"
+	"pitch"			"PITCH_NORM"
+	"soundlevel"	"SNDLVL_95dB"
+	"wave"			"vo/sniper_sniperidentify.mp3"
+}
+
+"spy_sniperidentify"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1.000"
+	"pitch"			"PITCH_NORM"
+	"soundlevel"	"SNDLVL_95dB"
+	"wave"			"vo/spy_sniperidentify.mp3"
+}
