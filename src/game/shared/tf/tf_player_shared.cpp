@@ -211,8 +211,8 @@ extern ConVar mp_developer;
 //ConVar tf_spy_stealth_blink_scale( "tf_spy_stealth_blink_scale", "0.85", FCVAR_DEVELOPMENTONLY, "percentage visible scalar after being hit the spy blinks into view" );
 constexpr float TF_SPY_STEALTH_BLINKTIME   = 0.3f;
 constexpr int TF_SPY_CLOAK_FLICKER_DAMAGE			= 10;		// Hits over this much damage make the cloak flicker
-constexpr float TF_SPY_CLOAKED_AFTERBURN_MULT		= 0.5f;	// Cloaked Spies take this much of the afterburn they're given
-constexpr float TF_SPY_STEALTH_BURN_REVEAL_TIME		= 5.f;		// Uncloaked equivalent afterburn that reveals a cloaked Spy
+constexpr int TF_SPY_STEALTH_FLAME_HITS_TO_IGNITE	= 12;		// Flamethrower hits that it takes to ignite a cloaked Spy
+constexpr float TF_SPY_STEALTH_FLAME_HITS_RESET_TIME	= 2.f;	// Time without a hit after which they're forgotten
 constexpr float TF_TIMED_SPEED_BONUS				= 1.2f;
 constexpr float TF_RADIUS_HEAL_RATE					= 20.f;	// Health per second of the Amputator's taunt
 constexpr float TF_MOVESPEED_PERCENT_HU				= 300.f;	// Movement speed that a +100% movement speed bonus adds
@@ -414,7 +414,6 @@ BEGIN_RECV_TABLE_NOBASE( CTFPlayerShared, DT_TFPlayerShared )
 	RecvPropTime( RECVINFO( m_flAirDashSlowEndTime ) ),
 	RecvPropTime( RECVINFO( m_flNextParachuteToggleTime ) ),
 	RecvPropBool( RECVINFO( m_bUseOwnSpeedWhileDisguised ) ),
-	RecvPropBool( RECVINFO( m_bStealthBurnRevealed ) ),
 	RecvPropEHandle( RECVINFO( m_hDisguiseWeapon ) ),
 	RecvPropInt( RECVINFO( m_nTeamTeleporterUsed ) ),
 	RecvPropFloat( RECVINFO( m_flCloakMeter ) ),
@@ -593,7 +592,6 @@ BEGIN_SEND_TABLE_NOBASE( CTFPlayerShared, DT_TFPlayerShared )
 	SendPropTime( SENDINFO( m_flAirDashSlowEndTime ) ),
 	SendPropTime( SENDINFO( m_flNextParachuteToggleTime ) ),
 	SendPropBool( SENDINFO( m_bUseOwnSpeedWhileDisguised ) ),
-	SendPropBool( SENDINFO( m_bStealthBurnRevealed ) ),
 	SendPropEHandle( SENDINFO( m_hDisguiseWeapon ) ),
 	SendPropInt( SENDINFO( m_nTeamTeleporterUsed ), 3, SPROP_UNSIGNED ),
 	SendPropFloat( SENDINFO( m_flCloakMeter ), 16, SPROP_NOSCALE, 0.0, 100.0 ),
@@ -807,8 +805,8 @@ CTFPlayerShared::CTFPlayerShared()
 	m_flAirDashSlowEndTime = 0.f;
 	m_flNextParachuteToggleTime = 0.f;
 	m_bUseOwnSpeedWhileDisguised = false;
-	m_bStealthBurnRevealed = false;
-	m_flStealthAfterburnReceived = 0.f;
+	m_nStealthFlameHits = 0;
+	m_flLastStealthFlameHitTime = 0.f;
 
 	m_fCloakConsumeRate = tf_spy_cloak_consume_rate.GetFloat();
 	m_fCloakRegenRate = tf_spy_cloak_regen_rate.GetFloat();
@@ -3101,14 +3099,12 @@ void CTFPlayerShared::ConditionThink( void )
 	}
 
 #ifdef GAME_DLL
-	// Cloaked Spies who took enough afterburn keep flickering until it runs out
-	if ( m_bStealthBurnRevealed && InCond( TF_COND_STEALTHED ) )
+	// Burning Spies keep flickering while cloaked until the afterburn runs out
+	if ( InCond( TF_COND_BURNING ) && InCond( TF_COND_STEALTHED ) && !InCond( TF_COND_FEIGN_DEATH ) )
 	{
 		m_flLastStealthExposeTime = gpGlobals->curtime;
 		AddCond( TF_COND_STEALTHED_BLINK );
 	}
-#else
-	UpdateBurningEffectVisibility();
 #endif
 
 	if ( m_pOuter->GetFlags() & FL_ONGROUND )
@@ -6354,6 +6350,25 @@ void CTFPlayerShared::Burn( CTFPlayer *pAttacker, CTFWeaponBase *pWeapon, float 
 	if ( InCond( TF_COND_PHASE ) && !( pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_FLAMETHROWER ) )
 		return;
 
+	// Feigning death makes Spies immune to afterburn, and showing any flames would give them away
+	if ( InCond( TF_COND_FEIGN_DEATH ) )
+		return;
+
+	// Cloaked Spies only catch fire after enough flamethrower hits. Other fire ignites them at once.
+	if ( InCond( TF_COND_STEALTHED ) && !InCond( TF_COND_BURNING ) && pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_FLAMETHROWER )
+	{
+		if ( gpGlobals->curtime - m_flLastStealthFlameHitTime > TF_SPY_STEALTH_FLAME_HITS_RESET_TIME )
+		{
+			m_nStealthFlameHits = 0;
+		}
+
+		m_nStealthFlameHits++;
+		m_flLastStealthFlameHitTime = gpGlobals->curtime;
+
+		if ( m_nStealthFlameHits < TF_SPY_STEALTH_FLAME_HITS_TO_IGNITE )
+			return;
+	}
+
 	// pyros don't burn persistently or take persistent burning damage, but we show brief burn effect so attacker can tell they hit
 	bool bVictimIsImmunePyro = ( TF_CLASS_PYRO ==  m_pOuter->GetPlayerClass()->GetClassIndex() );
 	if ( bVictimIsImmunePyro )
@@ -6372,15 +6387,7 @@ void CTFPlayerShared::Burn( CTFPlayer *pAttacker, CTFWeaponBase *pWeapon, float 
 		AddCond( TF_COND_BURNING, -1.f, pAttacker );
 		m_flFlameBurnTime = gpGlobals->curtime + TF_BURNING_FREQUENCY;
 		m_flAfterburnDuration = pWeapon ? pWeapon->GetInitialAfterburnDuration() : 0.f;
-		m_flStealthAfterburnReceived = 0.f;
 
-		// Cloaked Spies take less afterburn
-		if ( IsStealthed() )
-		{
-			m_flStealthAfterburnReceived += m_flAfterburnDuration;
-			m_flAfterburnDuration *= TF_SPY_CLOAKED_AFTERBURN_MULT;
-		}
-		
 		// Reduces direct healing effectiveness
 		AddCond( TF_COND_HEALING_DEBUFF, m_flAfterburnDuration, pAttacker );
 
@@ -6472,22 +6479,10 @@ void CTFPlayerShared::Burn( CTFPlayer *pAttacker, CTFWeaponBase *pWeapon, float 
 	// otherwise stack the duration
 	else
 	{
-		// Cloaked Spies take less afterburn, but enough of it reveals them
-		if ( IsStealthed() )
-		{
-			m_flStealthAfterburnReceived += flFlameLife;
-			flFlameLife *= TF_SPY_CLOAKED_AFTERBURN_MULT;
-		}
-
 		m_flAfterburnDuration += flFlameLife;
 	}
 
 	m_flAfterburnDuration = Clamp( m_flAfterburnDuration, 0.f, tf_afterburn_max_duration );
-
-	if ( m_flStealthAfterburnReceived >= TF_SPY_STEALTH_BURN_REVEAL_TIME )
-	{
-		m_bStealthBurnRevealed = true;
-	}
 
 #ifdef DEBUG
 	if ( tf_afterburn_debug.GetBool() )
@@ -6610,10 +6605,6 @@ void CTFPlayerShared::StopBleed( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon )
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::OnRemoveBurning( void )
 {
-	// Burning cloaked Spies stay revealed until the afterburn runs out
-	m_bStealthBurnRevealed = false;
-	m_flStealthAfterburnReceived = 0.f;
-
 #ifdef CLIENT_DLL
 	m_pOuter->StopBurningSound();
 
@@ -6859,6 +6850,7 @@ void CTFPlayerShared::OnRemoveStealthed( void )
 	m_pOuter->TeamFortress_SetSpeed();
 
 	m_bMotionCloak = false;
+	m_nStealthFlameHits = 0;
 
 #ifdef CLIENT_DLL
 	if ( bFirstPrediction )
@@ -7029,26 +7021,6 @@ void CTFPlayerShared::OnRemoveDisguised( void )
 
 	m_pOuter->TeamFortress_SetSpeed();
 }
-
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose: Cloaked Spies only show flames once enough afterburn reveals them
-//-----------------------------------------------------------------------------
-void CTFPlayerShared::UpdateBurningEffectVisibility( void )
-{
-	bool bShowFlames = InCond( TF_COND_BURNING ) && ( !IsStealthed() || m_bStealthBurnRevealed );
-	if ( !bShowFlames && m_pOuter->m_pBurningEffect )
-	{
-		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pBurningEffect );
-		m_pOuter->m_pBurningEffect = nullptr;
-	}
-	else if ( bShowFlames && !m_pOuter->m_pBurningEffect && !( IsLocalPlayerUsingVisionFilterFlags( TF_VISION_FILTER_PYRO ) && m_pOuter->IsLocalPlayer() ) )
-	{
-		const char *pEffectName = ( m_pOuter->GetTeamNumber() == TF_TEAM_RED ) ? "burningplayer_red" : "burningplayer_blue";
-		m_pOuter->m_pBurningEffect = m_pOuter->ParticleProp()->Create( pEffectName, PATTACH_ABSORIGIN_FOLLOW );
-	}
-}
-#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -13854,8 +13826,8 @@ void CTFPlayerShared::UpdateCloakMeter( void )
 		float flReduction = gpGlobals->frametime * 0.75f;
 		for ( int i = 0; g_aDebuffConditions[i] != TF_COND_LAST; i++ )
 		{
-			// A Spy revealed by afterburn burns for the full duration
-			if ( m_bStealthBurnRevealed && g_aDebuffConditions[i] == TF_COND_BURNING )
+			// Afterburn lasts just as long while cloaked
+			if ( g_aDebuffConditions[i] == TF_COND_BURNING )
 				continue;
 
 			if ( InCond( g_aDebuffConditions[i] ) )
@@ -13864,13 +13836,8 @@ void CTFPlayerShared::UpdateCloakMeter( void )
 				{			
 					m_ConditionData[g_aDebuffConditions[i]].m_flExpireTime = MAX( m_ConditionData[g_aDebuffConditions[i]].m_flExpireTime - flReduction, 0 );
 				}
-				// Burning and Bleeding and extra timers
-				if ( g_aDebuffConditions[i] == TF_COND_BURNING )
-				{
-					// Reduce the duration of this burn
-					m_flAfterburnDuration -= flReduction;
-				}
-				else if ( g_aDebuffConditions[i] == TF_COND_BLEEDING )
+				// Bleeding has extra timers
+				if ( g_aDebuffConditions[i] == TF_COND_BLEEDING )
 				{
 					// Reduce the duration of this bleeding 
 					FOR_EACH_VEC( m_PlayerBleeds, i )

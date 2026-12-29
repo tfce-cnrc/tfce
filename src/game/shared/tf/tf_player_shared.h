@@ -633,11 +633,6 @@ public:
 	void ToggleDisguiseSpeed( void );
 	bool UsesOwnSpeedWhileDisguised( void ) const { return m_bUseOwnSpeedWhileDisguised; }
 
-	// Cloaked Spies who took enough afterburn are visibly on fire
-	bool IsStealthBurnRevealed( void ) const { return m_bStealthBurnRevealed; }
-#ifdef CLIENT_DLL
-	void UpdateBurningEffectVisibility( void );
-#endif
 	void ReduceFeignDeathDuration( float flAmount ) { m_flFeignDeathEnd -= flAmount; }
 
 	void SetShieldEquipped( bool bVal ) { m_bShieldEquipped = bVal; }
@@ -1077,8 +1072,10 @@ private:
 	CNetworkVar( float, m_flTimedSpeedBonusEndTime );
 	CNetworkVar( float, m_flAirDashSlowEndTime );
 	CNetworkVar( bool, m_bUseOwnSpeedWhileDisguised );
-	CNetworkVar( bool, m_bStealthBurnRevealed );
-	float m_flStealthAfterburnReceived;	// Uncloaked equivalent afterburn received while cloaked
+
+	// Flamethrower hits taken while cloaked and not burning
+	int m_nStealthFlameHits;
+	float m_flLastStealthFlameHitTime;
 
 	CNetworkVar( int, m_iDesiredPlayerClass );
 
