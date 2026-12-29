@@ -38,7 +38,7 @@ CREATE_SIMPLE_WEAPON_TABLE( TFPEPBrawlerBlaster, tf_weapon_pep_brawler_blaster )
 CREATE_SIMPLE_WEAPON_TABLE( TFShotgunBuildingRescue, tf_weapon_shotgun_building_rescue )
 
 constexpr float SHOTGUN_PELLET_SLOW_MIN_DURATION	= 0.2f;
-constexpr float SHOTGUN_PELLET_SLOW_AMOUNT			= 0.4f;
+constexpr float SHOTGUN_PELLET_SLOW_AMOUNT			= 0.5f;
 
 constexpr float SCATTERGUN_KNOCKBACK_MIN_DMG		= 30.0f;
 constexpr float SCATTERGUN_KNOCKBACK_MIN_RANGE_SQ	= 160000.0f; //400x400

@@ -175,7 +175,7 @@ EHANDLE g_pLastSpawnPoints[TF_TEAM_COUNT];
 EHANDLE	g_hTestSub;
 
 // Movement speed reduction from the headshot_slow_duration attribute
-constexpr float TF_HEADSHOT_SLOW_AMOUNT		= 0.4f;
+constexpr float TF_HEADSHOT_SLOW_AMOUNT		= 0.5f;
 
 ConVar tf_playerstatetransitions( "tf_playerstatetransitions", "-2", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "tf_playerstatetransitions <ent index or -1 for all>. Show player state transitions." );
 ConVar tf_playergib( "tf_playergib", "1", FCVAR_NOTIFY, "Allow player gibbing. 0: never, 1: normal, 2: always", true, 0, true, 2 );

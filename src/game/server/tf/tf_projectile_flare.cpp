@@ -20,7 +20,7 @@
 #define FLARE_MODEL					"models/weapons/w_models/w_flaregun_shell.mdl"
 constexpr float FLARE_GRAVITY				= 0.3f;
 constexpr float FLARE_SPEED					= 2000.0f;
-constexpr float FLARE_SLOW_AMOUNT			= 0.4f;	// Movement speed reduction from slow_enemy_on_hit_duration
+constexpr float FLARE_SLOW_AMOUNT			= 0.5f;	// Movement speed reduction from slow_enemy_on_hit_duration
 constexpr float FLARE_SCORCHSHOT_KNOCKBACK	= 400.0f;
 
 #define FLARE_THINK_CONTEXT			"CTFProjectile_FlareThink"
