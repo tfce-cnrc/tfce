@@ -2246,7 +2246,7 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Description( "#Attrib_IsASword" ),
+		.Description( "#Attrib_SwordRange" ),
 	SAttributeDefinitionInfo( 782, "ammo gives charge", "ammo_gives_charge" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )

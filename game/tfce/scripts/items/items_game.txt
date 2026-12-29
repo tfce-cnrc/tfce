@@ -3380,6 +3380,7 @@
 			}
 			"static_attrs"
 			{
+				"is_a_sword"	"72"
 				"single wep deploy time"	"1.75"
 				"single wep holster time"	"1.75"
 			}
@@ -3598,7 +3599,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"12 -3 -10"
-				"is_a_sword"	"72"
 				"crit mod disabled"	"0"
 				"max health additive"	"-25"
 				"decapitate type"	"1"
@@ -6791,7 +6791,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 -3 -10"
-				"is_a_sword"	"72"
 				"provide on active"	"1"
 				"damage"	"1.2"
 				"move speed"	"0.85"
@@ -9037,7 +9036,6 @@
 			{
 				"min_viewmodel_offset"				"10 -3 -10"
 				"kill refills meter"	"0.25"
-				"is_a_sword"	"72"
 				"charge time"	"0.5"
 				"provide on active"	"1"
 				"dmg taken increased"	"1.15"
@@ -9451,7 +9449,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 -5 -10"
-				"is_a_sword"	"72"
 				"decapitate type"	"1"
 				"restore health on kill"	"50"
 				"crit mod disabled"	"0"
@@ -9580,7 +9577,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 -3 -10"
-				"is_a_sword"	"72"
 				"charge meter on hit"	"0.20"
 				"special taunt"	"1"
 				"decapitate type"	"1"
