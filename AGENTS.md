@@ -5,10 +5,11 @@ This project is derived from the open source Source SDK for developing games on 
 Building the SDK produces two relevant binaries, these being shared libraries named `client` and `server`. Both can be run by the Source Engine executable on a client machine, while a server machine only uses the `server` binary. On Linux, all Source Engine binaries should be linked against the pertinent Steam runtime.
 
 # Before Making Changes
-Fetch the `upstream` remote. If `upstream/master` diverges, ensure that the local `master` branch is rebased onto `upstream/master`. Then, ensure other branches that are to be worked on are similarly rebased onto the new `master` (i.e. `git rebase --onto master master@{1} <branch>`)
+Fetch the `upstream` remote. If `upstream/master` diverges s.t. it is no longer a base of master, notify the user of the changes and any large diffs made since the divergence. If the divergent commits of `upstream/master` do not contain major changes or have important bug fixes, prompt the user to rebase the local `master` branch onto `upstream/master`. If the user accepts the rebase of `master` onto `upstream/master`, ensure other branches that are to be worked on are similarly rebased onto the new `master` (i.e. `git rebase --onto master master@{1} <branch>`).
 
 # Commands
 Build game binaries: Run `./src/buildmeson release` (optionally `debug`, `release` - an optimized build without any debug info, or `debug-lite` - the default, an optimized build with separate debug info)
+
 Debugging with GDB: Use `gdbserver` from the Steam Linux 3.0 (Sniper) runtime via `GAME_DEBUGGER="gdbserver 127.0.0.1:1234" ./game/tfce.sh` and debug via `gdb --eval-command="target remote localhost:1234"`
 
 # Versioning
