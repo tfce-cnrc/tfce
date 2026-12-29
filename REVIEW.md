@@ -1,6 +1,6 @@
 # Review Guide
 
-What to look for when reviewing this repository, whether a single change or the codebase as a whole. Conventions are defined in [CONTRIBUTING.md](CONTRIBUTING.md) and [CLAUDE.md](CLAUDE.md). This guide covers what tends to go wrong and what automation won't catch.
+What to look for when reviewing this repository, whether a single change or the codebase as a whole. Conventions are defined in [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). This guide covers what tends to go wrong and what automation won't catch.
 
 There are no automated tests, and the only CI workflow is the manually dispatched release. Nothing builds or checks a change before it lands, so the reviewer has to.
 
