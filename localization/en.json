@@ -89,7 +89,7 @@
     "Attrib_DmgPenaltyNotBlastJumping": "%s1% damage while not blast jumping",
     "Attrib_MoveSpeedPenaltyAdditive": "%s1% move speed on wearer",
     "Attrib_ScattergunSelfKnockback": "Firing in the air pushes the shooter back",
-    "Attrib_AirJumpSlow": "Double jumping slows the wearer for %s1 second",
+    "Attrib_AirJumpSlow": "Double jumping slows the wearer for %s1 seconds",
     "Attrib_AirJumpHeight": "+%s1% greater double jump height when active",
     "Attrib_BackattackMinicrits": "Mini-crits targets hit from behind",
     "Attrib_PelletHitSlow": "On Hit: Slows the target for up to %s1 seconds, based on the number of pellets that hit",

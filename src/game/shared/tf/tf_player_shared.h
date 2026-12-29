@@ -202,7 +202,7 @@ public:
 
 constexpr float CONTROL_STUN_ANIM_TIME	= 1.5f;
 
-constexpr float TF_AIR_DASH_SLOW_SPEED	= 340.f;
+constexpr float TF_AIR_DASH_SLOW_AMOUNT	= 0.5f;	// Movement speed reduction from air_dash_slow_duration
 
 enum TFStunAnimState_t
 {
@@ -624,10 +624,7 @@ public:
 	void AddTimedSpeedBonus( float flDuration );
 	bool HasTimedSpeedBonus( void ) const { return m_flTimedSpeedBonusEndTime > gpGlobals->curtime; }
 
-	// A short cap of TF_AIR_DASH_SLOW_SPEED on the player's speed after an air jump
-	void AddAirDashSlow( float flDuration );
 	bool IsSlowedDown( void );		// Has any slowdown effect, including self-inflicted ones
-	bool HasAirDashSlow( void ) const { return m_flAirDashSlowEndTime > gpGlobals->curtime; }
 
 	// Disguised Spies can choose to keep their own speed instead of matching their disguise
 	void ToggleDisguiseSpeed( void );
@@ -1070,7 +1067,6 @@ private:
 	float					m_flFeignDeathEnd;
 	CNetworkVar( bool, m_bFeignDeathReady );
 	CNetworkVar( float, m_flTimedSpeedBonusEndTime );
-	CNetworkVar( float, m_flAirDashSlowEndTime );
 	CNetworkVar( bool, m_bUseOwnSpeedWhileDisguised );
 
 	// Flamethrower hits taken while cloaked and not burning

@@ -1053,15 +1053,18 @@ void CTFGameMovement::AirDash( void )
 	// Some items slow air jumpers for a while
 	float flAirDashSlowDuration = 0.f;
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( m_pTFPlayer, flAirDashSlowDuration, air_dash_slow_duration );
-	if ( flAirDashSlowDuration > 0.f )
+	if ( flAirDashSlowDuration > 0.f && !m_pTFPlayer->m_Shared.InCond( TF_COND_PHASE ) && !m_pTFPlayer->m_Shared.InCond( TF_COND_MEGAHEAL ) )
 	{
-		m_pTFPlayer->m_Shared.AddAirDashSlow( flAirDashSlowDuration );
-
-		float flWishSpeed = vecWishDirection.Length();
-		if ( flWishSpeed > TF_AIR_DASH_SLOW_SPEED )
+		// Slow this jump as well, since players keep their speed in the air.
+		// If we're already slowed, then our movement has been scaled down by StunMove.
+		if ( m_pTFPlayer->m_Shared.GetAmountStunned( TF_STUN_MOVEMENT ) <= 0.f )
 		{
-			vecWishDirection *= TF_AIR_DASH_SLOW_SPEED / flWishSpeed;
+			vecWishDirection *= 1.f - TF_AIR_DASH_SLOW_AMOUNT;
 		}
+
+#ifdef GAME_DLL
+		m_pTFPlayer->m_Shared.StunPlayer( flAirDashSlowDuration, TF_AIR_DASH_SLOW_AMOUNT, TF_STUN_MOVEMENT );
+#endif
 	}
 
 	// Update the velocity on the scout.

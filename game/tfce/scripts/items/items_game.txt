@@ -12424,7 +12424,7 @@
 				"min_viewmodel_offset"					"10 0 -12"
 				"clip size additive"	"-2"
 				"move speed additive"	"0.3"
-				"air jump slows wearer"	"1"
+				"air jump slows wearer"	"2"
 			}
 			"visuals"
 			{
