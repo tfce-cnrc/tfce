@@ -31,7 +31,9 @@ constexpr float TF_GAS_AFTERBURN_RATE = 10.f;
 constexpr float TF_GAS_PROJ_SPEED = 2000.f;
 constexpr float TF_GAS_FALLRATE = 5.f;
 constexpr float TF_GAS_MOVE_DISTANCE = 10.f;
-constexpr float TF_GAS_EXPLOSION_DAMAGE = 50.f;	// Dealt to enemies in the cloud when fire from the thrower's team sets it off
+constexpr float TF_GAS_EXPLOSION_DAMAGE = 50.f;	// Dealt to enemies in the cloud when fire sets it off
+constexpr float TF_GAS_PLAYER_EXPLOSION_DAMAGE = 30.f;	// Dealt when a gassed player takes damage, to them and enemies nearby
+constexpr float TF_GAS_PLAYER_EXPLOSION_RADIUS = 100.f;
 
 #define TF_WEAPON_JAR_GAS_JAR_MODEL	"models/weapons/c_models/c_gascan/c_gascan.mdl"
 #define TF_WEAPON_JAR_GAS_JAR_MODEL_FESTIVIZED	"models/weapons/c_models/c_gascan/c_gascan_festivizer_projectile.mdl"
@@ -119,7 +121,7 @@ public:
 	void AddGas();
 	void OnCollide( CBaseEntity *pEnt, int iPointIndex ) OVERRIDE;
 
-	bool IsTouchedByTeamFire( void ) const;
+	bool IsTouchedByFire( void ) const;
 	void Ignite( void );
 #else
 	void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;

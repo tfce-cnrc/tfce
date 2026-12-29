@@ -17504,7 +17504,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 			}
 		}
 		return false;
-	case 875:	// explode_on_ignite
+	case 4084:	// "gas explosion damage bonus"
 		{
 			return ( iWeaponID == TF_WEAPON_JAR_GAS );
 		}

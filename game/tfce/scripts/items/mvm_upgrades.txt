@@ -467,11 +467,11 @@
 		}
 		"57"
 		{
-			"attribute"	"explode_on_ignite"
+			"attribute"	"gas explosion damage bonus"
 			"icon"		"achievements/tf_demoman_achieve_progress3"
-			"increment"	"1"			// 
-			"cap"		"1"			// 
-			"cost"		"400"
+			"increment"	"90"
+			"cap"		"270"
+			"cost"		"300"
 		}
 		"58"
 		{

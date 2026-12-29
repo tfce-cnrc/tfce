@@ -2581,10 +2581,6 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 874, "mult_item_meter_charge_rate", "mult_item_meter_charge_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Description( "#Attrib_ChargeMeterRateMult" ),
-	SAttributeDefinitionInfo( 875, "explode_on_ignite", "explode_on_ignite" )
-		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
-		.Value( ATTRVALUE_BOOL )
-		.Description( "#Attrib_ExplodeOnIgnite" ),
 	SAttributeDefinitionInfo( 876, "lunchbox healing decreased", "lunchbox_healing_scale" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -3149,6 +3145,10 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_MiniCritVsSlowed" ),
+	SAttributeDefinitionInfo( 4084, "gas explosion damage bonus", "add_gas_explosion_damage" )
+		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
+		.Effect( ATTRIB_EFFECT_POSITIVE )
+		.Description( "#Attrib_GasExplosionDamage" ),
 };
 
 const int g_nAttributeDefinitionCount = ARRAYSIZE( g_AttributeDefinitions );

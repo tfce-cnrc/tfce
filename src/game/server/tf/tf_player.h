@@ -209,6 +209,8 @@ public:
 	void		DamageEffect(float flDamage, int fDamageType) override;
 
 	void				OnDealtDamage( CBaseCombatCharacter *pVictim, const CTakeDamageInfo &info );		// invoked when we deal damage to another victim
+	void				BurnFromGas( CTFPlayer *pAttacker, CTFWeaponBase *pGasCan );
+	void				ExplodeGas( CTFPlayer *pGasTosser, CTFWeaponBase *pGasCan );
 	int					GetDamagePerSecond( void ) const;
 	void				ResetDamagePerSecond( void );
 
@@ -1218,6 +1220,7 @@ private:
 	int					m_iLastWeaponSlot;				            // To save last switch between lives
 	int					m_iLastSkin;
 	float				m_flLastDamageTime;
+	float				m_flLastGasExplosionTime;				// Last time exploding gas on a player hurt us
 	CNetworkVar( float, m_flMvMLastDamageTime );
 	float				m_flLastDamageDoneTime;
 	CHandle< CBaseEntity > m_hLastDamageDoneEntity;

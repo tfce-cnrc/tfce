@@ -94,6 +94,7 @@
 #include "inetchannel.h"
 #include "tf_wearable_levelable_item.h"
 #include "tf_weapon_jar.h"
+#include "tf_weapon_jar_gas.h"
 #include "halloween/tf_weapon_spellbook.h"
 #include "soundenvelope.h"
 #include "tf_triggers.h"
@@ -3545,6 +3546,7 @@ void CTFPlayer::Spawn()
 	m_AchievementData.ClearHistories();
 
 	m_flLastDamageTime = 0.f;
+	m_flLastGasExplosionTime = 0.f;
 	m_flMvMLastDamageTime = 0.f;
 	m_flLastDamageDoneTime = 0.f;
 	m_iMaxSentryKills = 0;
@@ -9046,80 +9048,94 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 			}
 		}
 
-		if ( IsPlayerClass( TF_CLASS_PYRO ) )
-		{
-			m_Shared.AddCond( TF_COND_BURNING_PYRO, tf_afterburn_max_duration );
-		}
-
 		CTFWeaponBase *pGasCan = nullptr;
 		if ( pTFGasTosser )
 		{
 			pGasCan = dynamic_cast<CTFWeaponBase*>( pTFGasTosser->GetEntityForLoadoutSlot( LOADOUT_POSITION_SECONDARY ) );
+			if ( pGasCan && pGasCan->GetWeaponID() != TF_WEAPON_JAR_GAS )
+			{
+				pGasCan = nullptr;
+			}
 		}
 
-		m_Shared.Burn( pTFGasTosser ? pTFGasTosser : this, ( pGasCan && pGasCan->GetWeaponID() == TF_WEAPON_JAR_GAS ) ? pGasCan : nullptr, tf_afterburn_max_duration );
+		BurnFromGas( pTFGasTosser ? pTFGasTosser : this, pGasCan );
+
+		// Remove the gas before exploding, since the explosion damages us too
 		m_Shared.RemoveCond( TF_COND_GAS );
 
-		// Explode?
-		if ( pTFGasTosser && pGasCan )
+		if ( pTFGasTosser )
 		{
-			int iExplodeOnIgnite = 0;
-			CALL_ATTRIB_HOOK_INT_ON_OTHER( pGasCan, iExplodeOnIgnite, explode_on_ignite );
-			if ( iExplodeOnIgnite )
-			{
-				bool bExploded = false;
-				float flRadius = 200.f;
-
-				CBaseEntity	*pObjects[32];
-				int nCount = UTIL_EntitiesInSphere( pObjects, ARRAYSIZE( pObjects ), GetAbsOrigin(), flRadius, FL_CLIENT );
-				for ( int i = 0; i < nCount; i++ )
-				{
-					if ( !pObjects[i] )
-						continue;
-
-					if ( !pObjects[i]->IsAlive() )
-						continue;
-
-// 						if ( pObjects[i] == this )
-// 							continue;
-
-					if ( pAttacker->InSameTeam( pObjects[i] ) )
-						continue;
-
-					CTFPlayer *pTFBlastVictim = ToTFPlayer( pObjects[i] );
-
-					if ( pTFBlastVictim->m_Shared.InCond( TF_COND_PHASE ) )
-						continue;
-
-					if ( pTFBlastVictim->m_Shared.IsInvulnerable() )
-						continue;
-
-					if ( pTFBlastVictim->m_Shared.InCond( TF_COND_BLEEDING ) )
-					{
-						if ( pTFBlastVictim->m_Shared.GetConditionProvider( TF_COND_BLEEDING ) == pTFGasTosser )
-							continue;
-					}
-							
-					if ( !FVisible( pTFBlastVictim, MASK_OPAQUE ) )
-						continue;
-
-					pTFBlastVictim->m_Shared.MakeBleed( pTFGasTosser, pGasCan, 0.1f, 350.f, false, TF_DMG_CUSTOM_BURNING );
-					DispatchParticleEffect( "dragons_fury_effect", pTFBlastVictim->GetAbsOrigin(), vec3_angle );
-					bExploded = true;
-				}
-
-				if ( bExploded )
-				{
-					EmitSound( "Weapon_Grenade_Pipebomb.Explode" );
-				}
-			}
+			ExplodeGas( pTFGasTosser, pGasCan );
 		}
 	}
 
 	return info.GetDamage();
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Ignite from gas, which burns even Pyros
+//-----------------------------------------------------------------------------
+void CTFPlayer::BurnFromGas( CTFPlayer *pAttacker, CTFWeaponBase *pGasCan )
+{
+	if ( IsPlayerClass( TF_CLASS_PYRO ) )
+	{
+		m_Shared.AddCond( TF_COND_BURNING_PYRO, tf_afterburn_max_duration );
+	}
 
+	m_Shared.Burn( pAttacker, pGasCan, tf_afterburn_max_duration );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The gas on us explodes, hurting us and igniting and hurting the gas tosser's other enemies nearby.
+//			This can set off gas on them in turn, all within the same tick, so
+//			each player is only hurt by one of the explosions in a chain.
+//-----------------------------------------------------------------------------
+void CTFPlayer::ExplodeGas( CTFPlayer *pGasTosser, CTFWeaponBase *pGasCan )
+{
+	float flDamage = TF_GAS_PLAYER_EXPLOSION_DAMAGE;
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pGasCan, flDamage, add_gas_explosion_damage );
+
+	bool bExploded = false;
+
+	CBaseEntity *pObjects[MAX_PLAYERS];
+	int nCount = UTIL_EntitiesInSphere( pObjects, ARRAYSIZE( pObjects ), GetAbsOrigin(), TF_GAS_PLAYER_EXPLOSION_RADIUS, FL_CLIENT );
+	for ( int i = 0; i < nCount; i++ )
+	{
+		CTFPlayer *pBlastVictim = ToTFPlayer( pObjects[i] );
+		if ( !pBlastVictim || !pBlastVictim->IsAlive() )
+			continue;
+
+		if ( pGasTosser->InSameTeam( pBlastVictim ) )
+			continue;
+
+		if ( pBlastVictim->m_flLastGasExplosionTime == gpGlobals->curtime )
+			continue;
+
+		if ( pBlastVictim->m_Shared.InCond( TF_COND_PHASE ) || pBlastVictim->m_Shared.IsInvulnerable() )
+			continue;
+
+		if ( pBlastVictim != this && !FVisible( pBlastVictim, MASK_OPAQUE ) )
+			continue;
+
+		pBlastVictim->m_flLastGasExplosionTime = gpGlobals->curtime;
+		DispatchParticleEffect( "dragons_fury_effect", pBlastVictim->GetAbsOrigin(), vec3_angle );
+		bExploded = true;
+
+		CTakeDamageInfo info( pGasTosser, pGasTosser, pGasCan, flDamage, DMG_BURN | DMG_PREVENT_PHYSICS_FORCE, TF_DMG_CUSTOM_BURNING );
+		pBlastVictim->TakeDamage( info );
+
+		// We're already burning
+		if ( pBlastVictim != this && pBlastVictim->IsAlive() )
+		{
+			pBlastVictim->BurnFromGas( pGasTosser, pGasCan );
+		}
+	}
+
+	if ( bExploded )
+	{
+		EmitSound( "Weapon_Grenade_Pipebomb.Explode" );
+	}
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: Invoked when we deal damage to another victim
@@ -9170,14 +9186,6 @@ void CTFPlayer::OnDealtDamage( CBaseCombatCharacter *pVictim, const CTakeDamageI
 		// Only do this if we charge on damage
 		if ( chargetype != ATTRIBUTE_METER_TYPE_DAMAGE && chargetype != ATTRIBUTE_METER_TYPE_COMBO )
 			continue;
-
-		// Don't allow "explode on ignite" damage to refill the gas can's meter
-		if ( IsPlayerClass( TF_CLASS_PYRO ) && eLoadoutPosition == LOADOUT_POSITION_SECONDARY && TFGameRules()->GameModeUsesUpgrades() )
-		{
-			auto *pTFWeapon = dynamic_cast< CTFWeaponBase* >( info.GetWeapon() );
-			if ( pTFWeapon && pTFWeapon->GetWeaponID() == TF_WEAPON_JAR_GAS && info.GetDamageCustom() == TF_DMG_CUSTOM_BURNING )
-				continue;
-		}
 
 		auto *pGenericMeterUser = dynamic_cast< IHasGenericMeter* >( GetEntityForLoadoutSlot( eLoadoutPosition, true ) );
 		if ( !pGenericMeterUser || !pGenericMeterUser->ShouldUpdateMeter() )

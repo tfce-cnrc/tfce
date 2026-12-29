@@ -14219,7 +14219,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Jar_Gas"
 			"item_name"	"#TF_GasPasser"
-			"item_description"	"#TF_GasPasser_Desc"
+			"item_description"	"#TF_GasPasser_Explode_Desc"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -14235,12 +14235,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 3 -7"				
-				"item_meter_charge_type"						"3"
+				"item_meter_charge_type"						"1"
 				"item_meter_charge_rate"	"30"
-				"item_meter_damage_for_full_charge"	"500"
-				"item_meter_resupply_denied"		"1"
 				"grenades1_resupply_denied"				"1"
-				"item_meter_charge_type_3_DISPLAY_ONLY"	"1"
 				"meter_label"							"#TF_Gas"
 			}
 			"visuals"

@@ -405,10 +405,10 @@ void CTFGasManager::OnCollide( CBaseEntity *pEnt, int iPointIndex )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Is fire from the thrower's team in the cloud? Flames, flares,
-//			Dragon's Fury fireballs, burning arrows and burning players set it off.
+// Purpose: Is there fire in the cloud? Flames, flares, Dragon's Fury fireballs and burning
+//			arrows from the thrower's team set it off, as do burning players from any team.
 //-----------------------------------------------------------------------------
-bool CTFGasManager::IsTouchedByTeamFire( void ) const
+bool CTFGasManager::IsTouchedByFire( void ) const
 {
 	const float flPlayerRadius = 32.f;
 
@@ -438,7 +438,7 @@ bool CTFGasManager::IsTouchedByTeamFire( void ) const
 	}
 
 	CUtlVector< CTFPlayer* > vecPlayers;
-	CollectPlayers( &vecPlayers, GetTeamNumber(), COLLECT_ONLY_LIVING_PLAYERS );
+	CollectPlayers( &vecPlayers, TEAM_ANY, COLLECT_ONLY_LIVING_PLAYERS );
 	FOR_EACH_VEC( vecPlayers, i )
 	{
 		if ( vecPlayers[i]->m_Shared.InCond( TF_COND_BURNING ) && IsTouchingSphere( vecPlayers[i]->WorldSpaceCenter(), flPlayerRadius ) )
@@ -551,7 +551,7 @@ void CTFGasManager::Update()
 	}
 
 #ifdef GAME_DLL
-	if ( IsTouchedByTeamFire() )
+	if ( IsTouchedByFire() )
 	{
 		Ignite();
 		return;
