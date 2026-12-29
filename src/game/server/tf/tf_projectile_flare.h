@@ -51,6 +51,7 @@ public:
 
 	float			GetTimeAlive( void ) const { return gpGlobals->curtime - m_flCreationTime; }
 	bool			IsFromTaunt( void ) const { return m_bIsFromTaunt; }
+	bool			IsSpent( void ) const { return m_bSpent; }
 
 	void			ImpactThink( void );
 
@@ -85,6 +86,7 @@ private:
 	CNetworkVar( bool, m_bCritical );
 
 	bool		m_bImpact;
+	bool		m_bSpent;		// Already hit a player and bounced off, so it's only decorative now
 
 	float		m_flNextSeekUpdate;
 };

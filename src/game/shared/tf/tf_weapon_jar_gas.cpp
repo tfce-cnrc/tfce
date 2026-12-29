@@ -30,6 +30,7 @@
 #include "dt_utlvector_send.h"
 #include "collisionutils.h"
 #include "tf_projectile_arrow.h"
+#include "tf_projectile_flare.h"
 #include "tf_obj.h"
 #endif
 
@@ -431,8 +432,9 @@ bool CTFGasManager::IsTouchedByFire( void ) const
 		if ( pProjectile->GetTeamNumber() != GetTeamNumber() )
 			continue;
 
+		auto *pFlare = dynamic_cast< CTFProjectile_Flare* >( pProjectile );
 		auto *pArrow = dynamic_cast< CTFProjectile_Arrow* >( pProjectile );
-		bool bFire = FClassnameIs( pProjectile, "tf_projectile_flare" ) || FClassnameIs( pProjectile, "tf_projectile_balloffire" ) || ( pArrow && pArrow->IsAlight() );
+		bool bFire = ( pFlare && !pFlare->IsSpent() ) || FClassnameIs( pProjectile, "tf_projectile_balloffire" ) || ( pArrow && pArrow->IsAlight() );
 		if ( bFire && IsTouchingSphere( pProjectile->GetAbsOrigin(), 0.f ) )
 			return true;
 	}

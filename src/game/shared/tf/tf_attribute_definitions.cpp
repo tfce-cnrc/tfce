@@ -1426,7 +1426,7 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_FlaregunPelletsWithKnockback" ),
+		.Description( "#Attrib_FlaregunKnockbackFlare" ),
 	SAttributeDefinitionInfo( 417, "can overload", "can_overload" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )

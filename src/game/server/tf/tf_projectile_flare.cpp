@@ -46,6 +46,7 @@ CTFProjectile_Flare::CTFProjectile_Flare()
 	m_bIsFromTaunt = false;
 	m_bCritical = false;
 	m_bImpact = false;
+	m_bSpent = false;
 	m_flImpactTime = 0.0f;
 	m_flNextSeekUpdate = 0.0f;
 }
@@ -241,8 +242,9 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 			// When the scorch shot hits a player...
 			if ( pTFVictim )
 			{
-				// Now it only collides with the world
+				// Now it only collides with the world, and is harmless
 				SetCollisionGroup( COLLISION_GROUP_DEBRIS );
+				m_bSpent = true;
 
 				Vector vVelocity = GetAbsVelocity();
 
@@ -317,7 +319,8 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 		return;
 
 	// Save this entity as enemy, they will take 100% damage.
-	if ( m_hEnemy.Get() == nullptr )
+	// A spent flare still has the player it bounced off, but it's this entity that gets the impact effect.
+	if ( m_hEnemy.Get() == nullptr || m_bSpent )
 	{
 		m_hEnemy = pOther;
 	}
@@ -346,7 +349,6 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 			break;
 
 		case FLAREGUN_SCORCHSHOT:
-			bDetonate = true;
 			bNoRandomCrit = true;
 			break;
 		}
@@ -358,8 +360,11 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 		m_bCritical = true;
 	}
 
-	CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, GetDamage(), GetDamageType(), TF_DMG_CUSTOM_BURNING_FLARE );
-	pOther->TakeDamage( info );
+	if ( !m_bSpent )
+	{
+		CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, GetDamage(), GetDamageType(), TF_DMG_CUSTOM_BURNING_FLARE );
+		pOther->TakeDamage( info );
+	}
 
 	ApplyProjectileImpulseToPhysicsProp( pOther, GetAbsVelocity(), vecOrigin, 3.0f );
 
@@ -375,7 +380,7 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 		// Stick into and object and fizzle a little while.
 		SetContextThink( &CTFProjectile_Flare::ImpactThink, gpGlobals->curtime, FLARE_THINK_CONTEXT );
 
-		// Detonator and Scorch Shot flares explode on surfaces
+		// Detonator flares explode on surfaces
 		if ( bDetonate )
 		{
 			Detonate( false );

@@ -70,6 +70,7 @@
     "Attrib_DmgPenaltyVsBurning": "%s1% damage vs burning players",
     "Attrib_ExtinguishBurningOnHit": "Extinguishes burning targets on hit",
     "Attrib_SlowEnemyOnHitDuration": "On Hit: target is slowed for %s1 seconds",
+    "Attrib_FlaregunKnockbackFlare": "On Hit: flare knocks back the target",
     "Attrib_ExplosionDestroysStickybombs": "Explosions destroy enemy stickybombs",
     "Attrib_AirblastRefireTimeDecreased": "+%s1% faster airblast refire rate",
     "Attrib_AirblastCannotReflect": "Alt-Fire cannot reflect projectiles",
