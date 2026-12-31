@@ -74,6 +74,14 @@ CTFWearable::CTFWearable() : CEconWearable()
 	m_hWeaponAssociatedWith = nullptr;
 #if defined( CLIENT_DLL )
 	m_nWorldModelIndex = 0;
+	m_iNetworkedCosmeticSerial = 0;
+#else
+	// The edict is attached after construction, unless the entity is server-only by then
+	if ( s_bCreateWithoutEdict )
+	{
+		AddEFlags( EFL_SERVER_ONLY );
+		s_bCreateWithoutEdict = false;
+	}
 #endif
 
 	UseClientSideAnimation();
@@ -84,6 +92,8 @@ CTFWearable::CTFWearable() : CEconWearable()
 //-----------------------------------------------------------------------------
 
 #if defined( GAME_DLL )
+
+bool CTFWearable::s_bCreateWithoutEdict = false;
 void CTFWearable::Break( void )
 {
 	CPVSFilter filter( GetAbsOrigin() );
@@ -319,6 +329,10 @@ bool CTFWearable::ShouldDraw()
 {
 	C_TFPlayer *pOwner = ToTFPlayer( GetOwnerEntity() );
 
+	// A cosmetic drawn from networked state stays with its wearer while the wearer isn't updated
+	if ( m_iNetworkedCosmeticSerial && ( !pOwner || pOwner->IsDormant() ) )
+		return false;
+
 	if ( pOwner )
 	{
 		if ( pOwner->m_Shared.InCond( TF_COND_HALLOWEEN_GHOST_MODE ) )
@@ -411,6 +425,9 @@ bool CTFWearable::ShouldDraw()
 bool CTFWearable::ShouldDrawParticleSystems( void )
 {
 	if ( !BaseClass::ShouldDrawParticleSystems() )
+		return false;
+
+	if ( m_iNetworkedCosmeticSerial && GetOwnerEntity()->IsDormant() )
 		return false;
 
 	C_TFPlayer *pPlayer = ToTFPlayer( GetOwnerEntity() );
@@ -815,6 +832,93 @@ bool CTFWearable::CanEquip( CBaseEntity *pOther )
 }
 
 #ifdef CLIENT_DLL
+//-----------------------------------------------------------------------------
+// Purpose: Creates a cosmetic whose server wearable has no edict, from what
+//			the server networks about it on its wearer
+//-----------------------------------------------------------------------------
+CTFWearable *CTFWearable::CreateNetworkedCosmetic( CTFPlayer *pOwner, const STFNetworkedCosmetic &cosmetic )
+{
+	auto *pWearable = new C_TFWearable;
+	pWearable->m_iNetworkedCosmeticSerial = cosmetic.m_iSerial;
+	CEconItemView item;
+	cosmetic.BuildItem( item );
+	pWearable->GetAttributeContainer()->SetItem( &item );
+	pWearable->m_bDisguiseWearable = cosmetic.m_bDisguiseWearable;
+	pWearable->m_iTeamNum = cosmetic.m_iTeamNum;
+
+	if ( !pWearable->InitializeAsClientEntityByIndex( cosmetic.m_nModelIndex, RENDER_GROUP_OPAQUE_ENTITY ) )
+	{
+		pWearable->Release();
+		return nullptr;
+	}
+
+	// Attached as the server attaches its wearable
+	pWearable->SetOwnerEntity( pOwner );
+	pWearable->FollowEntity( pOwner, true );
+	pWearable->AddEffects( EF_BONEMERGE_FASTCULL );
+	pWearable->m_nSkin = cosmetic.m_nSkin;
+	pWearable->m_nBody = cosmetic.m_nBody;
+	if ( cosmetic.m_bHidden )
+	{
+		pWearable->AddEffects( EF_NODRAW );
+	}
+	pWearable->ResetSequence( cosmetic.m_nSequence );
+
+	// Set up as if it had just been networked
+	pWearable->OnDataChanged( DATA_UPDATE_CREATED );
+	pWearable->ReapplyProvision();
+	return pWearable;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFWearable::UpdateNetworkedCosmetic( const STFNetworkedCosmetic &cosmetic )
+{
+	bool bVisibilityChanged = false;
+
+	if ( m_nWorldModelIndex != cosmetic.m_nModelIndex )
+	{
+		m_nWorldModelIndex = cosmetic.m_nModelIndex;
+		ValidateModelIndex();
+		bVisibilityChanged = true;
+	}
+
+	m_nSkin = cosmetic.m_nSkin;
+	m_nBody = cosmetic.m_nBody;
+
+	if ( GetSequence() != cosmetic.m_nSequence )
+	{
+		ResetSequence( cosmetic.m_nSequence );
+		SetCycle( 0.0f );
+	}
+
+	if ( m_iTeamNum != cosmetic.m_iTeamNum || m_bDisguiseWearable != cosmetic.m_bDisguiseWearable )
+	{
+		m_iTeamNum = cosmetic.m_iTeamNum;
+		m_bDisguiseWearable = cosmetic.m_bDisguiseWearable;
+		bVisibilityChanged = true;
+	}
+
+	if ( IsEffectActive( EF_NODRAW ) != cosmetic.m_bHidden )
+	{
+		if ( cosmetic.m_bHidden )
+		{
+			AddEffects( EF_NODRAW );
+		}
+		else
+		{
+			RemoveEffects( EF_NODRAW );
+		}
+		bVisibilityChanged = true;
+	}
+
+	if ( bVisibilityChanged )
+	{
+		UpdateVisibility();
+	}
+}
+
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------

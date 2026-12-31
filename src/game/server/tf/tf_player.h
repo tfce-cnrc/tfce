@@ -17,6 +17,7 @@
 #include "steam/steam_gameserver.h"
 #include "ihasattributes.h"
 #include "tf_item_inventory.h"
+#include "tf_networked_cosmetic.h"
 
 class CTFPlayer;
 class CTFTeam;
@@ -667,6 +668,14 @@ public:
 
 	CNetworkVarEmbedded( CTFPlayerShared, m_Shared );
 	friend class CTFPlayerShared;
+
+	// Cosmetics whose wearables have no edict, which clients draw from what's networked here
+	int			GetNumWearablesWithoutEdicts( void ) const;
+	void		UpdateNetworkedCosmetics( void );
+
+	CUtlVector< STFNetworkedCosmetic >	m_NetworkedCosmetics;
+	CUtlVector< CHandle< CTFWearable > >	m_hNetworkedCosmeticWearables;	// The wearable each networked cosmetic is for
+	int			m_iLastNetworkedCosmeticSerial;
 
 	int m_flNextTimeCheck;		// Next time the player can execute a "timeleft" command
 

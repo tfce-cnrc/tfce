@@ -3368,6 +3368,7 @@ IMPLEMENT_CLIENTCLASS_DT( C_TFPlayer, DT_TFPlayer, CTFPlayer )
 	RecvPropDataTable( RECVINFO_DT( m_PlayerClass ), 0, &REFERENCE_RECV_TABLE( DT_TFPlayerClassShared ) ),
 	RecvPropDataTable( RECVINFO_DT( m_Shared ), 0, &REFERENCE_RECV_TABLE( DT_TFPlayerShared ) ),
 	RecvPropEHandle( RECVINFO(m_hItem ) ),
+	RecvPropUtlVectorDataTable( m_NetworkedCosmetics, TF_MAX_NETWORKED_COSMETICS, DT_TFNetworkedCosmetic ),
 
 	RecvPropDataTable( "tflocaldata", 0, 0, &REFERENCE_RECV_TABLE(DT_TFLocalPlayerExclusive) ),
 	RecvPropDataTable( "tfnonlocaldata", 0, 0, &REFERENCE_RECV_TABLE(DT_TFNonLocalPlayerExclusive) ),
@@ -3449,6 +3450,8 @@ C_TFPlayer::C_TFPlayer() :
 
 	m_PlayerAnimState = CreateTFPlayerAnimState( this );
 	m_Shared.Init( this );
+
+	m_NetworkedCosmetics.EnsureCapacity( TF_MAX_NETWORKED_COSMETICS );
 
 	m_iIDEntIndex = 0;
 
@@ -3760,7 +3763,94 @@ void C_TFPlayer::UpdateOnRemove( void )
 
 	m_Inventory.RemoveListener( this );
 
+	DestroyNetworkedCosmetics();
+
 	BaseClass::UpdateOnRemove();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Creates, updates and removes the cosmetics drawn from what the
+//			server networks about them, to match it
+//-----------------------------------------------------------------------------
+void C_TFPlayer::UpdateNetworkedCosmetics( void )
+{
+	bool bChanged = false;
+
+	// Remove cosmetics no longer networked
+	for ( int i = m_hClientWearables.Count() - 1; i >= 0; --i )
+	{
+		auto *pWearable = dynamic_cast< C_TFWearable * >( m_hClientWearables[ i ].Get() );
+		int iSerial = pWearable ? pWearable->GetNetworkedCosmeticSerial() : 0;
+		if ( !iSerial )
+			continue;
+
+		bool bStillNetworked = false;
+		for ( const STFNetworkedCosmetic &cosmetic : m_NetworkedCosmetics )
+		{
+			if ( cosmetic.m_iSerial == iSerial )
+			{
+				bStillNetworked = true;
+				break;
+			}
+		}
+
+		if ( !bStillNetworked )
+		{
+			m_hClientWearables.Remove( i );
+			pWearable->Release();
+			bChanged = true;
+		}
+	}
+
+	// Create new cosmetics and update the others
+	for ( const STFNetworkedCosmetic &cosmetic : m_NetworkedCosmetics )
+	{
+		C_TFWearable *pExisting = nullptr;
+		for ( const CHandle< C_EconWearable > &hWearable : m_hClientWearables )
+		{
+			auto *pWearable = dynamic_cast< C_TFWearable * >( hWearable.Get() );
+			if ( pWearable && pWearable->GetNetworkedCosmeticSerial() == cosmetic.m_iSerial )
+			{
+				pExisting = pWearable;
+				break;
+			}
+		}
+
+		if ( pExisting )
+		{
+			pExisting->UpdateNetworkedCosmetic( cosmetic );
+		}
+		else
+		{
+			C_TFWearable *pWearable = C_TFWearable::CreateNetworkedCosmetic( this, cosmetic );
+			if ( pWearable )
+			{
+				m_hClientWearables.AddToTail( pWearable );
+				bChanged = true;
+			}
+		}
+	}
+
+	if ( bChanged )
+	{
+		SetBodygroupsDirty();
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void C_TFPlayer::DestroyNetworkedCosmetics( void )
+{
+	for ( int i = m_hClientWearables.Count() - 1; i >= 0; --i )
+	{
+		auto *pWearable = dynamic_cast< C_TFWearable * >( m_hClientWearables[ i ].Get() );
+		if ( pWearable && pWearable->GetNetworkedCosmeticSerial() )
+		{
+			m_hClientWearables.Remove( i );
+			pWearable->Release();
+		}
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -3948,6 +4038,8 @@ void C_TFPlayer::OnDataChanged( DataUpdateType_t updateType )
 	SetNetworkAngles( GetLocalAngles() );
 	
 	BaseClass::OnDataChanged( updateType );
+
+	UpdateNetworkedCosmetics();
 
 	if ( updateType == DATA_UPDATE_CREATED )
 	{

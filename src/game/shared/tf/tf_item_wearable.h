@@ -14,6 +14,7 @@
 #include "props_shared.h"
 #include "GameEventListener.h"
 #include "ihasgenericmeter.h"
+#include "tf_networked_cosmetic.h"
 
 #if defined( CLIENT_DLL )
 #define CTFWearable C_TFWearable
@@ -50,6 +51,9 @@ public:
 	void		ReapplyProvision( void ) override;
 
 #if defined( GAME_DLL )
+	// When set, the next wearable created has no edict. Clients draw it from its wearer's networked cosmetics.
+	static bool			s_bCreateWithoutEdict;
+
 	void				Break( void );
 	int			CalculateVisibleClassFor( CBaseCombatCharacter *pPlayer ) override;
 	int			UpdateTransmitState() override;
@@ -60,6 +64,11 @@ public:
 #endif
 
 #if defined( CLIENT_DLL )
+	// Cosmetics whose server wearables have no edict are drawn from state networked on their wearer
+	static CTFWearable	*CreateNetworkedCosmetic( CTFPlayer *pOwner, const STFNetworkedCosmetic &cosmetic );
+	void				UpdateNetworkedCosmetic( const STFNetworkedCosmetic &cosmetic );
+	int					GetNetworkedCosmeticSerial( void ) const { return m_iNetworkedCosmeticSerial; }
+
 	int			InternalDrawModel( int flags ) override;
 	bool		ShouldDraw() override;
 	bool		ShouldDrawWhenPlayerIsDead() override { return ( GetWeaponAssociatedWith() == nullptr ); }
@@ -92,6 +101,7 @@ private:
 
 #if defined( CLIENT_DLL )
 	short		m_nWorldModelIndex;
+	int			m_iNetworkedCosmeticSerial;		// Zero for wearables networked as entities
 #endif
 };
 

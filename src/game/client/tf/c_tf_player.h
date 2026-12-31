@@ -15,6 +15,7 @@
 #include "tf_shareddefs.h"
 #include "baseparticleentity.h"
 #include "tf_player_shared.h"
+#include "tf_networked_cosmetic.h"
 #include "c_tf_playerclass.h"
 #include "tf_item.h"
 #include "props_shared.h"
@@ -633,6 +634,11 @@ public:
 	float			GetKartHealth( void )				{ return m_iKartHealth; }
 
 	CTFPlayerShared m_Shared;
+
+	// Cosmetics whose server wearables have no edict, drawn from what the server networks about them
+	CUtlVector< STFNetworkedCosmetic > m_NetworkedCosmetics;
+	void UpdateNetworkedCosmetics( void );
+	void DestroyNetworkedCosmetics( void );
 	friend class CTFPlayerShared;
 
 // Called by shared code.

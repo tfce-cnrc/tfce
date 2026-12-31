@@ -391,9 +391,10 @@ public:
 #if defined USES_ECON_ITEMS
 	// Wearables
 	virtual void			UpdateWearables();
-	const C_EconWearable	*GetWearable( int i ) const { return m_hMyWearables[i]; }
-	C_EconWearable			*GetWearable( int i ) { return m_hMyWearables[i]; }
-	int						GetNumWearables( void ) const { return m_hMyWearables.Count(); }
+	// Includes wearables networked as entities, followed by ones the client created itself
+	const C_EconWearable	*GetWearable( int i ) const { return i < m_hMyWearables.Count() ? m_hMyWearables[i].Get() : m_hClientWearables[i - m_hMyWearables.Count()].Get(); }
+	C_EconWearable			*GetWearable( int i ) { return i < m_hMyWearables.Count() ? m_hMyWearables[i].Get() : m_hClientWearables[i - m_hMyWearables.Count()].Get(); }
+	int						GetNumWearables( void ) const { return m_hMyWearables.Count() + m_hClientWearables.Count(); }
 #endif
 
 	bool					HasFiredWeapon( void ) { return m_bFiredWeapon; }
@@ -621,6 +622,7 @@ protected:
 #if defined USES_ECON_ITEMS
 	// Wearables
 	CUtlVector<CHandle<C_EconWearable > >	m_hMyWearables;
+	CUtlVector<CHandle<C_EconWearable > >	m_hClientWearables;	// Created by the client, such as cosmetics drawn from networked state
 #endif
 
 private:

@@ -45,6 +45,7 @@ class CAttributeList
 {
 	friend class CEconItemView;
 	friend class CTFPlayer;
+	friend struct STFNetworkedCosmetic;
 
 	DECLARE_CLASS_NOBASE( CAttributeList );
 public:
@@ -126,6 +127,9 @@ public:
 
 	// Get the static data contained in this attribute's definition
 	const CEconItemAttributeDefinition *GetStaticData( void ) const;
+
+	// The value's bits, whether it's stored as a float or an integer
+	uint32			GetRawValue( void ) const { float flValue = m_flValue; uint32 unValue; V_memcpy( &unValue, &flValue, sizeof( unValue ) ); return unValue; }
 
 	// Get the float value of this attribute.
 	//float			GetValue( void ) const;

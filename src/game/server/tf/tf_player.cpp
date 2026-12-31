@@ -786,6 +786,7 @@ IMPLEMENT_SERVERCLASS_ST( CTFPlayer, DT_TFPlayer )
 	SendPropDataTable( SENDINFO_DT( m_PlayerClass ), &REFERENCE_SEND_TABLE( DT_TFPlayerClassShared ) ),
 	SendPropDataTable( SENDINFO_DT( m_Shared ), &REFERENCE_SEND_TABLE( DT_TFPlayerShared ) ),
 	SendPropEHandle(SENDINFO(m_hItem)),
+	SendPropUtlVectorDataTable( m_NetworkedCosmetics, TF_MAX_NETWORKED_COSMETICS, DT_TFNetworkedCosmetic ),
 
 	// Data that only gets sent to the local player
 	SendPropDataTable( "tflocaldata", 0, &REFERENCE_SEND_TABLE(DT_TFLocalPlayerExclusive), SendProxy_SendLocalDataTable ),
@@ -857,6 +858,9 @@ CTFPlayer::CTFPlayer()
 	m_pPendingLoadoutKV = nullptr;
 	m_flNextLoadoutApplyTime = 0.0f;
 	m_bReceivedLoadout = false;
+
+	m_NetworkedCosmetics.EnsureCapacity( TF_MAX_NETWORKED_COSMETICS );
+	m_iLastNetworkedCosmeticSerial = 0;
 
 	m_PlayerAnimState = CreateTFPlayerAnimState( this );
 
@@ -2574,6 +2578,8 @@ void CTFPlayer::CancelEurekaTeleport()
 void CTFPlayer::PostThink()
 {
 	BaseClass::PostThink();
+
+	UpdateNetworkedCosmetics();
 
 	QAngle angles = GetLocalAngles();
 	angles[PITCH] = 0;
@@ -5158,6 +5164,9 @@ CBaseEntity	*CTFPlayer::GiveNamedItem( const char *pszName, int iSubType, const 
 
 	CBaseEntity *pItem = nullptr;
 
+	// Cosmetics get no edict, and are drawn by clients from what this player networks about them
+	CTFWearable::s_bCreateWithoutEdict = TF_IsNetworkedCosmetic( pszName, pScriptItem ) && GetNumWearablesWithoutEdicts() < TF_MAX_NETWORKED_COSMETICS;
+
 	if ( pScriptItem )
 	{
 		// Generate a weapon directly from that item	
@@ -5170,6 +5179,9 @@ CBaseEntity	*CTFPlayer::GiveNamedItem( const char *pszName, int iSubType, const 
 		criteria.BAddCondition( "name", k_EOperator_String_EQ, pszName, true );
 		pItem = ItemGeneration()->GenerateRandomItem( &criteria, GetAbsOrigin(), vec3_angle, pszName );
 	}
+
+	// Only the entity created above may be left without an edict
+	CTFWearable::s_bCreateWithoutEdict = false;
 
 	if ( pItem == nullptr )
 	{
@@ -5193,6 +5205,91 @@ CBaseEntity	*CTFPlayer::GiveNamedItem( const char *pszName, int iSubType, const 
 	}
 
 	return pItem;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+int CTFPlayer::GetNumWearablesWithoutEdicts( void ) const
+{
+	int nCount = 0;
+	for ( int i = 0; i < GetNumWearables(); ++i )
+	{
+		const CEconWearable *pWearable = GetWearable( i );
+		if ( pWearable && pWearable->IsEFlagSet( EFL_SERVER_ONLY ) )
+		{
+			++nCount;
+		}
+	}
+	return nCount;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Keeps what's networked about cosmetics without edicts in step with
+//			their wearables, so clients can draw them
+//-----------------------------------------------------------------------------
+void CTFPlayer::UpdateNetworkedCosmetics( void )
+{
+	bool bChanged = false;
+
+	// Drop cosmetics whose wearable is gone or taken off
+	for ( int i = m_hNetworkedCosmeticWearables.Count() - 1; i >= 0; --i )
+	{
+		CTFWearable *pWearable = m_hNetworkedCosmeticWearables[ i ];
+		if ( pWearable && pWearable->GetOwnerEntity() == this )
+			continue;
+
+		m_NetworkedCosmetics.Remove( i );
+		m_hNetworkedCosmeticWearables.Remove( i );
+		bChanged = true;
+	}
+
+	// Add cosmetics put on since
+	for ( int i = 0; i < GetNumWearables() && m_NetworkedCosmetics.Count() < TF_MAX_NETWORKED_COSMETICS; ++i )
+	{
+		auto *pWearable = dynamic_cast< CTFWearable * >( GetWearable( i ) );
+		if ( !pWearable || !pWearable->IsEFlagSet( EFL_SERVER_ONLY ) || m_hNetworkedCosmeticWearables.HasElement( pWearable ) )
+			continue;
+
+		STFNetworkedCosmetic &cosmetic = m_NetworkedCosmetics[ m_NetworkedCosmetics.AddToTail() ];
+		cosmetic.SetItem( *pWearable->GetAttributeContainer()->GetItem() );
+
+		// Serials only need to differ from the other cosmetics a client may still have
+		m_iLastNetworkedCosmeticSerial = ( m_iLastNetworkedCosmeticSerial % 0xFFFF ) + 1;
+		cosmetic.m_iSerial = m_iLastNetworkedCosmeticSerial;
+		m_hNetworkedCosmeticWearables.AddToTail( pWearable );
+		bChanged = true;
+	}
+
+	// Copy the state clients draw with
+	for ( int i = 0; i < m_NetworkedCosmetics.Count(); ++i )
+	{
+		CTFWearable *pWearable = m_hNetworkedCosmeticWearables[ i ];
+		STFNetworkedCosmetic &cosmetic = m_NetworkedCosmetics[ i ];
+
+		auto Update = [ &bChanged ]( auto &networkVar, auto value )
+		{
+			if ( networkVar != value )
+			{
+				networkVar = value;
+				bChanged = true;
+			}
+		};
+
+		Update( cosmetic.m_nModelIndex, pWearable->GetModelIndex() );
+		Update( cosmetic.m_nSkin, pWearable->m_nSkin.Get() );
+		Update( cosmetic.m_nBody, pWearable->m_nBody.Get() );
+		Update( cosmetic.m_nSequence, pWearable->GetSequence() );
+		Update( cosmetic.m_iTeamNum, pWearable->GetTeamNumber() );
+		Update( cosmetic.m_bHidden, pWearable->IsEffectActive( EF_NODRAW ) );
+		Update( cosmetic.m_bDisguiseWearable, pWearable->IsDisguiseWearable() );
+	}
+
+	// Changes inside the vector aren't detected on their own
+	if ( bChanged )
+	{
+		NetworkStateChanged();
+	}
 }
 
 //-----------------------------------------------------------------------------

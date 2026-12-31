@@ -2809,9 +2809,9 @@ bool C_BasePlayer::GetSteamID( CSteamID *pID )
 //-----------------------------------------------------------------------------
 void C_BasePlayer::UpdateWearables( void )
 {
-	for ( int i=0; i<m_hMyWearables.Count(); ++i )
+	for ( int i=0; i<GetNumWearables(); ++i )
 	{
-		CEconWearable* pItem = m_hMyWearables[i];
+		CEconWearable* pItem = GetWearable(i);
 		if ( pItem )
 		{
 			pItem->ValidateModelIndex();
