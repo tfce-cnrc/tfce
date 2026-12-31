@@ -670,6 +670,8 @@ public:
 	friend class CTFPlayerShared;
 
 	// Cosmetics whose wearables have no edict, which clients draw from what's networked here
+	void		EquipWearable( CEconWearable *pItem ) override;
+	void		RemoveWearable( CEconWearable *pItem ) override;
 	int			GetNumWearablesWithoutEdicts( void ) const;
 	void		UpdateNetworkedCosmetics( void );
 

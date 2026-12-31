@@ -5208,6 +5208,25 @@ CBaseEntity	*CTFPlayer::GiveNamedItem( const char *pszName, int iSubType, const 
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Clients are told about cosmetics right away, rather than when the
+//			player next thinks, which waits for commands from their client
+//-----------------------------------------------------------------------------
+void CTFPlayer::EquipWearable( CEconWearable *pItem )
+{
+	BaseClass::EquipWearable( pItem );
+	UpdateNetworkedCosmetics();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFPlayer::RemoveWearable( CEconWearable *pItem )
+{
+	BaseClass::RemoveWearable( pItem );
+	UpdateNetworkedCosmetics();
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 int CTFPlayer::GetNumWearablesWithoutEdicts( void ) const
@@ -5232,6 +5251,15 @@ void CTFPlayer::UpdateNetworkedCosmetics( void )
 {
 	bool bChanged = false;
 
+	// Serials only need to differ from the other cosmetics a client may still have
+	auto SetItem = [ this, &bChanged ]( STFNetworkedCosmetic &cosmetic, const CEconItemView &item )
+	{
+		cosmetic.SetItem( item );
+		m_iLastNetworkedCosmeticSerial = ( m_iLastNetworkedCosmeticSerial % 0xFFFF ) + 1;
+		cosmetic.m_iSerial = m_iLastNetworkedCosmeticSerial;
+		bChanged = true;
+	};
+
 	// Drop cosmetics whose wearable is gone or taken off
 	for ( int i = m_hNetworkedCosmeticWearables.Count() - 1; i >= 0; --i )
 	{
@@ -5251,14 +5279,8 @@ void CTFPlayer::UpdateNetworkedCosmetics( void )
 		if ( !pWearable || !pWearable->IsEFlagSet( EFL_SERVER_ONLY ) || m_hNetworkedCosmeticWearables.HasElement( pWearable ) )
 			continue;
 
-		STFNetworkedCosmetic &cosmetic = m_NetworkedCosmetics[ m_NetworkedCosmetics.AddToTail() ];
-		cosmetic.SetItem( *pWearable->GetAttributeContainer()->GetItem() );
-
-		// Serials only need to differ from the other cosmetics a client may still have
-		m_iLastNetworkedCosmeticSerial = ( m_iLastNetworkedCosmeticSerial % 0xFFFF ) + 1;
-		cosmetic.m_iSerial = m_iLastNetworkedCosmeticSerial;
+		SetItem( m_NetworkedCosmetics[ m_NetworkedCosmetics.AddToTail() ], *pWearable->GetAttributeContainer()->GetItem() );
 		m_hNetworkedCosmeticWearables.AddToTail( pWearable );
-		bChanged = true;
 	}
 
 	// Copy the state clients draw with
@@ -5266,6 +5288,13 @@ void CTFPlayer::UpdateNetworkedCosmetics( void )
 	{
 		CTFWearable *pWearable = m_hNetworkedCosmeticWearables[ i ];
 		STFNetworkedCosmetic &cosmetic = m_NetworkedCosmetics[ i ];
+
+		// Clients only read the item when creating a cosmetic, so a changed item gets a new serial
+		const CEconItemView &item = *pWearable->GetAttributeContainer()->GetItem();
+		if ( !cosmetic.IsItem( item ) )
+		{
+			SetItem( cosmetic, item );
+		}
 
 		auto Update = [ &bChanged ]( auto &networkVar, auto value )
 		{

@@ -877,6 +877,14 @@ void CTFWearable::UpdateNetworkedCosmetic( const STFNetworkedCosmetic &cosmetic 
 {
 	bool bVisibilityChanged = false;
 
+	// A wearer leaving view unlinks everything attached to it. Networked entities
+	// are linked again by their own updates, but nothing else does it for this one.
+	if ( !GetMoveParent() )
+	{
+		HierarchyUpdateMoveParent();
+		bVisibilityChanged = true;
+	}
+
 	if ( m_nWorldModelIndex != cosmetic.m_nModelIndex )
 	{
 		m_nWorldModelIndex = cosmetic.m_nModelIndex;
@@ -916,6 +924,7 @@ void CTFWearable::UpdateNetworkedCosmetic( const STFNetworkedCosmetic &cosmetic 
 	if ( bVisibilityChanged )
 	{
 		UpdateVisibility();
+		CreateShadow();
 	}
 }
 

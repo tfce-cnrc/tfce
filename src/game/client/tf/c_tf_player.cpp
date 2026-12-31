@@ -3986,8 +3986,23 @@ void C_TFPlayer::SetDormant( bool bDormant )
 // 		m_rtSpottedInPVSTime = steamapicontext && steamapicontext->SteamUtils() ? steamapicontext->SteamUtils()->GetServerRealTime() : CRTime::RTime32TimeCur();
 // 	}
 
+	const bool bWasDormant = IsDormant();
+
 	// Deliberately skip base combat weapon
 	C_BaseEntity::SetDormant( bDormant );
+
+	// Cosmetics the client created aren't told when we leave view. They're shown
+	// again once our next update attaches them.
+	if ( bDormant && !bWasDormant )
+	{
+		for ( const CHandle< C_EconWearable > &hWearable : m_hClientWearables )
+		{
+			if ( C_EconWearable *pWearable = hWearable.Get() )
+			{
+				pWearable->UpdateVisibility();
+			}
+		}
+	}
 }
 
 //-----------------------------------------------------------------------------

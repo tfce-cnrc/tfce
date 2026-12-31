@@ -29,6 +29,7 @@ struct STFNetworkedCosmetic
 
 #ifdef GAME_DLL
 	void	SetItem( const CEconItemView &item );
+	bool	IsItem( const CEconItemView &item ) const;		// Is this what SetItem() would store?
 #else
 	void	BuildItem( CEconItemView &item ) const;
 #endif

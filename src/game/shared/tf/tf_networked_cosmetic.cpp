@@ -105,6 +105,33 @@ void STFNetworkedCosmetic::SetItem( const CEconItemView &item )
 		m_iAttributeValues.Set( i, (int)pAttribute->GetRawValue() );
 	}
 }
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+bool STFNetworkedCosmetic::IsItem( const CEconItemView &item ) const
+{
+	const CAttributeList *pAttributes = item.GetAttributeList();
+	if ( m_iItemDefIndex != item.GetItemDefIndex()
+		|| m_iItemLevel != (int)item.GetItemLevel()
+		|| m_iItemIDHigh != (int)( item.GetItemID() >> 32 )
+		|| m_iItemIDLow != (int)( item.GetItemID() & 0xFFFFFFFF )
+		|| m_iAccountID != (int)item.GetAccountID()
+		|| m_iItemTeam != item.GetTeamNumber()
+		|| m_nNumAttributes != Min( pAttributes->GetNumAttributes(), MAX_ATTRIBUTES_PER_ITEM ) )
+	{
+		return false;
+	}
+
+	for ( int i = 0; i < m_nNumAttributes; ++i )
+	{
+		const CEconItemAttribute *pAttribute = pAttributes->GetAttribute( i );
+		if ( m_iAttributeDefs[ i ] != pAttribute->GetAttribIndex() || m_iAttributeValues[ i ] != (int)pAttribute->GetRawValue() )
+			return false;
+	}
+
+	return true;
+}
 #else
 //-----------------------------------------------------------------------------
 // Purpose: Rebuilds the item as the server's wearable has it
