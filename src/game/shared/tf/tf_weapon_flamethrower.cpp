@@ -66,7 +66,7 @@ const float	tf_flamethrower_airblast_cone_angle = 35.0f;
 
 const float	tf_flamethrower_new_flame_fire_delay = 0.02f;
 const float	tf_flamethrower_damage_per_tick = 13.f;
-ConVar  tf_flamethrower_burstammo("tf_flamethrower_burstammo", "40", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "How much ammo does the air burst use per shot." );
+ConVar  tf_flamethrower_burstammo("tf_flamethrower_burstammo", "25", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "How much ammo does the air burst use per shot." );
 ConVar  tf_flamethrower_flametime("tf_flamethrower_flametime", "0.5", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Time to live of flame damage entities." );
 
 
@@ -140,7 +140,7 @@ constexpr float TF_FLAMETHROWER_MUZZLEPOS_UP			= -12.0f;
 constexpr float TF_FLAMETHROWER_AMMO_PER_SECOND_PRIMARY_ATTACK		= 14.0f;
 
 constexpr float TF_FLAMETHROWER_FLAME_COOLDOWN_TIME		= 0.2f;	// Time from the end of one flame burst to the start of the next
-constexpr float TF_FLAMETHROWER_AIRBLAST_REFIRE_TIME	= 1.1f;	// Time between airblasts
+constexpr float TF_FLAMETHROWER_AIRBLAST_REFIRE_TIME	= 0.9f;	// Time between airblasts
 constexpr float TF_FLAMETHROWER_AIRBLAST_TO_FIRE_TIME	= 0.7f;	// Time from an airblast to the next flame burst
 
 constexpr float TF_FLAMETHROWER_HITACCURACY_MED			= 40.0f;
