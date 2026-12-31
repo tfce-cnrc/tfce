@@ -30,7 +30,7 @@ constexpr auto TF_ROCKETLAUNCHER_RADIUS	= (160);			// Same, for rockets fired by
 constexpr auto TF_ROCKET_SPEED			= 1100.0f;
 constexpr auto TF_ROCKETLAUNCHER_DIRECT_HIT_MULT	= ( 1.2f );	// 1.2 damage to the opponent a launcher's rocket hits directly, per 1 base damage
 constexpr auto TF_ROCKETLAUNCHER_JUMP_FORCE_MULT	= TF_ROCKETLAUNCHER_DIRECT_HIT_MULT;	// Keeps rocket jumps as strong
-constexpr auto TF_FLARE_DET_RADIUS			= (110);			// Special version of the flare that can be detonated by the player
+constexpr auto TF_FLARE_DET_RADIUS			= (110);			// Detonator flares, if the launcher has no DamageRadius
 constexpr auto TF_FLARE_RADIUS_FOR_FJS		= (100.0f);
 constexpr auto TF_ROCKET_DESTROYABLE_TIMER	= (0.25);
 

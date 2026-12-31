@@ -334,16 +334,15 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 	AddSolidFlags( FSOLID_NOT_SOLID );
 	m_takedamage = DAMAGE_NO;
 
-	bool bDetonate = false;
+	// Detonator flares keep the behavior of the gun that fired them when reflected
+	auto *pOriginalFlareGun = dynamic_cast< CTFFlareGun* >( GetOriginalLauncher() );
+	const bool bDetonate = pOriginalFlareGun && pOriginalFlareGun->GetFlareGunType() == FLAREGUN_DETONATE;
+
 	bool bNoRandomCrit = false;
 	if ( pFlareGun )
 	{
 		switch ( pFlareGun->GetFlareGunType() )
 		{
-		case FLAREGUN_DETONATE:
-			bDetonate = true;
-			break;
-
 		case FLAREGUN_GRORDBORT:
 			bNoRandomCrit = true;
 			break;
@@ -362,7 +361,8 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 
 	if ( !m_bSpent )
 	{
-		CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, GetDamage(), GetDamageType(), TF_DMG_CUSTOM_BURNING_FLARE );
+		CBaseEntity *pWeapon = bDetonate ? GetOriginalLauncher() : m_hLauncher.Get();
+		CTakeDamageInfo info( this, pAttacker, pWeapon, vec3_origin, vecOrigin, GetDamage(), GetDamageType(), TF_DMG_CUSTOM_BURNING_FLARE );
 		pOther->TakeDamage( info );
 	}
 
@@ -392,6 +392,13 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 		CPVSFilter filter( vecOrigin );
 		EmitSound( filter, pOther->entindex(), "TFPlayer.FlareImpact" );
 
+		// Detonator flares explode on players too
+		if ( bDetonate )
+		{
+			Detonate( false );
+			return;
+		}
+
 		SendDeathNotice();
 		UTIL_Remove( this );
 	}
@@ -415,7 +422,7 @@ void CTFProjectile_Flare::Explode_Air( trace_t *pTrace, int bitsDamageType, bool
 	WeaponSound_t nSound = SPECIAL1;
 	if ( pAttacker )
 	{
-		auto *pFlareGun = dynamic_cast<CTFFlareGun*>( ToTFPlayer( pAttacker )->GetActiveWeapon() );
+		auto *pFlareGun = dynamic_cast<CTFFlareGun*>( GetOriginalLauncher() );
 		if ( pFlareGun )
 		{
 			CEconItemView *pItem = pFlareGun->GetAttributeContainer()->GetItem();
@@ -437,8 +444,11 @@ void CTFProjectile_Flare::Explode_Air( trace_t *pTrace, int bitsDamageType, bool
 			nSound = SPECIAL3;
 		}
 
-		CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, GetDamage(), bitsDamageType | DMG_HALF_FALLOFF, TF_DMG_CUSTOM_FLARE_EXPLOSION );
-		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, nullptr, TF_FLARE_RADIUS_FOR_FJS );
+		// A player hit directly has already taken the flare's damage
+		CBaseEntity *pDirectHitPlayer = ToTFPlayer( m_hEnemy.Get() );
+
+		CTakeDamageInfo info( this, pAttacker, GetOriginalLauncher(), vec3_origin, vecOrigin, GetDamage(), bitsDamageType | DMG_HALF_FALLOFF, TF_DMG_CUSTOM_FLARE_EXPLOSION );
+		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, pDirectHitPlayer, TF_FLARE_RADIUS_FOR_FJS );
 		TFGameRules()->RadiusDamage( radiusinfo );
 
 		if ( !bSelfOnly )
@@ -462,7 +472,7 @@ void CTFProjectile_Flare::Explode_Air( trace_t *pTrace, int bitsDamageType, bool
 void CTFProjectile_Flare::DestroyStickybombs( const Vector &vecOrigin, float flRadius, CBaseEntity *pAttacker )
 {
 	int iDestroyStickybombs = 0;
-	CALL_ATTRIB_HOOK_INT_ON_OTHER( m_hLauncher, iDestroyStickybombs, explosion_destroys_stickybombs );
+	CALL_ATTRIB_HOOK_INT_ON_OTHER( GetOriginalLauncher(), iDestroyStickybombs, explosion_destroys_stickybombs );
 	if ( !iDestroyStickybombs || !pAttacker )
 		return;
 
@@ -481,7 +491,7 @@ void CTFProjectile_Flare::DestroyStickybombs( const Vector &vecOrigin, float flR
 			continue;
 
 		// Blast fire damage breaks stickybombs, see CTFGrenadePipebombProjectile::OnTakeDamage
-		CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, 1.f, DMG_BLAST | DMG_IGNITE, TF_DMG_CUSTOM_FLARE_EXPLOSION );
+		CTakeDamageInfo info( this, pAttacker, GetOriginalLauncher(), vec3_origin, vecOrigin, 1.f, DMG_BLAST | DMG_IGNITE, TF_DMG_CUSTOM_FLARE_EXPLOSION );
 		pStickybomb->TakeDamage( info );
 	}
 }
@@ -507,8 +517,14 @@ void CTFProjectile_Flare::Detonate( bool bSelfOnly )
 //-----------------------------------------------------------------------------
 float CTFProjectile_Flare::GetRadius( void ) 
 { 
+	// Flares take their radius from the launcher's DamageRadius, if it sets one
 	float flRadius = TF_FLARE_DET_RADIUS;
-	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( m_hLauncher, flRadius, mult_explosion_radius );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
+	if ( pWeapon && pWeapon->GetTFWpnData().m_flDamageRadius > 0.0f )
+	{
+		flRadius = pWeapon->GetTFWpnData().m_flDamageRadius;
+	}
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( GetOriginalLauncher(), flRadius, mult_explosion_radius );
 	return flRadius; 
 }
 
