@@ -3213,8 +3213,6 @@
 				{
 					"scout"	"1"
 					"heavy"	"1"
-					"engineer"	"1"
-					"sniper"	"1"
 					"spy"	"1"
 				}
 				"equip_region"			"shirt"
@@ -3225,10 +3223,8 @@
 			"model_player_per_class"
 			{
 				"scout"		"models/workshop_partner/player/items/all_class/sd_shirt/sd_shirt_scout.mdl"
-				"sniper"	"models/workshop_partner/player/items/all_class/sd_shirt/sd_shirt_sniper.mdl"
 				"heavy"		"models/workshop_partner/player/items/all_class/sd_shirt/sd_shirt_heavy.mdl"
 				"spy"		"models/workshop_partner/player/items/all_class/sd_shirt/sd_shirt_spy.mdl"
-				"engineer"	"models/workshop_partner/player/items/all_class/sd_shirt/sd_shirt_engineer.mdl"
 			}
 			"visuals"
 			{
@@ -20493,9 +20489,7 @@
 			{
 				"usage"
 				{
-					"demoman"	"1"
 					"medic"	"1"
-					"spy"	"1"
 				}
 				"equip_region"	"hat"
 			}
@@ -22341,11 +22335,7 @@
 			{
 				"usage"
 				{
-					"scout"	"1"
-					"soldier"	"1"
-					"demoman"	"1"
 					"engineer"	"1"
-					"sniper"	"1"
 				}
 				"equip_region"	"feet"
 			}
@@ -22746,7 +22736,6 @@
 				"usage"
 				{
 					"pyro"	"1"
-					"sniper"	"1"
 				}
 				"equip_region"	"pyro_head_replacement"
 			}
@@ -23327,10 +23316,7 @@
 			{
 				"usage"
 				{
-					"soldier"	"1"
 					"pyro"	"1"
-					"medic"	"1"
-					"spy"	"1"
 				}
 				"equip_region"	"shirt"
 			}
@@ -23736,7 +23722,6 @@
 					"scout"	"1"
 					"soldier"	"1"
 					"demoman"	"1"
-					"heavy"	"1"
 					"engineer"	"1"
 					"medic"	"1"
 					"sniper"	"1"
@@ -23856,7 +23841,6 @@
 				"usage"
 				{
 					"scout"	"1"
-					"demoman"	"1"
 				}
 				"equip_region"	"feet"
 			}
@@ -24711,14 +24695,8 @@
 			{
 				"usage"
 				{
-					"scout"	"1"
 					"soldier"	"1"
-					"demoman"	"1"
 					"heavy"	"1"
-					"engineer"	"1"
-					"medic"	"1"
-					"sniper"	"1"
-					"spy"	"1"
 				}
 				"equip_region"		"glasses"
 			}
@@ -25481,9 +25459,7 @@
 			{
 				"usage"
 				{
-					"soldier"	"1"
 					"heavy"	"1"
-					"engineer"	"1"
 				}
 				"equip_region"		"beard"
 			}
@@ -26340,7 +26316,6 @@
 				"usage"
 				{
 					"soldier"	"1"
-					"sniper"	"1"
 				}
 				"equip_region"		"hat"
 			}
@@ -26564,25 +26539,6 @@
 			"static_attrs"
 			{
 				"counts as assister is some kind of pet this update is going to be awesome"	"1"
-			}
-			"mouse_pressed_sound"		"ui/item_hat_pickup.wav"
-		}
-		"30342"
-		{
-			"name"		"The Heavy Lifter"
-			"prefab"		"misc"
-			"item_type_name"		"#TF_Wearable_Apparel"
-			"item_name"		"#TF_sbox2014_heavy_gunshow"
-			"item_description"		"#TF_sbox2014_heavy_gunshow_Desc"
-			"image_inventory"		"backpack/workshop/player/items/heavy/sbox2014_heavy_gunshow/sbox2014_heavy_gunshow"
-			"model_player"		"models/workshop/player/items/heavy/sbox2014_heavy_gunshow/sbox2014_heavy_gunshow.mdl"
-			"item_data"
-			{
-				"usage"
-				{
-					"heavy"	"1"
-				}
-				"equip_region"		"shirt"
 			}
 			"mouse_pressed_sound"		"ui/item_hat_pickup.wav"
 		}
@@ -29469,14 +29425,12 @@
 			"model_player_per_class"
 			{
 				"scout"		"models/workshop/player/items/all_class/dec17_truckers_topper/dec17_truckers_topper_scout.mdl"
-				"engineer"		"models/workshop/player/items/all_class/dec17_truckers_topper/dec17_truckers_topper_engineer.mdl"
 			}
 			"item_data"
 			{
 				"usage"
 				{
 					"scout"	"1"
-					"engineer"	"1"
 				}
 				"equip_region"		"hat"
 			}
@@ -29591,7 +29545,6 @@
 			}
 			"model_player_per_class"
 			{
-				"sniper"		"models/workshop/player/items/all_class/spr18_head_hedge/spr18_head_hedge_sniper.mdl"
 				"soldier"		"models/workshop/player/items/all_class/spr18_head_hedge/spr18_head_hedge_soldier.mdl"
 			}
 			"item_data"
@@ -29599,7 +29552,6 @@
 				"usage"
 				{
 					"soldier"	"1"
-					"sniper"	"1"
 				}
 				"equip_region"		"hat"
 			}
@@ -31643,7 +31595,7 @@
 			{
 				"paintable"		"1"
 			}
-			"model_player"		"models/workshop/player/items/sniper/sum26_night_riders/sum26_night_riders.mdl"
+			"model_player"		"models/workshop/player/items/sniper/sum26_night_riders_style2/sum26_night_riders_style2.mdl"
 			"item_data"
 			{
 				"usage"
@@ -31651,26 +31603,6 @@
 					"sniper"	"1"
 				}
 				"equip_region"		"pants"
-			}
-			"visuals"
-			{
-				"styles"
-				{
-					"0"
-					{
-						"model_player"		"models/workshop/player/items/sniper/sum26_night_riders/sum26_night_riders.mdl"
-						"skin_red"		"0"
-						"skin_blu"		"1"
-						"name"		"#TF_sum26_night_riders_style1"
-					}
-					"1"
-					{
-						"model_player"		"models/workshop/player/items/sniper/sum26_night_riders_style2/sum26_night_riders_style2.mdl"
-						"skin_red"		"0"
-						"skin_blu"		"1"
-						"name"		"#TF_sum26_night_riders_style2"
-					}
-				}
 			}
 			"mouse_pressed_sound"		"ui/item_hat_pickup.wav"
 		}
