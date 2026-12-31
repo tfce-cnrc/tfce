@@ -17,6 +17,7 @@
 #include "econ_item_system.h"
 #include "iachievementmgr.h"
 #include "character_info_panel.h"
+#include "confirm_dialog.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
@@ -46,6 +47,115 @@ const char *g_szArmoryFilterStrings[ARMFILT_TOTAL] =
 
 	"",								// ARMFILT_NUM_IN_DROPDOWN
 	"Not Used",						// ARMFILT_CUSTOM
+};
+
+/// Longest "wiki_url" accepted in an item definition, including the terminator
+#define MAX_WIKI_URL_LENGTH		256
+
+/// How to treat an item definition's "wiki_url". Servers send their item
+/// definitions to clients, so the links can't be trusted blindly.
+enum class EWikiURLType
+{
+	Invalid,	///< Never opened
+	External,	///< Opened once the player has confirmed the address
+	Trusted,	///< Opened directly
+};
+
+/// Prefixes of links to open directly. They must include the slash after the
+/// host, or they'd match other hosts too.
+static const char *s_rgpszTrustedWikiURLs[] =
+{
+	"https://github.com/tfce-cnrc/tfce/wiki/",
+	"https://wiki.teamfortress.com/",
+};
+
+/// Decides whether an item definition's link may be opened
+static EWikiURLType ClassifyWikiURL( const char *pszURL )
+{
+	static const char s_szScheme[] = "https://";
+	const int nSchemeLength = sizeof( s_szScheme ) - 1;
+
+	if ( V_strlen( pszURL ) >= MAX_WIKI_URL_LENGTH || V_strnicmp( pszURL, s_szScheme, nSchemeLength ) )
+		return EWikiURLType::Invalid;
+
+	// Browsers strip or reinterpret these, so the address shown to the player
+	// might not be the one that's opened
+	for ( const char *pch = pszURL; *pch; pch++ )
+	{
+		if ( *pch <= ' ' || *pch > '~' || *pch == '\\' )
+			return EWikiURLType::Invalid;
+	}
+
+	// Don't allow credentials, which can pass for the host ("https://trusted.com@other.com/")
+	const char *pszHost = pszURL + nSchemeLength;
+	const int nHostLength = strcspn( pszHost, "/?#" );
+	if ( nHostLength == 0 || memchr( pszHost, '@', nHostLength ) )
+		return EWikiURLType::Invalid;
+
+	// Relative paths can lead out of the trusted ones
+	if ( V_strstr( pszURL, ".." ) || V_stristr( pszURL, "%2e" ) )
+		return EWikiURLType::External;
+
+	for ( const char *pszTrustedURL : s_rgpszTrustedWikiURLs )
+	{
+		if ( !V_strncmp( pszURL, pszTrustedURL, V_strlen( pszTrustedURL ) ) )
+			return EWikiURLType::Trusted;
+	}
+
+	return EWikiURLType::External;
+}
+
+/// Opens a page in the Steam overlay
+static void OpenWikiURL( const char *pszURL )
+{
+	if ( steamapicontext && steamapicontext->SteamFriends() )
+	{
+		steamapicontext->SteamFriends()->ActivateGameOverlayToWebPage( pszURL );
+	}
+}
+
+/// Asks the player before opening an external link. Keeps its own copy of the
+/// address, since the item schema can be replaced while it's open.
+class CWikiURLConfirmDialog : public CTFGenericConfirmDialog
+{
+	DECLARE_CLASS_SIMPLE( CWikiURLConfirmDialog, CTFGenericConfirmDialog );
+public:
+	CWikiURLConfirmDialog( const char *pszURL )
+		: BaseClass( "#TF_ItemWiki_External_Title", "#TF_ItemWiki_External_Text", "#TF_ItemWiki_External_Open", "#GameUI_CancelBold", &OnClosed, nullptr ),
+		m_strURL( pszURL )
+	{
+		SetContext( this );
+	}
+
+	void ShowURL( void )
+	{
+		// Labels only draw an ampersand if it's doubled
+		wchar_t wszURL[ MAX_WIKI_URL_LENGTH * 2 ];
+		int nLength = 0;
+		for ( const char *pch = m_strURL.Get(); *pch && nLength < ARRAYSIZE( wszURL ) - 2; pch++ )
+		{
+			if ( *pch == '&' )
+			{
+				wszURL[ nLength++ ] = L'&';
+			}
+			wszURL[ nLength++ ] = (wchar_t)*pch;
+		}
+		wszURL[ nLength ] = L'\0';
+
+		AddStringToken( "url", wszURL );
+		Show();
+	}
+
+private:
+	static void OnClosed( bool bConfirmed, void *pContext )
+	{
+		if ( bConfirmed )
+		{
+			OpenWikiURL( static_cast<CWikiURLConfirmDialog *>( pContext )->m_strURL.Get() );
+		}
+	}
+
+	CUtlString m_strURL;
 };
 
 //-----------------------------------------------------------------------------
@@ -381,15 +491,34 @@ void CArmoryPanel::OnCommand( const char *command )
 		{
 			if ( IsVisible() && m_SelectedItem.IsValid() )
 			{
-				// Determine which language we should use
-				char uilanguage[ 64 ];
-				uilanguage[0] = 0;
-				engine->GetUILanguage( uilanguage, sizeof( uilanguage ) );
-				ELanguage iLang = PchLanguageToELanguage( uilanguage );
+				const char *pszWikiURL = m_SelectedItem.GetStaticData()->GetDefinitionString( "wiki_url" );
+				const EWikiURLType eWikiURLType = ClassifyWikiURL( pszWikiURL );
+				if ( eWikiURLType == EWikiURLType::Trusted )
+				{
+					OpenWikiURL( pszWikiURL );
+				}
+				else if ( eWikiURLType == EWikiURLType::External )
+				{
+					auto *pDialog = vgui::SETUP_PANEL( new CWikiURLConfirmDialog( pszWikiURL ) );
+					pDialog->ShowURL();
+				}
+				else
+				{
+					if ( pszWikiURL[0] )
+					{
+						Warning( "Item definition %d has an invalid \"wiki_url\", so the TF2 Wiki is used instead.\n", m_SelectedItem.GetItemDefIndex() );
+					}
 
-				char szURL[512];
-				Q_snprintf( szURL, sizeof( szURL ), "https://wiki.teamfortress.com/scripts/itemredirect.php?id=%d&lang=%s", m_SelectedItem.GetItemDefIndex(), GetLanguageICUName( iLang ) );
-				steamapicontext->SteamFriends()->ActivateGameOverlayToWebPage( szURL );
+					// Determine which language we should use
+					char uilanguage[ 64 ];
+					uilanguage[0] = 0;
+					engine->GetUILanguage( uilanguage, sizeof( uilanguage ) );
+					ELanguage iLang = PchLanguageToELanguage( uilanguage );
+
+					char szURL[512];
+					Q_snprintf( szURL, sizeof( szURL ), "https://wiki.teamfortress.com/scripts/itemredirect.php?id=%d&lang=%s", m_SelectedItem.GetItemDefIndex(), GetLanguageICUName( iLang ) );
+					OpenWikiURL( szURL );
+				}
 
 				C_CTF_GameStats.Event_Catalog( IE_ARMORY_BROWSE_WIKI, nullptr, &m_SelectedItem );
 			}

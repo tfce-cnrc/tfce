@@ -3396,6 +3396,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bonesaw"
 			"item_name"	"#TF_Weapon_Bonesaw"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bonesaw"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -4136,6 +4137,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Pistol"
 			"item_name"	"#TF_Weapon_Pistol"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#pistol"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -4164,6 +4166,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Revolver"
 			"item_name"	"#TF_Weapon_Revolver"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#revolver"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -4371,6 +4374,7 @@
 			"item_class"	"tf_weapon_shotgun"
 			"item_type_name"	"#TF_Weapon_Shotgun"
 			"item_name"	"#TF_Weapon_Shotgun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#shotgun"
 			"item_data"
 			{
 				"attach_to_hands"	"1"
@@ -4450,6 +4454,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SMG"
 			"item_name"	"#TF_Weapon_SMG"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#smg"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5061,6 +5066,7 @@
 			"name"	"TF_WEAPON_PDA_ENGINEER_DESTROY"
 			"item_class"	"tf_weapon_pda_engineer_destroy"
 			"item_name"	"#TF_Weapon_PDA_Engineer_Destroyer"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#destruction-pda"
 			"item_type_name"	"#TF_Weapon_PDA_Engineer"
 			"item_type"	"weapon"
 			"item_data"
@@ -5094,6 +5100,7 @@
 			"name"	"TF_WEAPON_PDA_SPY"
 			"item_class"	"tf_weapon_pda_spy"
 			"item_name"	"#TF_Weapon_Disguise_Kit"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#disguise-kit"
 			"item_type_name"	"#TF_Weapon_Disguise_Kit_Type"
 			"item_type"	"weapon"
 			"item_data"
@@ -5163,6 +5170,7 @@
 		"736"
 		{
 			"name"	"Upgradeable TF_WEAPON_BUILDER_SPY"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sapper"
 			"prefab" "weapon_sapper weapon_script_tf_weapon_builder"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -5174,6 +5182,7 @@
 			"enabled"	"1"
 			"item_class"	"tf_weapon_pda_engineer_build"
 			"item_name"	"#TF_Weapon_PDA_Engineer_Builder"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#construction-pda"
 			"item_type_name"	"#TF_Weapon_PDA_Engineer"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -5208,6 +5217,7 @@
 			"prefab"	"halloween2013_spellbook weapon_script_tf_weapon_spellbook"
 			"item_type_name"	"#TF_Spellbook_Type"
 			"item_name"			"#TF_Spellbook_Basic"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#spellbook-magazine"
 			"item_description"	"#TF_SpellBook_Basic_Desc"
 			"image_inventory"	"backpack/props_halloween/hwn_spellbook_magazine"
 		}
@@ -5218,6 +5228,7 @@
 			"item_class"	"tf_weapon_grapplinghook"
 			"item_type_name"	"#TF_Weapon_GrapplingHook"
 			"item_name"	"#TF_Weapon_GrapplingHook"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#grappling-hook"
 			"item_description"	"#TF_Weapon_GrapplingHook_desc"
 			"item_type"	"action"
 			"item_data"
@@ -5262,6 +5273,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Medigun"
 			"item_name"	"#TF_Unique_Achievement_Medigun1"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#kritzkrieg"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5341,6 +5353,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SyringeGun"
 			"item_name"	"#TF_Unique_Achievement_Syringegun1"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#blutsauger"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5399,6 +5412,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bonesaw"
 			"item_name"	"#TF_Unique_Achievement_Bonesaw1"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#%C3%BCbersaw"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5442,6 +5456,7 @@
 		"38"
 		{
 			"name"	"The Axtinguisher"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#axtinguisher"
 			"prefab"	"weapon_axtinguisher weapon_script_tf_weapon_fireaxe"
 			"tags"
 			{
@@ -5487,6 +5502,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Flaregun"
 			"item_name"	"#TF_Unique_Achievement_Flaregun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#flare-gun"
 			"item_description"	"#TF_Unique_Achievement_Flaregun_desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -5543,6 +5559,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Flamethrower"
 			"item_name"	"#TF_Unique_Achievement_Flamethrower"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#backburner"
 			"item_data"
 			{
 				"item_logname"	"backburner"
@@ -5593,6 +5610,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Minigun"
 			"item_name"	"#TF_Unique_Achievement_Minigun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#natascha"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5637,6 +5655,7 @@
 		"42"
 		{
 			"name"	"The Sandvich"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sandvich"
 			"prefab"	"weapon_sandvich weapon_script_tf_weapon_lunchbox"
 		}
 		"43"
@@ -5651,6 +5670,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Gloves"
 			"item_name"	"#TF_Unique_Achievement_Fists"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#killing-gloves-of-boxing"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5710,6 +5730,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bat"
 			"item_name"	"#TF_Unique_Achievement_Bat"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sandman"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5760,6 +5781,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Scattergun"
 			"item_name"	"#TF_Unique_Achievement_Scattergun_Double"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#force-a-nature"
 			"item_description"	"#TF_Unique_Achievement_Scattergun_Double_desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -5846,6 +5868,7 @@
 			"prefab"	"weapon_scout_drink weapon_script_tf_weapon_lunchbox_drink"
 			"inspect_panel_dist" 			"20"
 			"item_name"	"#TF_Unique_Achievement_EnergyDrink"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bonk-atomic-punch"
 			"item_description" "#TF_EnergyDrink_Phase_Desc"
 			"image_inventory"	"backpack/weapons/c_models/c_energy_drink/c_energy_drink"
 			"model_player"	"models/weapons/c_models/c_energy_drink/c_energy_drink.mdl"
@@ -5853,6 +5876,7 @@
 		"56"
 		{
 			"name"	"The Huntsman"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#huntsman"
 			"prefab"	"weapon_huntsman weapon_script_tf_weapon_compound_bow"
 			"tags"
 			{
@@ -5876,6 +5900,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Shield"
 			"item_name"		"#TF_Unique_Backstab_Shield"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#razorback"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5904,6 +5929,7 @@
 		"58"
 		{
 			"name"	"Jarate"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#jarate"
 			"prefab"	"weapon_jarate weapon_script_tf_weapon_jar"
 		}
 		"59"
@@ -5914,6 +5940,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Watch"
 			"item_name"	"#TF_Unique_Achievement_FeignWatch"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#dead-ringer"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5943,6 +5970,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Watch"
 			"item_name"	"#TF_Unique_Achievement_CloakWatch"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#cloak-and-dagger"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -5971,6 +5999,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Revolver"
 			"item_name"	"#TF_Unique_Achievement_Revolver"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#ambassador"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6040,6 +6069,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RocketLauncher"
 			"item_name"	"#TF_Unique_Achievement_RocketLauncher"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#direct-hit"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6083,6 +6113,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Pickaxe"
 			"item_name"	"#TF_Unique_Achievement_Pickaxe"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#equalizer"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6129,6 +6160,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Battle_Banner"
 			"item_name"	"#TF_Unique_Achievement_SoldierBuff"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#buff-banner"
 			"item_description"	"#TF_Unique_Achievement_SoldierBuff_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -6176,6 +6208,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_PipebombLauncher"
 			"item_name"	"#TF_Unique_Achievement_StickyLauncher"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#scottish-resistance"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6219,6 +6252,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Shield"
 			"item_name"		"#TF_Unique_Achievement_Shield"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#chargin-targe"
 			"item_description"	"#TF_Unique_Achievement_Shield_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -6249,6 +6283,7 @@
 		"132"
 		{
 			"name"	"The Eyelander"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#eyelander"
 			"prefab"	"weapon_eyelander weapon_script_tf_weapon_sword"
 			"static_attrs"
 			{
@@ -6300,6 +6335,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Boots"
 			"item_name"		"#TF_Unique_Blast_Boots"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#gunboats"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6323,6 +6359,7 @@
 		"140"
 		{
 			"name"	"The Wrangler"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#wrangler"
 			"prefab"	"weapon_wrangler weapon_script_tf_weapon_laser_pointer"
 			"tags"
 			{
@@ -6348,6 +6385,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Shotgun"
 			"item_name"	"#TF_Unique_Sentry_Shotgun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#frontier-justice"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6403,6 +6441,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Robot_Arm"
 			"item_name"	"#TF_Unique_Robot_Arm"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#gunslinger"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6455,6 +6494,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SledgeHammer"
 			"item_name"	"#TF_Unique_SledgeHammer"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#homewrecker"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6501,6 +6541,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_MakeshiftClub"
 			"item_name"	"#TF_Unique_Makeshiftclub"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#pain-train"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6561,6 +6602,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Wrench"
 			"item_name"	"#TF_Unique_Combat_Wrench"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#southern-hospitality"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6608,6 +6650,7 @@
 			"name"	"The Dalokohs Bar"
 			"prefab"	"weapon_lunchbox weapon_script_tf_weapon_lunchbox"
 			"item_name"	"#TF_Unique_Lunchbox_Chocolate"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#dalokohs-bar"
 			"item_description" "#TF_Lunchbox_Chocolate_desc"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_chocolate/c_chocolate"
 			"model_player"	"models/workshop/weapons/c_models/c_chocolate/c_chocolate.mdl"
@@ -6673,6 +6716,7 @@
 			"name"	"Crit-a-Cola"
 			"prefab"	"weapon_scout_drink weapon_script_tf_weapon_lunchbox_drink"
 			"item_name"	"#TF_Unique_EnergyDrink_CritCola"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#crit-a-cola"
 			"item_description"	"#TF_Unique_EnergyDrink_CritCola_Desc"
 			"image_inventory"	"backpack/weapons/c_models/c_energy_drink/c_critcola"
 			"inspect_panel_dist" 			"20"
@@ -6700,6 +6744,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Wrench"
 			"item_name"	"#TF_Unique_Golden_Wrench"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#golden-wrench"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6736,6 +6781,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Club"
 			"item_name"	"#TF_Unique_TribalmanKukri"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#tribalmans-shiv"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -6775,6 +6821,7 @@
 			"prefab"	"weapon_sword paintkit_base weapon_script_tf_weapon_sword"
 			"item_type_name"	"#TF_Weapon_Axe"
 			"item_name"	"#TF_Unique_BattleAxe"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#scotsmans-skullcutter"
 			"item_description"		"#TF_Unique_BattleAxe_desc"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_battleaxe/c_battleaxe"
 			"image_inventory_size_h"		"96"
@@ -6830,6 +6877,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bonesaw"
 			"item_name"	"#TF_Unique_BattleSaw"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#vita-saw"
 			"item_description" "#TF_Unique_BattleSaw_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -6881,6 +6929,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_Bat"
 			"item_name"	"#TF_Weapon_Bat"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bat"
 			"item_data"
 			{
 				"attach_to_hands"	"1"
@@ -6908,6 +6957,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_Bottle"
 			"item_name"	"#TF_Weapon_Bottle"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bottle"
 			"item_data"
 			{
 				"attach_to_hands" "1"
@@ -6929,6 +6979,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_FireAxe"
 			"item_name"	"#TF_Weapon_FireAxe"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fire-axe"
 			"item_data"
 			{
 				"attach_to_hands"	"1"
@@ -6961,6 +7012,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_Club"
 			"item_name"	"#TF_Weapon_Club"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#kukri"
 			"item_data"
 			{
 				"attach_to_hands"	"1"
@@ -6989,6 +7041,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_Knife"
 			"item_name"	"#TF_Weapon_Knife"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#knife"
 			"image_inventory"	"backpack/weapons/w_models/w_knife"
 			"model_player"	"models/weapons/c_models/c_knife/c_knife.mdl"
 			"tags"
@@ -7043,6 +7096,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_Fists"
 			"item_name"	"#TF_Weapon_Fists"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fists"
 			"item_data"
 			{
 				"attach_to_hands" "1"
@@ -7089,6 +7143,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_Shovel"
 			"item_name"	"#TF_Weapon_Shovel"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#shovel"
 			"item_data"
 			{
 				"attach_to_hands"	"1"
@@ -7116,6 +7171,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_Wrench"
 			"item_name"	"#TF_Weapon_Wrench"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#wrench"
 			"item_data"
 			{
 				"attach_to_hands"	"1"
@@ -7199,6 +7255,7 @@
 		"200"
 		{
 			"name"	"Upgradeable TF_WEAPON_SCATTERGUN"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#scattergun"
 			"prefab"	"weapon_scattergun paintkit_base weapon_script_tf_weapon_scattergun"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -7236,6 +7293,7 @@
 		"201"
 		{
 			"name"	"Upgradeable TF_WEAPON_SNIPERRIFLE"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sniper-rifle"
 			"prefab"	"weapon_sniperrifle paintkit_base weapon_script_tf_weapon_sniperrifle"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -7275,6 +7333,7 @@
 		"202"
 		{
 			"name"	"Upgradeable TF_WEAPON_MINIGUN"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#minigun"
 			"prefab"	"weapon_minigun paintkit_base weapon_script_tf_weapon_minigun"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -7355,6 +7414,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_SyringeGun"
 			"item_name"	"#TF_Weapon_SyringeGun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#syringe-gun"
 			"item_data"
 			{
 				"attach_to_hands"	"1"
@@ -7366,6 +7426,7 @@
 		"205"
 		{
 			"name"	"Upgradeable TF_WEAPON_ROCKETLAUNCHER"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#rocket-launcher"
 			"prefab"	"weapon_rocketlauncher paintkit_base weapon_script_tf_weapon_rocketlauncher"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -7405,6 +7466,7 @@
 		"206"
 		{
 			"name"	"Upgradeable TF_WEAPON_GRENADELAUNCHER"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#grenade-launcher"
 			"prefab"	"weapon_grenade_launcher paintkit_base weapon_script_tf_weapon_grenadelauncher"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -7442,6 +7504,7 @@
 		"207"
 		{
 			"name"	"Upgradeable TF_WEAPON_PIPEBOMBLAUNCHER"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#stickybomb-launcher"
 			"prefab"	"weapon_stickybomb_launcher paintkit_base weapon_script_tf_weapon_pipebomblauncher"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -7481,6 +7544,7 @@
 		"208"
 		{
 			"name"	"Upgradeable TF_WEAPON_FLAMETHROWER"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#flame-thrower"
 			"prefab"	"weapon_flamethrower paintkit_base weapon_script_tf_weapon_flamethrower"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -7575,6 +7639,7 @@
 		"211"
 		{
 			"name"	"Upgradeable TF_WEAPON_MEDIGUN"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#medi-gun"
 			"prefab"	"weapon_medigun paintkit_base weapon_script_tf_weapon_medigun"
 			"show_in_armory"	"1"
 			"armory_desc"	"stockitem"
@@ -7618,6 +7683,7 @@
 			"armory_desc"	"stockitem"
 			"item_type_name"	"#TF_Weapon_Watch"
 			"item_name"	"#TF_Weapon_Watch"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#invis-watch"
 			"item_data"
 			{
 				"anim_slot" "FORCE_NOT_USED"
@@ -7635,6 +7701,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SledgeHammer"
 			"item_name"	"#TF_ThePowerjack"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#powerjack"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -7682,6 +7749,7 @@
 			"enabled"	"1"
 			"show_in_armory"	"1"
 			"item_name"	"#TF_TheDegreaser"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#degreaser"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_degreaser/c_degreaser"
 			"model_player"	"models/workshop/weapons/c_models/c_degreaser/c_degreaser.mdl"
 			"inspect_panel_dist" "91"
@@ -7750,6 +7818,7 @@
 			"item_type_name"	"#TF_Weapon_Peppergun"
 			"item_description"	"#TF_TheShortstop_Desc"
 			"item_name"	"#TF_TheShortstop"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#shortstop"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -7828,6 +7897,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Fish"
 			"item_name"	"#TF_TheHolyMackerel"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bat"
 			"item_description"	"#TF_TheHolyMackerel_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -7878,6 +7948,7 @@
 		"222"
 		{
 			"name"	"Mad Milk"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#mad-milk"
 			"prefab" "weapon_madmilk weapon_script_tf_weapon_jar_milk"
 			"item_data"
 			{
@@ -7910,6 +7981,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Revolver"
 			"item_name"	"#TF_LEtranger"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#l%C3%A9tranger"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -7955,6 +8027,7 @@
 				"can_be_festivized"		"1"
 			}
 			"item_name"	"#TF_EternalReward"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#your-eternal-reward"
 			"item_data"
 			{
 				"item_logname"	"eternal_reward"
@@ -7986,6 +8059,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Battle_Banner"
 			"item_name"	"#TF_TheBattalionsBackup"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#battalions-backup"
 			"item_description"	"#TF_TheBattalionsBackup_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -8031,6 +8105,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RocketLauncher"
 			"item_name"	"#TF_TheBlackBox"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#black-box"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8116,6 +8191,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SniperRifle"
 			"item_name"	"#TF_SydneySleeper"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sydney-sleeper"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8167,6 +8243,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Shield"
 			"item_name"		"#TF_DarwinsDangerShield"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#darwins-danger-shield"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8201,6 +8278,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Club"
 			"item_name"	"#TF_TheBushwacka"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bushwacka"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8249,6 +8327,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RocketLauncher"
 			"item_name"	"#TF_Weapon_RocketLauncher_Jump"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#rocket-jumper"
 			"item_description"	"#TF_Weapon_RocketLauncher_Jump_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -8287,6 +8366,7 @@
 		"239"
 		{
 			"name"	"Gloves of Running Urgently"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#gloves-of-running-urgently"
 			"prefab"	"weapon_gru weapon_script_tf_weapon_fists"
 			"tags"
 			{
@@ -8392,6 +8472,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#Tf_Weapon_Pipebomblauncher"
 			"item_name"	"#TF_Weapon_StickyBomb_Jump"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sticky-jumper"
 			"item_description"	"#TF_Weapon_StickyBomb_Jump_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -8437,6 +8518,7 @@
 			"prefab"	"weapon_eyelander weapon_script_tf_weapon_sword"
 			"item_type_name"	"#TF_Weapon_Axe"
 			"item_name"	"#TF_HalloweenBoss_Axe"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#eyelander"
 			"item_description"	"#TF_HalloweenBoss_Axe_Desc"
 			"image_inventory"	"backpack/weapons/c_models/c_headtaker/c_headtaker"
 			"model_player"	"models/weapons/c_models/c_headtaker/c_headtaker.mdl"
@@ -8487,6 +8569,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Watch"
 			"item_name"	"#TF_TTG_Watch"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#invis-watch"
 			"item_data"
 			{
 				"anim_slot"	"FORCE_NOT_USED"
@@ -8508,6 +8591,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Minigun"
 			"item_name"	"#TF_Iron_Curtain"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#minigun"
 			"item_data"
 			{
 				"item_logname"	"iron_curtain"
@@ -8537,6 +8621,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bonesaw"
 			"item_name"		"#TF_Amputator"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#amputator"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8586,6 +8671,7 @@
 			"item_class"	"tf_weapon_crossbow"
 			"item_type_name"	"#TF_Weapon_Crossbow"
 			"item_name"	"#TF_CrusadersCrossbow"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#crusaders-crossbow"
 			"item_description"	"#TF_CrusadersCrossbow_desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -8640,6 +8726,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_StickBomb"
 			"item_name"	"#TF_UllapoolCaber"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#ullapool-caber"
 			"item_description"	"#TF_UllapoolCaber_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -8683,6 +8770,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
 			"item_name"		"#TF_LochNLoad"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#loch-n-load"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8745,6 +8833,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Gloves"
 			"item_name"	"#TF_WarriorsSpirit"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#warriors-spirit"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8788,6 +8877,7 @@
 			"name"	"The Buffalo Steak Sandvich"
 			"prefab"	"weapon_lunchbox weapon_script_tf_weapon_lunchbox"
 			"item_name"	"#TF_BuffaloSteak"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#buffalo-steak-sandvich"
 			"item_description"	"#TF_BuffaloSteak_Desc"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_buffalo_steak/c_buffalo_steak"
 			"model_player"	"models/workshop/weapons/c_models/c_buffalo_steak/c_buffalo_steak.mdl"
@@ -8819,6 +8909,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Minigun"
 			"item_name"	"#TF_GatlingGun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#brass-beast"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8876,6 +8967,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bat"
 			"item_name"	"#TF_CandyCane"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#candy-cane"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8935,6 +9027,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bat"
 			"item_name"	"#TF_BostonBasher"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#boston-basher"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -8978,6 +9071,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_GardenRake"
 			"item_name"	"#TF_BackScratcher"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#back-scratcher"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -9020,6 +9114,7 @@
 			"name"	"The Claidheamohmor"
 			"prefab"	"weapon_sword paintkit_base weapon_script_tf_weapon_sword"
 			"item_name"	"#TF_Claidheamohmor"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#claidheamh-m%C3%B2r"
 			"item_description"	"#TF_Claidheamohmor_Desc"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_claidheamohmor/c_claidheamohmor"
 			"model_player"	"models/workshop/weapons/c_models/c_claidheamohmor/c_claidheamohmor.mdl"
@@ -9074,6 +9169,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Wrench"
 			"item_name"	"#TF_Jag"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#jag"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -9126,6 +9222,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Gloves"
 			"item_name"	"#TF_FistsOfSteel"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fists-of-steel"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -9190,6 +9287,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RiftFireMace"
 			"item_name"	"#TF_Unique_RiftFireMace"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sun-on-a-stick"
 			"item_description"	"#TF_RiftFireMace_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -9239,6 +9337,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Flaregun"
 			"item_name"		"#TF_Weapon_Flaregun_Detonator"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#detonator"
 			"item_description"	"#TF_Weapon_Flaregun_Detonator_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -9302,6 +9401,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SoldierSashimono"
 			"item_name"	"#TF_SoldierSashimono"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#concheror"
 			"item_description"	"#TF_SoldierSashimono_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -9353,6 +9453,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Gunbai"
 			"item_name"	"#TF_Gunbai"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fan-owar"
 			"item_description"	"#TF_Gunbai_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -9397,6 +9498,7 @@
 				"can_be_festivized"		"1"
 			}
 			"item_name"	"#TF_Kunai"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#connivers-kunai"
 			"item_description"	"#TF_Kunai_Desc"
 			"item_data"
 			{
@@ -9433,6 +9535,7 @@
 			"item_class"	"tf_weapon_katana"
 			"item_type_name"	"#TF_Weapon_SoldierKatana"
 			"item_name"	"#TF_SoldierKatana"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#half-zatoichi"
 			"item_description"	"#TF_SoldierKatana_Desc"
 			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_shogun_katana/c_shogun_katana"
 			"item_data"
@@ -9473,6 +9576,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Club"
 			"item_name"	"#TF_Shahanshah"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#shahanshah"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -9518,6 +9622,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SniperRifle"
 			"item_name"	"#TF_BazaarBargain"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bazaar-bargain"
 			"item_description"	"#TF_BazaarBargain_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -9561,6 +9666,7 @@
 			"name"	"The Persian Persuader"
 			"prefab"	"weapon_sword paintkit_base weapon_script_tf_weapon_sword"
 			"item_name"	"#TF_PersianPersuader"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#persian-persuader"
 			"item_description"	"#TF_PersianPersuader_Desc"
 			"image_inventory" "backpack/workshop/weapons/c_models/c_demo_sultan_sword/c_demo_sultan_sword"
 			"model_player"	"models/workshop/weapons/c_models/c_demo_sultan_sword/c_demo_sultan_sword.mdl"
@@ -9618,6 +9724,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Boots"
 			"item_name"		"#TF_Ali_Babas_Wee_Booties"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#ali-babas-wee-booties"
 			"image_inventory"	"backpack/workshop/player/items/demo/demo_booties/demo_booties"
 			"model_player"		"models/workshop/player/items/demo/demo_booties/demo_booties.mdl"
 		}
@@ -9628,6 +9735,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Shield"
 			"item_name"		"#TF_SplendidScreen"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#splendid-screen"
 			"item_description"	"#TF_SplendidScreen_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -9696,6 +9804,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Medigun_Prototype"
 			"item_name"		"#TF_Unique_MediGun_QuickFix"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#quick-fix"
 			"item_description"	"#TF_Unique_MediGun_QuickFix_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -9769,6 +9878,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SyringeGun_Prototype"
 			"item_name"		"#TF_Overdose"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#overdose"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -9843,6 +9953,7 @@
 			"item_type_name"	"#TF_Weapon_Bust"
 			"item_description"	"#TF_SolemnVow_Desc"
 			"item_name"	"#TF_SolemnVow"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#solemn-vow"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -9890,6 +10001,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RocketLauncher"
 			"item_name"	"#TF_LibertyLauncher"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#liberty-launcher"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -9934,6 +10046,7 @@
 			"item_class"	"tf_weapon_shotgun"
 			"item_type_name"	"#TF_Weapon_Shotgun"
 			"item_name"	"#TF_ReserveShooter"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#reserve-shooter"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -9991,6 +10104,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Shovel"
 			"item_name"	"#TF_MarketGardener"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#market-gardener"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10037,6 +10151,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Award"
 			"item_name"	"#TF_Saxxy"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#saxxy"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10091,6 +10206,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Minigun"
 			"item_name"	"#TF_Tomislav"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#tomislav"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10162,6 +10278,7 @@
 			"item_class"	"tf_weapon_shotgun"
 			"item_type_name"	"#TF_Weapon_Shotgun"
 			"item_name"	"#TF_RussianRiot"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#family-business"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10215,6 +10332,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Gloves"
 			"item_name"	"#TF_EvictionNotice"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#eviction-notice"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10265,6 +10383,7 @@
 			"prefab"	"weapon_lunchbox weapon_script_tf_weapon_lunchbox"
 			"item_type_name"	"#TF_SpaceChem_Fishcake_Type"
 			"item_name"	"#TF_SpaceChem_Fishcake"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fishcake"
 			"item_description"	"#TF_SpaceChem_Fishcake_Desc"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_fishcake/c_fishcake"
 			"model_player"	"models/workshop/weapons/c_models/c_fishcake/c_fishcake.mdl"
@@ -10299,6 +10418,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_FocusedWaveProjector"
 			"item_name"	"#TF_CowMangler"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#cow-mangler-5000"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10353,6 +10473,7 @@
 			"item_type_name"	"#TF_Weapon_IndivisibleParticleSmasher"
 			"item_description"	"#TF_RighteousBison_Desc"
 			"item_name"	"#TF_RighteousBison"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#righteous-bison"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10407,6 +10528,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Boots"
 			"item_name"		"#TF_Mantreads"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#mantreads"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10442,6 +10564,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Riding_Crop"
 			"item_name"	"#TF_DisciplinaryAction"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#disciplinary-action"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10494,6 +10617,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Scattergun"
 			"item_name"	"#TF_SodaPopper"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#soda-popper"
 			"item_description"	"#TF_SodaPopper_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -10575,6 +10699,7 @@
 			"item_class"	"tf_weapon_handgun_scout_secondary"
 			"item_type_name"	"#TF_Weapon_Pistol"
 			"item_name"	"#TF_Winger"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#winger"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10634,6 +10759,7 @@
 			"item_type_name"	"#TF_Weapon_Bat"
 			"show_in_armory"	"1"
 			"item_name"	"#TF_Atomizer"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#atomizer"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10678,6 +10804,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Sword"
 			"item_name"	"#TF_ScoutSword"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#boston-basher"
 			"item_description"	"#TF_ScoutSword_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -10732,6 +10859,7 @@
 			}
 			"show_in_armory"	"1"
 			"item_name"	"#TF_Mailbox"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#axtinguisher"
 			"item_type_name"	"#TF_Weapon_Mailbox"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_mailbox/c_mailbox"
 			"model_player"	"models/workshop/weapons/c_models/c_mailbox/c_mailbox.mdl"
@@ -10770,6 +10898,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Revolver"
 			"item_name"	"#TF_Enforcer"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#enforcer"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -10816,6 +10945,7 @@
 				"can_be_festivized"		"1"
 			}
 			"item_name"	"#TF_BigEarner"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#big-earner"
 			"item_data"
 			{
 				"item_logname"	"big_earner"
@@ -10857,6 +10987,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SledgeHammer"
 			"item_name"	"#TF_RFAHammer"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#homewrecker"
 			"item_description"	"#TF_RFAHammer_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -10971,6 +11102,7 @@
 			}
 			"item_type_name"	"#TF_Weapon_GolfClub"
 			"item_name"	"#TF_NineIron"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#eyelander"
 			"item_description"	"#TF_NineIron_Desc"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_golfclub/c_golfclub"
 			"model_player"	"models/workshop/weapons/c_models/c_golfclub/c_golfclub.mdl"
@@ -11013,6 +11145,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RocketLauncher"
 			"item_name"	"#TF_TheOriginal"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#original"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -11087,6 +11220,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Revolver"
 			"item_name"	"#TF_DEX_Revolver"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#diamondback"
 			"item_description"	"#TF_DEX_Revolver_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11130,6 +11264,7 @@
 			"prefab"	"weapon_machina weapon_script_tf_weapon_sniperrifle"
 			"show_in_armory"	"1"
 			"item_name"	"#TF_DEX_Rifle"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#machina"
 			"item_description"	"#TF_DEX_Rifle_Desc"
 			"tags"
 			{
@@ -11164,6 +11299,7 @@
 			}
 			"item_type_name"	"#TF_Weapon_Shotgun"
 			"item_name"	"#TF_DEX_Shotgun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#widowmaker"
 			"item_description"	"#TF_DEX_Shotgun_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11220,6 +11356,7 @@
 			"item_class"	"tf_weapon_mechanical_arm"
 			"item_type_name"	"#TF_Weapon_Robot_Arm"
 			"item_name"	"#TF_DEX_Pistol"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#short-circuit"
 			"item_description"	"#TF_DEX_Pistol_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11281,6 +11418,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Severed_Arm"
 			"item_name"	"#TF_UnarmedCombat"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bat"
 			"item_description"	"#TF_UnarmedCombat_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11352,6 +11490,7 @@
 				"can_be_festivized"		"1"
 			}
 			"item_name"	"#TF_VoodooPin"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#your-eternal-reward"
 			"inspect_panel_dist" 		"35"
 			"item_data"
 			{
@@ -11387,6 +11526,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Fists"
 			"item_name"	"#TF_Apocofists"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fists"
 			"item_description"	"#TF_Apocofists_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11443,6 +11583,7 @@
 			"item_class"	"tf_weapon_drg_pomson"
 			"item_type_name"	"#TF_Weapon_IndivisibleParticleSmasher"
 			"item_name"	"#TF_Pomson"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#pomson-6000"
 			"item_description"	"#TF_Pomson_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11515,6 +11656,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Wrench"
 			"item_name"	"#TF_Wrenchmotron"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#eureka-effect"
 			"item_description"	"#TF_Wrenchmotron_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11573,6 +11715,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_FireAxe"
 			"item_name"	"#TF_ThirdDegree"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#third-degree"
 			"item_description"	"#TF_ThirdDegree_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11622,6 +11765,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Flamethrower"
 			"item_name"	"#TF_Phlogistinator"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#phlogistinator"
 			"item_description"	"#TF_Phlogistinator_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11682,6 +11826,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_IndivisibleParticleSmasher"
 			"item_name"	"#TF_ManMelter"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#manmelter"
 			"item_description"	"#TF_ManMelter_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11740,6 +11885,7 @@
 			"prefab"	"weapon_demoman_boots"
 			"show_in_armory"	"1"
 			"item_name"		"#TF_Bootlegger"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#ali-babas-wee-booties"
 			"item_description"	"#TF_Bootlegger_Desc"
 			"image_inventory"	"backpack/workshop/player/items/demo/pegleg/pegleg"
 			"model_player"		"models/workshop/player/items/demo/pegleg/pegleg.mdl"
@@ -11756,6 +11902,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bottle"
 			"item_name"	"#TF_ScottishHandshake"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bottle"
 			"item_description"	"#TF_ScottishHandshake_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11800,6 +11947,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Knife"
 			"item_name"	"#TF_SharpDresser"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#knife"
 			"item_description"	"#TF_SharpDresser_Desc"
 			"item_data"
 			{
@@ -11853,6 +12001,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Backpack"
 			"item_name"	"#TF_CozyCamper"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#cozy-camper"
 			"item_description"	"#TF_CozyCamper_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11888,6 +12037,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Bat"
 			"item_name"	"#TF_BallBuster"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#wrap-assassin"
 			"item_description"	"#TF_BallBuster_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -11964,6 +12114,7 @@
 				"can_be_festivized"		"1"
 			}
 			"item_name"	"#TF_SpyCicle"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#spy-cicle"
 			"item_description"	"#TF_SpyCicle_Desc"
 			"item_data"
 			{
@@ -12012,6 +12163,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Fists"
 			"item_name"			"#TF_MasculineMittens"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#holiday-punch"
 			"item_description"	"#TF_MasculineMittens_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -12069,6 +12221,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Knife"
 			"item_name"			"#TF_BlackRose"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#knife"
 			"item_description"	"#TF_BlackRose_Desc"
 			"item_data"
 			{
@@ -12123,6 +12276,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RocketLauncher"
 			"item_name"			"#TF_DS_DumpsterDevice"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#beggars-bazooka"
 			"item_description"	"#TF_DS_DumpsterDevice_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -12173,6 +12327,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#tf_weapon_fireaxe"
 			"item_name"	"#TF_Lollichop"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fire-axe"
 			"item_description"	"#TF_Lollichop_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -12206,6 +12361,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Flaregun"
 			"item_name"	"#TF_ScorchShot"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#scorch-shot"
 			"item_description"	"#TF_ScorchShot_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -12265,6 +12421,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Flamethrower"
 			"item_name"	"#TF_Rainblower"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#flame-thrower"
 			"item_description"	"#TF_Rainblower_Desc"
 			"item_data"
 			{
@@ -12306,6 +12463,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SMG"
 			"item_name"	"#TF_Pro_SMG"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#cleaners-carbine"
 			"item_description"	"#TF_Pro_SMG_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -12356,6 +12514,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SniperRifle"
 			"item_name"	"#TF_Pro_SniperRifle"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#hitmans-heatmaker"
 			"item_description"	"#TF_Pro_SniperRifle_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -12409,6 +12568,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Scattergun"
 			"item_name"	"#TF_Weapon_PEP_Scattergun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#baby-faces-blaster"
 			"item_description"	"#TF_Weapon_PEP_Scattergun_Desc"
 			"item_data"
 			{
@@ -12446,6 +12606,7 @@
 			"item_class"	"tf_weapon_handgun_scout_secondary"
 			"item_type_name"	"#TF_Weapon_Pistol"
 			"item_name"	"#TF_Weapon_PEP_Pistol"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#pretty-boys-pocket-pistol"
 			"item_description"	"#TF_Weapon_PEP_Pistol_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -12489,6 +12650,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Pickaxe"
 			"item_name"	"#TF_Unique_Pickaxe_EscapePlan"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#escape-plan"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -12536,6 +12698,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Spy_Sapper"
 			"item_name"	"#TF_SD_Sapper"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#red-tape-recorder"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -12583,6 +12746,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Minigun"
 			"item_name"	"#TF_SD_Minigun"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#huo-long-heater"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -12633,6 +12797,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Cleaver"
 			"item_name"	"#TF_SD_Cleaver"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#flying-guillotine"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -12699,6 +12864,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Sign"
 			"item_name"	"#TF_SD_Sign"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#neon-annihilator"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -12757,6 +12923,7 @@
 				"can_be_festivized"		"1"
 			}
 			"item_name"	"#TF_CSGO_AWP"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sniper-rifle"
 			"item_description"	"#TF_CSGO_AWP_Desc"
 			"image_inventory"	"backpack/weapons/c_models/c_csgo_awp/c_csgo_awp"
 			"model_player"	"models/weapons/c_models/c_csgo_awp/c_csgo_awp.mdl"
@@ -12784,6 +12951,7 @@
 			"name"	"The Robo-Sandvich"
 			"prefab"	"weapon_lunchbox weapon_script_tf_weapon_lunchbox"
 			"item_name"	"#TF_Robot_Sandvich"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sandvich"
 			"item_description"	"#TF_Robot_Sandvich_Desc"
 			"image_inventory"	"backpack/weapons/c_models/c_sandwich/c_robo_sandwich"
 			"model_player"	"models/weapons/c_models/c_sandwich/c_robo_sandwich.mdl"
@@ -12870,6 +13038,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Spy_Sapper"
 			"item_name"	"#TF_Weapon_Ap_Sap"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sapper"
 			"item_description"	"#TF_Weapon_Ap_Sap_desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -12986,6 +13155,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Watch"
 			"item_name"	"#TF_HM_Watch"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#invis-watch"
 			"item_description"	"#TF_HM_Watch_Desc"
 			"item_data"
 			{
@@ -13046,6 +13216,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
 			"item_name"		"#TF_Weapon_Cannon"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#loose-cannon"
 			"item_description"		"#TF_Weapon_Cannon_desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -13103,6 +13274,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Shotgun"
 			"item_name"	"#TF_Weapon_Shotgun_Building_Rescue"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#rescue-ranger"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -13166,6 +13338,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Medigun_Resist"
 			"item_name"		"#TF_Unique_MediGun_Resist"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#vaccinator"
 			"item_description"	"#TF_Unique_MediGun_Resist_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -13300,6 +13473,7 @@
 			"prefab" "halloween2013_spellbook weapon_script_tf_weapon_spellbook"
 			"item_type_name"	"#TF_Spellbook_Type"
 			"item_name"	"#TF_FancySpellbook"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fancy-spellbook"
 			"item_description" "#TF_FancySpellbook_Desc"
 			"image_inventory"	"backpack/player/items/all_class/hwn_spellbook_complete"
 			"item_data"
@@ -13313,6 +13487,7 @@
 			"prefab"	"halloween2013_spellbook weapon_script_tf_weapon_spellbook"
 			"item_type_name"	"#TF_Spellbook_Type"
 			"item_name"	"#TF_Spellbook_Basic"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#spellbook-magazine"
 			"item_description"	"#TF_SpellBook_Basic_Desc"
 			"image_inventory"	"backpack/props_halloween/hwn_spellbook_magazine"
 		}
@@ -13328,6 +13503,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_GoldFryingPan"
 			"item_name"	"#TF_Gold_FryingPan"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#golden-frying-pan"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -13394,6 +13570,7 @@
 				"min_viewmodel_offset"		"10 -4 -10"				
 			}
 			"item_name"	"#TF_FortifiedCompound"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#huntsman"
 			"item_description"	"#TF_FortifiedCompound_Desc"
 			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_bow_thief/c_bow_thief"
 			"model_player"	"models/workshop_partner/weapons/c_models/c_bow_thief/c_bow_thief.mdl"
@@ -13421,6 +13598,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SniperRifle"
 			"item_name"	"#TF_ClassicSniperRifle"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#classic"
 			"item_description"	"#TF_ClassicSniperRifle_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -13467,6 +13645,7 @@
 			"show_in_armory"	"1"
 			"item_type_name" 	"#TF_Wearable_Shield"
 			"item_name"		"#TF_TideTurner"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#tide-turner"
 			"item_description"	"#TF_TideTurner_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -13503,6 +13682,7 @@
 			"prefab"	"weapon_gru weapon_script_tf_weapon_fists"
 			"item_class"	"tf_weapon_fists"
 			"item_name"			"#TF_Weapon_BreadBite"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#gloves-of-running-urgently"
 			"item_description"	"#TF_Weapon_BreadBite_Desc"
 			"item_data"
 			{
@@ -13547,6 +13727,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Parachute"
 			"item_name"	"#TF_Weapon_BaseJumper"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#base-jumper"
 			"item_description"	"#TF_Weapon_BaseJumper_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -13580,6 +13761,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Spy_Sapper"
 			"item_name"	"#TF_Weapon_SnackAttack"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#sapper"
 			"item_description"	"#TF_Weapon_SnackAttack_Desc"
 			"item_data"
 			{
@@ -13616,6 +13798,7 @@
 			"item_class"	"tf_weapon_scattergun"
 			"item_type_name"	"#TF_Weapon_Scattergun"
 			"item_name"			"#TF_Weapon_BackScatter"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#back-scatter"
 			"item_description"	"#TF_Weapon_BackScatter_Desc"
 			"tags"
 			{
@@ -13662,6 +13845,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RocketLauncher"
 			"item_name"	"#TF_Weapon_AirStrike"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#air-strike"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -13712,6 +13896,7 @@
 			"name"	"The Self-Aware Beauty Mark"
 			"prefab"	"weapon_jarate weapon_script_tf_weapon_jar"
 			"item_name"	"#TF_Weapon_SelfAwareBeautyMark"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#jarate"
 			"item_description"	"#TF_Weapon_SelfAwareBeautyMark_Desc"
 			"image_inventory"	"backpack/weapons/c_models/c_breadmonster/c_breadmonster"
 			"model_player"		"models/weapons/c_models/c_breadmonster/c_breadmonster.mdl"
@@ -13753,6 +13938,7 @@
 			"name"	"Mutated Milk"
 			"prefab"	"weapon_madmilk weapon_script_tf_weapon_jar_milk"
 			"item_name"	"#TF_Weapon_MutatedMilk"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#mad-milk"
 			"item_description"	"#TF_Weapon_MutatedMilk_Desc"
 			"image_inventory"	"backpack/weapons/c_models/c_breadmonster/c_breadmonster_milk"
 			"model_player"		"models/weapons/c_models/c_breadmonster/c_breadmonster_milk.mdl"
@@ -13915,6 +14101,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_PipebombLauncher"
 			"item_name" "#TF_Weapon_Sticky_Quickie"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#quickiebomb-launcher"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -13964,6 +14151,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
 			"item_name"		"#TF_Weapon_Iron_bomber"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#iron-bomber"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -14023,6 +14211,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Shotgun"
 			"item_name"	"#TF_Weapon_PanicAttack"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#panic-attack"
 			"item_type"	"weapon"
 			"item_data"
 			{
@@ -14082,6 +14271,7 @@
 			"item_type_name"	"#TF_Weapon_FireballLauncher"
 			"particle_suffix"	"dragons_fury"
 			"item_name"	"#TF_Weapon_DragonsFury"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#dragons-fury"
 			"item_description"	"#TF_Weapon_DragonsFury_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -14149,6 +14339,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_RocketPack"
 			"item_name"			"#TF_ThermalThruster"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#thermal-thruster"
 			"item_description"	"#TF_ThermalThruster_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -14215,6 +14406,7 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Jar_Gas"
 			"item_name"	"#TF_GasPasser"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#gas-passer"
 			"item_description"	"#TF_GasPasser_Explode_Desc"
 			"item_type"	"weapon"
 			"item_data"
@@ -14325,6 +14517,7 @@
 			"name"		"The Second Banana"
 			"prefab"		"weapon_sandvich weapon_script_tf_weapon_lunchbox"
 			"item_name"		"#TF_Unique_Lunchbox_Banana"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#second-banana"
 			"item_description"		"#TF_Lunchbox_Banana_desc"
 			"image_inventory"		"backpack/weapons/c_models/c_banana/c_banana"
 			"model_player"		"models/weapons/c_models/c_banana/c_banana.mdl"
@@ -17340,6 +17533,7 @@
 			"show_in_armory"		"1"
 			"item_type_name"		"#TF_Weapon_Flamethrower"
 			"item_name"		"#TF_NostromoNapalmer"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#flame-thrower"
 			"item_description"		"#TF_NostromoNapalmer_Desc"
 			"item_data"
 			{
@@ -17378,6 +17572,7 @@
 			"prefab"		"weapon_machina weapon_script_tf_weapon_sniperrifle"
 			"item_type_name"		"#TF_Weapon_SniperRifle"
 			"item_name"		"#TF_invasion_sniperrifle"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#machina"
 			"item_description"		"#TF_invasion_sniperrifle_Desc"
 			"image_inventory"		"backpack/workshop/weapons/c_models/c_invasion_sniperrifle/c_invasion_sniperrifle"
 			"model_player"		"models/workshop/weapons/c_models/c_invasion_sniperrifle/c_invasion_sniperrifle.mdl"
@@ -17464,6 +17659,7 @@
 			"name"		"Batsaber"
 			"prefab"		"weapon_bat weapon_script_tf_weapon_bat"
 			"item_name"		"#TF_invasion_bat"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#bat"
 			"item_description"		"#TF_invasion_bat_Desc"
 			"item_data"
 			{
@@ -17500,6 +17696,7 @@
 			"name"		"The Giger Counter"
 			"prefab"		"weapon_wrangler weapon_script_tf_weapon_laser_pointer"
 			"item_name"		"#TF_invasion_wrangler"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#wrangler"
 			"item_description"		"#TF_invasion_wrangler_Desc"
 			"item_data"
 			{
@@ -17587,6 +17784,7 @@
 			"prefab"	"halloween2013_spellbook weapon_script_tf_weapon_spellbook"		
 			"item_type_name"	"#TF_Spellbook_Type"
 			"item_name"	"#TF_Item_SecretDiary_FireProof"
+			"wiki_url"	"https://github.com/tfce-cnrc/tfce/wiki/Weapons#fireproof-secret-diary"
 			"item_type_name"	"#TF_Item_SecretDiary_Type"
 			"item_description"	"#TF_Item_SecretDiary_FireProof_Desc"
 			"image_inventory"	"backpack/crafting/diary_book"

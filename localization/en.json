@@ -187,5 +187,8 @@
     "TF_UpdateAvailable": "Update Available",
     "TF_UpdateAvailable_Title": "Update available",
     "TF_UpdateAvailable_URL": "Download the new version from:\n%url%",
-    "TF_UpdateAvailable_Browser": "Open in Browser"
+    "TF_UpdateAvailable_Browser": "Open in Browser",
+    "TF_ItemWiki_External_Title": "Open external link?",
+    "TF_ItemWiki_External_Text": "This item links to a page outside the official wikis:\n%url%\n\nOnly open it if you trust it, and never enter your Steam password there.",
+    "TF_ItemWiki_External_Open": "Open Link"
 }
