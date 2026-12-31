@@ -30,7 +30,7 @@ constexpr int SENTRYGUN_MAX_HEALTH	= 150;
 
 constexpr int SENTRYGUN_MINI_MAX_HEALTH	= 100;
 
-constexpr float SENTRY_MAX_RANGE = 1536.0f;
+constexpr float SENTRY_MAX_RANGE = 1280.0f;
 constexpr float SENTRY_MAX_RANGE_SQRD = SENTRY_MAX_RANGE * SENTRY_MAX_RANGE;
 
 constexpr float SENTRY_FALLOFF_OPTIMAL_DIST = SENTRY_MAX_RANGE * 0.5;

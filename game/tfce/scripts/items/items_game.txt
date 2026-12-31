@@ -8226,7 +8226,7 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"5 0 -8"				
-				"jarate duration"	"15"
+				"jarate duration"	"10"
 				"damage"	"0.75"
 				"fire rate"	"0.6"
 				"sniper fires tracer HIDDEN"	"1"
@@ -14232,12 +14232,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -11"
-				"damage"	"0.5"
+				"damage"	"0.6"
 				"single wep deploy time"	"0.5"
 				"bullets per shot"	"1.6"
 				"single wep holster time"	"1.6"
 				"weapon spread"	"1.2"
-				"pellet hits slow target"	"3"
+				"pellet hits slow target"	"1.5"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"panic_attack"
