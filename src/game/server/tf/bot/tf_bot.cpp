@@ -1125,25 +1125,19 @@ ETFClass CTFBot::GetPresetClassToSpawn() const
 	CCountClassMembers currentRoster( this, GetTeamNumber() );
 	ForEachPlayer( currentRoster );
 
+	// Find the first role that isn't filled yet, starting the roster over for every 12 players.
+	// Each role passed uses up one teammate, so an unfilled one is always reached.
 	int classCount[TF_LAST_NORMAL_CLASS];
 	V_memset( classCount, 0, sizeof( classCount ) );
-	for ( int i=0; i<12; ++i )
+	int iRole = 0;
+	while ( currentRoster.m_count[ desiredRoster[ iRole ] ] > classCount[ desiredRoster[ iRole ] ] )
 	{
-		ETFClass iClass = desiredRoster[i];
-
-		if ( currentRoster.m_count[ iClass ] > classCount[ iClass ] )
-		{
-			// if we have enough of this class, skip it
-			classCount[ iClass ]++;
-		}
-		else
-		{
-			return iClass;
-		}
+		// we have enough of this class, skip it
+		classCount[ desiredRoster[ iRole ] ]++;
+		iRole = ( iRole + 1 ) % ARRAYSIZE( offenseRoster );
 	}
 
-	AssertMsg( 0, "This return shouldn't happen." );
-	return TF_CLASS_UNDEFINED;
+	return desiredRoster[ iRole ];
 }
 
 
@@ -1174,67 +1168,81 @@ bool CTFBot::CanChangeClass() const
 
 //-----------------------------------------------------------------------------------------------------
 /**
+ * Collect every class that would currently be a suitable choice for this bot.
  * NOTE: Assumes bot's difficulty has been set, and the bot is on a team.
  */
-const char *CTFBot::GetNextSpawnClassname( void ) const
+void CTFBot::GetDesiredClassesToSpawn( CUtlVector< ETFClass > &vecClassToSpawn ) const
 {
-	ETFClass iNextClass = TF_CLASS_UNDEFINED;
+	vecClassToSpawn.RemoveAll();
 
 	const char *pszForceClass = tf_bot_force_class.GetString();
 	if ( !FStrEq( pszForceClass, "" ) )
 	{
-		iNextClass = (ETFClass)GetClassIndexFromString( pszForceClass );
-	}
-
-	if ( iNextClass == TF_CLASS_UNDEFINED && tf_bot_spawn_use_preset_roster.GetBool() && ( !TFGameRules() || !TFGameRules()->IsInTraining() ))
-	{
-		iNextClass = GetPresetClassToSpawn();
-	}
-	else if ( iNextClass == TF_CLASS_UNDEFINED )
-	{
-		CUtlVector< ETFClass > desiredClassVector;
-		GetWeightDesiredClassToSpawn( desiredClassVector );
-		if ( desiredClassVector.Count() == 0 )
+		auto iForceClass = (ETFClass)GetClassIndexFromString( pszForceClass );
+		if ( iForceClass != TF_CLASS_UNDEFINED )
 		{
-			// nothing available
-			Warning( "TFBot unable to choose a class, defaulting to 'auto'\n" );
-			return "auto";
+			vecClassToSpawn.AddToTail( iForceClass );
+			return;
 		}
+	}
 
-		int which = RandomInt( 0, desiredClassVector.Count() - 1 );
+	if ( tf_bot_spawn_use_preset_roster.GetBool() && ( !TFGameRules() || !TFGameRules()->IsInTraining() ) )
+	{
+		vecClassToSpawn.AddToTail( GetPresetClassToSpawn() );
+		return;
+	}
 
-		// if we need to destroy a sentry, pick a class that can do so
-		if ( GetEnemySentry() )
+	GetWeightDesiredClassToSpawn( vecClassToSpawn );
+}
+
+
+//-----------------------------------------------------------------------------------------------------
+/**
+ * NOTE: Assumes bot's difficulty has been set, and the bot is on a team.
+ */
+const char *CTFBot::GetNextSpawnClassname( void ) const
+{
+	CUtlVector< ETFClass > desiredClassVector;
+	GetDesiredClassesToSpawn( desiredClassVector );
+	if ( desiredClassVector.Count() == 0 )
+	{
+		// nothing available
+		Warning( "TFBot unable to choose a class, defaulting to 'auto'\n" );
+		return "auto";
+	}
+
+	int which = RandomInt( 0, desiredClassVector.Count() - 1 );
+
+	// if we need to destroy a sentry, pick a class that can do so
+	if ( GetEnemySentry() )
+	{
+		// best sentry demolitions
+		int demoman = desiredClassVector.Find( TF_CLASS_DEMOMAN );
+		if ( demoman >= 0 )
 		{
-			// best sentry demolitions
-			int demoman = desiredClassVector.Find( TF_CLASS_DEMOMAN );
-			if ( demoman >= 0 )
+			which = demoman;
+		}
+		else
+		{
+			// next best sentry demolitions
+			int spy = desiredClassVector.Find( TF_CLASS_SPY );
+			if ( spy >= 0 )
 			{
-				which = demoman;
+				which = spy;
 			}
 			else
 			{
-				// next best sentry demolitions
-				int spy = desiredClassVector.Find( TF_CLASS_SPY );
-				if ( spy >= 0 )
+				// good sentry demolitions
+				int soldier = desiredClassVector.Find( TF_CLASS_SOLDIER );
+				if ( soldier >= 0 )
 				{
-					which = spy;
-				}
-				else
-				{
-					// good sentry demolitions
-					int soldier = desiredClassVector.Find( TF_CLASS_SOLDIER );
-					if ( soldier >= 0 )
-					{
-						which = soldier;
-					}
+					which = soldier;
 				}
 			}
 		}
-
-		iNextClass = desiredClassVector[ which ];
 	}
 
+	ETFClass iNextClass = desiredClassVector[ which ];
 	Assert( iNextClass != TF_CLASS_UNDEFINED );
 	TFPlayerClassData_t *classData = GetPlayerClassData( iNextClass );
 	if ( classData )
@@ -1380,9 +1388,12 @@ bool CTFBot::ShouldReEvaluateCurrentClass( void ) const
 {
 	auto iCurrentClass = ( ETFClass )GetPlayerClass()->GetClassIndex();
 	Assert( iCurrentClass != TF_CLASS_UNDEFINED );
-	TFPlayerClassData_t *classData = GetPlayerClassData( iCurrentClass );
-	Assert( classData );
-	return classData && !FStrEq( classData->m_szClassName, GetNextSpawnClassname() );
+
+	// Several classes can be equally suitable, in which case the next one is picked at random.
+	// Only switch when the current class isn't among them, or we'd keep killing ourselves to reroll.
+	CUtlVector< ETFClass > desiredClassVector;
+	GetDesiredClassesToSpawn( desiredClassVector );
+	return desiredClassVector.Count() > 0 && !desiredClassVector.HasElement( iCurrentClass );
 }
 
 // UGLY HACK TO FIX BOTS NOT RE-EVALUATING THEIR CLASS WHEN THEY SWITCH TEAM

@@ -167,6 +167,7 @@ public:
 
 	bool GetWeightDesiredClassToSpawn( CUtlVector< ETFClass > &vecClassToSpawn ) const;	// return true if class in the output vector is required
 	ETFClass GetPresetClassToSpawn() const;	// return next class from preset table to spawn
+	void GetDesiredClassesToSpawn( CUtlVector< ETFClass > &vecClassToSpawn ) const;	// collect all classes suitable to spawn as
 	bool CanChangeClass() const;
 	
 	const char *GetNextSpawnClassname( void ) const;
